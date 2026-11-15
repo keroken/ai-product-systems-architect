@@ -1,12 +1,30 @@
 import type { Metadata } from 'next';
 import { Footer } from '@/components/Footer';
 import { SiteHeader } from '@/components/SiteHeader';
+import { profile } from '@/content/profile';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'KENICHI SHINAGAWA - AI Product Systems Architect',
+  metadataBase: new URL('https://kenichishinagawa.com'),
+  title: {
+    default: 'Kenichi Shinagawa - Frontend Platform & Design Systems',
+    template: '%s | Kenichi Shinagawa',
+  },
   description:
-    'Portfolio for Kenichi Shinagawa, an AI Product Systems Architect bridging design systems, frontend engineering, developer experience, and AI-native product development.',
+    'Staff Frontend Platform Engineer focused on design systems, platform strategy, and AI-native developer experience. Open to relocation to Vancouver, BC.',
+  alternates: { canonical: '/' },
+  openGraph: {
+    type: 'website',
+    url: 'https://kenichishinagawa.com',
+    title: 'Kenichi Shinagawa - Frontend Platform & Design Systems',
+    description: profile.introduction,
+    siteName: 'Kenichi Shinagawa',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Kenichi Shinagawa - Frontend Platform & Design Systems',
+    description: profile.introduction,
+  },
 };
 
 export default function RootLayout({

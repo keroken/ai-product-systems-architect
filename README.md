@@ -1,10 +1,12 @@
-# AI Product Systems Architect
+# Kenichi Shinagawa Portfolio
 
-A polished MVP portfolio for an AI Product Systems Architect: a creative designer-engineer who bridges design systems, frontend engineering, developer experience, and AI-native software development.
+English-language portfolio for Vancouver Staff and Principal Frontend Platform, Design Systems Architecture, and AI-Native Developer Experience opportunities.
 
-Core tagline:
+## Positioning
 
-> I design AI-native systems that connect design, engineering, and product development.
+Kenichi builds frontend platforms, design systems, and AI-native developer workflows that help multi-product teams ship consistent, accessible software faster.
+
+The site leads with established market language - Staff Frontend Platform Engineer, Design Systems and Platform Strategy, and AI-Native Developer Experience - while preserving exact employment titles in the experience content.
 
 ## Stack
 
@@ -12,61 +14,52 @@ Core tagline:
 - TypeScript
 - Tailwind CSS
 - ESLint
-- `src` directory
-- Local mock data only, with no external API integration yet
-- System font stack for network-independent builds
+- Static generation for all public pages
+- Local deterministic workflow demo with no external model or company data
 
-## Getting Started
+## Routes
 
-Install dependencies:
+- `/` - positioning, quantified impact, role fit, selected work, operating model, and experience
+- `/case-studies` - selected systems work
+- `/case-studies/[slug]` - three statically generated case studies
+- `/workflow` - AI-native platform operating model and concept artifact
+- `/thinking` - complete short-form notes
+- `/about` - career arc, broader leadership, education, and contact
+- `/sitemap.xml` and `/robots.txt` - search metadata
+- `/opengraph-image` - generated social preview
+
+## Content Architecture
+
+Typed content lives in `src/content`:
+
+- `profile.ts`
+- `metrics.ts`
+- `case-studies.ts`
+- `thinking.ts`
+- `experience.ts`
+
+The public narratives use approved aggregate evidence from Kenichi's career profile and verified Canadian resume. Confidential repository names, product details, company source code, prompts, and internal architecture are excluded.
+
+## Development
 
 ```bash
 pnpm install
-```
-
-Run the development server:
-
-```bash
 pnpm dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000).
 
-Run quality checks:
+Quality checks:
 
 ```bash
 pnpm lint
 pnpm build
 ```
 
-## Project Concept
+## Release Checklist
 
-The site is an editorial, minimal, high-end portfolio aimed at senior and staff-level product, design systems, frontend platform, and AI-native software roles.
-
-Current routes:
-
-- `/` - positioning, capabilities, workflow overview, and selected work
-- `/workflow` - interactive mock demo: “From Product Idea to AI-Native Delivery Plan”
-- `/case-studies` - case study cards and portfolio narrative structure
-- `/thinking` - editorial prompts for essays and talks
-- `/about` - working principles and positioning
-
-Reusable components live in `src/components`:
-
-- `SiteHeader`
-- `Hero`
-- `Section`
-- `Card`
-- `WorkflowStep`
-- `CaseStudyCard`
-- `Footer`
-
-Mock portfolio and workflow content lives in `src/lib/content.ts`.
-
-## Next Implementation Steps
-
-1. Replace placeholder case studies with real project narratives, metrics, constraints, and artifacts.
-2. Add project detail pages under `/case-studies/[slug]`.
-3. Connect the workflow demo to a typed API route once the desired AI model, prompt contract, and data boundaries are defined.
-4. Add analytics, metadata per route, Open Graph images, and sitemap configuration.
-5. Add automated tests for the workflow generator and route-level smoke coverage.
+1. Review all public metrics against the content source ledger.
+2. Run lint and production build.
+3. Check desktop and mobile layouts, navigation, links, and the workflow interaction.
+4. Push the approved source to the existing GitHub repository.
+5. Verify the deployment at `https://kenichishinagawa.com`.

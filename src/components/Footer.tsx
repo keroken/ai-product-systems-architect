@@ -1,9 +1,19 @@
+import { profile } from "@/content/profile";
+
 export function Footer() {
   return (
     <footer className="border-t border-black/10 dark:border-white/10">
-      <div className="mx-auto flex max-w-7xl flex-col gap-4 px-5 py-8 text-sm text-muted sm:px-8 md:flex-row md:items-center md:justify-between lg:px-10">
-        <p>AI Product Systems Architect</p>
-        <p>Design systems, frontend engineering, DX, and AI-native delivery.</p>
+      <div className="mx-auto grid max-w-7xl gap-8 px-5 py-10 text-sm sm:px-8 md:grid-cols-[1fr_auto] md:items-end lg:px-10">
+        <div>
+          <p className="font-semibold text-foreground">{profile.name}</p>
+          <p className="mt-2 max-w-2xl leading-6 text-muted">
+            Frontend platforms, design systems, and AI-native developer experience.
+          </p>
+        </div>
+        <div className="flex flex-wrap gap-5 text-muted">
+          <a className="hover:text-foreground" href={profile.linkedIn} target="_blank" rel="noreferrer">LinkedIn</a>
+          <a className="hover:text-foreground" href={`mailto:${profile.email}`}>Email</a>
+        </div>
       </div>
     </footer>
   );

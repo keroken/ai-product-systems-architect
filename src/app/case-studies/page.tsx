@@ -1,27 +1,37 @@
-import { CaseStudyCard } from "@/components/CaseStudyCard";
+import type { Metadata } from "next";
+import { CaseStudyPreview } from "@/components/CaseStudyPreview";
+import { ContactPanel } from "@/components/ContactPanel";
 import { Hero } from "@/components/Hero";
 import { Section } from "@/components/Section";
-import { caseStudies } from "@/lib/content";
+import { caseStudies } from "@/content/case-studies";
+
+export const metadata: Metadata = {
+  title: "Selected Work",
+  description:
+    "Case studies in frontend platform architecture, design systems adoption, AI-assisted observability, and themeable component systems.",
+};
 
 export default function CaseStudiesPage() {
   return (
     <>
       <Hero
-        eyebrow="Case studies"
-        title="Work that connects product intent to buildable systems"
-        description="A portfolio structure for senior and staff-level roles: clear context, crisp systems thinking, and outcomes that show leverage across design and engineering."
+        eyebrow="Selected work"
+        title="Platform work measured by adoption, quality, and team leverage"
+        description="Three systems narratives show how I connect frontend architecture with design, developer experience, organizational adoption, and AI-native platform operations."
+        aside="Architecture is only the beginning. A platform creates value when teams can adopt it, understand it, and help it evolve."
       />
       <Section
-        eyebrow="Portfolio narratives"
-        title="Selected directions"
-        description="Each case study is framed as a system, not just a screen: the operating model, reusable assets, and product decisions that make quality repeatable."
+        eyebrow="Case studies"
+        title="From shared UI foundations to observable platform operations"
+        description="Each case study separates verified evidence from interpretation and keeps confidential company details out of the public narrative."
       >
-        <div className="grid gap-5 lg:grid-cols-3">
-          {caseStudies.map((study) => (
-            <CaseStudyCard key={study.title} {...study} />
+        <div>
+          {caseStudies.map((study, index) => (
+            <CaseStudyPreview key={study.slug} study={study} index={index} />
           ))}
         </div>
       </Section>
+      <ContactPanel />
     </>
   );
 }

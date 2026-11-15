@@ -5,7 +5,8 @@
   --foreground: #171511;
   --surface: #fffdf8;
   --muted: #665f55;
-  --accent: #8f3d2f;
+  --accent: #9d3f2f;
+  color-scheme: light;
 }
 
 @theme inline {
@@ -25,6 +26,7 @@
     --surface: #191713;
     --muted: #b8afa2;
     --accent: #e09368;
+    color-scheme: dark;
   }
 }
 
@@ -34,15 +36,52 @@
 
 html {
   scroll-behavior: smooth;
+  text-rendering: optimizeLegibility;
 }
 
 body {
+  min-width: 320px;
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
 }
 
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a,
+button,
+summary,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+
+details > summary::-webkit-details-marker {
+  display: none;
+}
+
 ::selection {
   background: var(--accent);
   color: var(--background);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

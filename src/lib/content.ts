@@ -1,87 +1,38 @@
-export const navItems = [
-  { href: "/", label: "Index" },
-  { href: "/workflow", label: "Workflow" },
-  { href: "/case-studies", label: "Case Studies" },
-  { href: "/thinking", label: "Thinking" },
-  { href: "/about", label: "About" },
-];
-
-export const capabilities = [
-  "AI-native product strategy",
-  "Design systems architecture",
-  "Frontend platform engineering",
-  "Developer experience",
-  "Human-in-the-loop workflows",
-  "Accessibility and QA systems",
-];
-
-export const workflowSteps = [
-  {
-    eyebrow: "01",
-    title: "Frame the product system",
-    description:
-      "Translate ambiguous product intent into audience, value, risk, UX assumptions, and delivery constraints.",
-  },
-  {
-    eyebrow: "02",
-    title: "Design the operating model",
-    description:
-      "Map components, tokens, content states, implementation paths, and the decision points that stay human-owned.",
-  },
-  {
-    eyebrow: "03",
-    title: "Ship with AI-assisted rigor",
-    description:
-      "Use AI to accelerate scaffolding, variants, tests, and documentation while preserving review, taste, and accountability.",
-  },
-];
-
-export const caseStudies = [
-  {
-    title: "AI-Native Design System",
-    context: "Platform team modernization",
-    description:
-      "Designed a component and token model that let product squads generate consistent UI faster without losing craft.",
-    outcomes: ["Reusable UX patterns", "Token governance", "AI-ready component specs"],
-  },
-  {
-    title: "Developer Experience Blueprint",
-    context: "Frontend engineering enablement",
-    description:
-      "Created a delivery workflow for prompts, code review, testing, and documentation across a growing product surface.",
-    outcomes: ["Faster onboarding", "Clear review gates", "Shared implementation language"],
-  },
-  {
-    title: "Product Concept to MVP",
-    context: "0-to-1 product exploration",
-    description:
-      "Turned a loosely defined AI product idea into a scoped architecture, UX narrative, and buildable release plan.",
-    outcomes: ["Sharper product brief", "MVP route map", "Accessible delivery checklist"],
-  },
-];
-
-export const essays = [
-  {
-    title: "AI tools are strongest when the system around them is designed",
-    description:
-      "A short note on why prompts, components, tokens, tests, and team rituals should be treated as one product surface.",
-  },
-  {
-    title: "Design systems need implementation literacy",
-    description:
-      "High-end product quality comes from connecting visual decisions to code constraints early, not polishing late.",
-  },
-  {
-    title: "The next DX frontier is human judgment",
-    description:
-      "AI can produce more output than teams can responsibly review. The best workflows make judgment visible.",
-  },
-];
-
 export type WorkflowOutput = {
   title: string;
   items: string[];
 };
+
+export const workflowSteps = [
+  {
+    number: "01",
+    title: "Establish trusted platform contracts",
+    description:
+      "Define the components, tokens, accessibility expectations, documentation, and versioning that make quality repeatable.",
+    signal: "Foundation",
+  },
+  {
+    number: "02",
+    title: "Give AI bounded context",
+    description:
+      "Connect assistance to approved components, usage guidance, code patterns, and explicit quality criteria.",
+    signal: "Acceleration",
+  },
+  {
+    number: "03",
+    title: "Keep decision gates visible",
+    description:
+      "Make product intent, architecture, risk, accessibility, and release quality clearly human-owned.",
+    signal: "Judgment",
+  },
+  {
+    number: "04",
+    title: "Observe real adoption",
+    description:
+      "Track repository coverage, component usage, upgrade impact, and support needs to improve the platform over time.",
+    signal: "Learning",
+  },
+] as const;
 
 export function buildWorkflowOutput(productIdea: string): WorkflowOutput[] {
   const idea = productIdea.trim() || "an AI-powered product workspace";
@@ -109,38 +60,38 @@ export function buildWorkflowOutput(productIdea: string): WorkflowOutput[] {
       ],
     },
     {
-      title: "Design system tokens",
+      title: "Design system contracts",
       items: [
-        "Use semantic color tokens for surface, foreground, border, muted, accent, success, and warning states.",
-        "Define spacing, type scale, radius, focus, and elevation tokens before composing feature screens.",
+        "Use semantic tokens for surface, foreground, border, muted, accent, success, and warning states.",
+        "Define component behaviour, accessibility, type scale, spacing, and focus expectations before composing screens.",
       ],
     },
     {
       title: "Frontend architecture",
       items: [
-        "Start with App Router routes, server-rendered content, typed mock data, and isolated client components for interaction.",
-        "Keep future API integration behind a small service boundary so the UI contract remains stable.",
+        "Start with server-rendered content, typed data, and isolated client components for interaction.",
+        "Keep future model integration behind a small service boundary so the UI contract remains stable.",
       ],
     },
     {
-      title: "AI-assisted implementation workflow",
+      title: "AI-assisted implementation",
       items: [
-        "Generate first-pass component variants from product and design constraints, then review for quality and accessibility.",
-        "Use AI for test scaffolds, copy alternatives, documentation drafts, and edge-case exploration.",
+        "Generate first-pass variants from product and platform constraints, then review for quality and accessibility.",
+        "Use AI for test scaffolds, documentation drafts, and edge-case exploration within an approved component vocabulary.",
       ],
     },
     {
-      title: "QA and accessibility checklist",
+      title: "Quality and accessibility",
       items: [
         "Verify keyboard flow, focus states, contrast, responsive wrapping, loading states, and empty states.",
-        "Run lint, build, route smoke tests, and manual review across light and dark system preferences.",
+        "Run automated checks and manual review before assisted work becomes a product commitment.",
       ],
     },
     {
-      title: "Human decision points",
+      title: "Human decision gates",
       items: [
         "Approve the target user, MVP promise, risk threshold, data boundaries, and launch quality bar.",
-        "Review any AI-generated plan before it becomes a product commitment or engineering task.",
+        "Review any AI-generated plan before it becomes architecture, production code, or a release decision.",
       ],
     },
   ];

@@ -1,19 +1,51 @@
+import type { Metadata } from "next";
 import { Hero } from "@/components/Hero";
 import { Section } from "@/components/Section";
+import { SystemDiagram } from "@/components/SystemDiagram";
 import { WorkflowDemo } from "@/components/WorkflowDemo";
+import { principles } from "@/content/profile";
+
+export const metadata: Metadata = {
+  title: "AI-Native Practice",
+  description:
+    "A practical operating model for connecting design system foundations, bounded AI assistance, human decision gates, and platform observability.",
+};
 
 export default function WorkflowPage() {
   return (
     <>
       <Hero
-        eyebrow="Interactive mock demo"
-        title="From Product Idea to AI-Native Delivery Plan"
-        description="Enter a product idea and preview the kind of structured plan an AI-native product system can produce. The demo is local, deterministic, and ready for a future API integration."
+        eyebrow="AI-native practice"
+        title="From design system foundation to an observable delivery loop"
+        description="AI-assisted development becomes durable when teams connect it to trusted platform contracts, explicit human ownership, and evidence from real adoption."
+        aside="The goal is not autonomous output. It is a faster, more observable system for responsible product delivery."
       />
       <Section
-        eyebrow="Demo"
-        title="Generate a clean delivery scaffold"
-        description="The output covers the bridge from product thinking to design system structure, frontend architecture, assisted implementation, QA, and human decision points."
+        eyebrow="Operating model"
+        title="Four connected capabilities"
+        description="Each layer strengthens the next: the platform gives AI context, people preserve judgment, and observability turns delivery back into learning."
+      >
+        <SystemDiagram />
+      </Section>
+      <Section
+        eyebrow="Working principles"
+        title="Platform thinking for the AI era"
+        className="border-y border-black/10 bg-surface dark:border-white/10"
+      >
+        <div className="grid gap-x-8 gap-y-10 md:grid-cols-2">
+          {principles.map((principle) => (
+            <article key={principle.number} className="border-t border-black/10 pt-5 dark:border-white/10">
+              <p className="text-xs font-semibold tracking-[0.22em] text-accent">{principle.number}</p>
+              <h2 className="mt-5 text-2xl font-semibold text-foreground">{principle.title}</h2>
+              <p className="mt-4 max-w-xl text-sm leading-7 text-muted">{principle.description}</p>
+            </article>
+          ))}
+        </div>
+      </Section>
+      <Section
+        eyebrow="Concept artifact"
+        title="From product idea to a reviewable delivery scaffold"
+        description="This local deterministic demo illustrates how product intent can be translated into platform-aware implementation guidance. It does not call an external model or represent production company tooling."
       >
         <WorkflowDemo />
       </Section>

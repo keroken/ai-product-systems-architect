@@ -25,8 +25,8 @@ export function WorkflowDemo() {
           placeholder="Describe the product you want to explore..."
         />
         <p className="mt-4 text-sm leading-6 text-muted">
-          This demo uses local mock logic only. It is structured so a future API route or model
-          service can replace the generator without changing the presentation layer.
+          Concept artifact: this demo uses local deterministic logic only. It does not call an
+          external model or use company data.
         </p>
       </Card>
       <div className="grid gap-4">
