@@ -1,12 +1,12 @@
 export const profile = {
   name: "Kenichi Shinagawa",
   roleLine:
-    "Staff Frontend Platform Engineer | Design Systems & Platform Strategy | AI-Native Developer Experience",
-  headline: "Shared UI systems for teams building at scale and with AI",
+    "Frontend Platform Engineer | Design Systems Architecture | AI-Native Developer Experience",
+  headline: "Building intelligent platforms for better software.",
   introduction:
-    "I build frontend platforms, design systems, and AI-native developer workflows that help multi-product teams ship consistent, accessible software faster.",
+    "I build and scale design systems and AI-native developer platforms that enable engineering organizations to deliver accessible, consistent, high-quality software with measurable improvements in productivity.",
   summary:
-    "My work connects React and TypeScript architecture with platform adoption, design-engineering collaboration, and observable developer workflows. I turn shared standards into practical systems that autonomous product teams can trust and use.",
+    "At Money Forward, I lead shared frontend platform architecture and adoption strategy. My work connects React and TypeScript architecture with measurable quality, developer enablement, and AI-powered observability. I am extending that practice toward evidence-based strategic partnerships and cross-product UI health management.",
   location: "Tokyo, Japan",
   relocation: "Open to relocation to Vancouver, BC",
   languages: "English and Japanese",
@@ -27,7 +27,8 @@ export const capabilities = [
   "Design systems and UI infrastructure",
   "Platform adoption and governance",
   "Developer experience and productivity",
-  "AI-powered platform observability",
+  "AI-powered platform intelligence",
+  "Agentic UI health management (current design work)",
   "Cross-functional technical leadership",
 ] as const;
 
@@ -45,7 +46,7 @@ export const roleFits = [
   {
     title: "AI-Native Developer Experience",
     description:
-      "Repository-scale analysis, design-system-aware workflows, bounded AI assistance, usage monitoring, and visible human review gates.",
+      "Repository-scale analysis, design-system-aware code generation, MCP, platform intelligence, and human-reviewed agentic workflows for cross-product UI health.",
   },
 ] as const;
 

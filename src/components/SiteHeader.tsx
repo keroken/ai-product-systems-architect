@@ -18,7 +18,7 @@ export function SiteHeader() {
             KENICHI SHINAGAWA
           </span>
           <span className="mt-1 hidden text-xs text-muted sm:block">
-            Frontend Platform & Design Systems
+            Design Systems & AI-Native Platforms
           </span>
         </Link>
         <nav

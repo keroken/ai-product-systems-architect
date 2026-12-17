@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { CaseStudyPreview } from "@/components/CaseStudyPreview";
 import { ContactPanel } from "@/components/ContactPanel";
 import { ExperienceTimeline } from "@/components/ExperienceTimeline";
@@ -9,11 +10,17 @@ import { SystemDiagram } from "@/components/SystemDiagram";
 import { caseStudies } from "@/content/case-studies";
 import { profile } from "@/content/profile";
 
+const platformDirection = [
+  { number: "01", title: "Observe the platform", status: "Established practice", text: "Integration and usage analysis make the shared platform visible across repositories and inform lifecycle decisions." },
+  { number: "02", title: "Build strategic partnerships", status: "In development", text: "Bring technical evidence and team-level collaboration signals together to identify where product teams need support." },
+  { number: "03", title: "Improve UI health", status: "In design", text: "Design agentic workflows for assessing quality and proposing improvements across products, independent of design system adoption." },
+] as const;
+
 export default function Home() {
   return (
     <>
       <Hero
-        eyebrow="Frontend platform and design systems"
+        eyebrow="Design systems · AI-native developer platforms"
         title={profile.headline}
         description={profile.introduction}
         primaryHref="/case-studies"
@@ -23,8 +30,28 @@ export default function Home() {
       />
       <MetricStrip />
       <Section
+        eyebrow="Current direction"
+        title="From platform adoption to cross-product UI health"
+        description="A design system is a foundation, not the end goal. I am extending platform intelligence from integration and token usage toward evidence-based partnerships with product teams and continuous UI health improvement."
+        className="border-b border-black/10 bg-surface dark:border-white/10"
+      >
+        <div className="grid overflow-hidden rounded-2xl border border-black/10 bg-background dark:border-white/10 md:grid-cols-3 md:divide-x md:divide-black/10 dark:md:divide-white/10">
+          {platformDirection.map((item) => (
+            <article key={item.title} className="border-b border-black/10 p-6 last:border-b-0 dark:border-white/10 md:border-b-0 lg:p-8">
+              <div className="flex items-center justify-between gap-4">
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">{item.status}</p>
+                <span aria-hidden="true" className="font-mono text-xs text-muted">{item.number}</span>
+              </div>
+              <h3 className="mt-3 text-2xl font-semibold text-foreground">{item.title}</h3>
+              <p className="mt-3 text-sm leading-7 text-muted">{item.text}</p>
+            </article>
+          ))}
+        </div>
+        <Link href="/workflow#ui-health" className="mt-8 inline-flex min-h-11 items-center rounded-sm font-semibold text-foreground underline decoration-accent underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4 focus-visible:ring-offset-surface">Explore the UI health concept &rarr;</Link>
+      </Section>
+      <Section
         eyebrow="Role fit"
-        title="Platform leadership across architecture, adoption, and AI-native workflows"
+        title="Platform leadership across architecture, quality, and organizational enablement"
         description="I work where shared frontend infrastructure meets organizational change: defining durable technical contracts, helping autonomous teams adopt them, and building feedback loops that keep the platform useful."
       >
         <RoleFitGrid />
@@ -42,8 +69,8 @@ export default function Home() {
       </Section>
       <Section
         eyebrow="AI-native practice"
-        title="A delivery loop grounded in trusted platform contracts"
-        description="AI is most useful when it operates inside a system that makes context, quality, ownership, and real-world adoption visible."
+        title="A continuous loop grounded in trusted platform contracts"
+        description="AI is most useful when it connects reliable evidence with actionable recommendations, platform contracts, and human judgment."
       >
         <SystemDiagram />
       </Section>

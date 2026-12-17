@@ -7,7 +7,7 @@ export function Footer() {
         <div>
           <p className="font-semibold text-foreground">{profile.name}</p>
           <p className="mt-2 max-w-2xl leading-6 text-muted">
-            Frontend platforms, design systems, and AI-native developer experience.
+            Design systems, platform intelligence, and AI-native developer experience.
           </p>
         </div>
         <div className="flex flex-wrap gap-5 text-muted">

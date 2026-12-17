@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Kenichi Shinagawa - Frontend Platform and Design Systems";
+export const alt = "Kenichi Shinagawa - Design Systems and AI-Native Developer Platforms";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -26,7 +26,7 @@ export default function Image() {
         <div style={{ display: "flex", flexDirection: "column", gap: "24px" }}>
           <div style={{ fontSize: 76, fontWeight: 700, lineHeight: 1 }}>Kenichi Shinagawa</div>
           <div style={{ maxWidth: "920px", fontSize: 34, lineHeight: 1.25, color: "#c9c1b6" }}>
-            Shared UI systems for teams building at scale and with AI
+            Building intelligent platforms for better software.
           </div>
         </div>
         <div style={{ fontSize: 22, color: "#c9c1b6" }}>Tokyo → Vancouver, BC</div>

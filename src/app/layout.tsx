@@ -7,22 +7,22 @@ import './globals.css';
 export const metadata: Metadata = {
   metadataBase: new URL('https://kenichishinagawa.com'),
   title: {
-    default: 'Kenichi Shinagawa - Frontend Platform & Design Systems',
+    default: 'Kenichi Shinagawa - Design Systems & AI-Native Developer Platforms',
     template: '%s | Kenichi Shinagawa',
   },
   description:
-    'Staff Frontend Platform Engineer focused on design systems, platform strategy, and AI-native developer experience. Open to relocation to Vancouver, BC.',
+    'Frontend platform engineer focused on design systems architecture, AI-native developer experience, and platform intelligence. Open to relocation to Vancouver, BC.',
   alternates: { canonical: '/' },
   openGraph: {
     type: 'website',
     url: 'https://kenichishinagawa.com',
-    title: 'Kenichi Shinagawa - Frontend Platform & Design Systems',
+    title: 'Kenichi Shinagawa - Design Systems & AI-Native Developer Platforms',
     description: profile.introduction,
     siteName: 'Kenichi Shinagawa',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Kenichi Shinagawa - Frontend Platform & Design Systems',
+    title: 'Kenichi Shinagawa - Design Systems & AI-Native Developer Platforms',
     description: profile.introduction,
   },
 };
