@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { UIHealthDemo } from "@/components/UIHealthDemo";
 import { Hero } from "@/components/Hero";
 import { Section } from "@/components/Section";
 import { SystemDiagram } from "@/components/SystemDiagram";
@@ -16,8 +17,8 @@ export default function WorkflowPage() {
     <>
       <Hero
         eyebrow="AI-native practice"
-        title="From design system foundation to an observable delivery loop"
-        description="AI-assisted development becomes durable when teams connect it to trusted platform contracts, explicit human ownership, and evidence from real adoption."
+        title="From trusted design systems to intelligent UI health management"
+        description="AI-assisted development becomes durable when teams connect trusted platform contracts, real usage and quality evidence, and human-owned improvement decisions."
         aside="The goal is not autonomous output. It is a faster, more observable system for responsible product delivery."
       />
       <Section
@@ -42,6 +43,15 @@ export default function WorkflowPage() {
           ))}
         </div>
       </Section>
+      <div id="ui-health" className="scroll-mt-24">
+        <Section
+          eyebrow="Interactive concept · Synthetic data"
+          title="Assess UI health beyond design system adoption"
+          description="Explore a proposed agentic workflow using fictional product-level evidence. This deterministic demonstration is not connected to company data or an AI model, and does not represent a deployed system."
+        >
+          <UIHealthDemo />
+        </Section>
+      </div>
       <Section
         eyebrow="Concept artifact"
         title="From product idea to a reviewable delivery scaffold"

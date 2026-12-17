@@ -17,6 +17,8 @@ export const experience: ExperienceEntry[] = [
       "React and TypeScript platform architecture",
       "Cross-functional and cross-border adoption",
       "AI-powered observability and developer tooling",
+      "Developing evidence-based product-team partnership intelligence",
+      "Designing agentic workflows for cross-product UI health",
     ],
   },
   {

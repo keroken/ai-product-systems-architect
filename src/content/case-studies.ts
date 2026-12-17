@@ -66,14 +66,14 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "ai-platform-observability",
-    title: "AI-Assisted Design System Observability",
-    context: "AI-native developer experience and platform operations",
+    title: "From Design System Observability to Platform Intelligence",
+    context: "AI-native platform intelligence and strategic partnerships",
     organization: "Money Forward, Inc.",
     period: "Within current role",
     summary:
-      "Turning design system adoption from anecdotal knowledge into an observable platform operation across a large repository landscape.",
+      "Turning design system adoption into an observable platform operation, and extending the established workflow toward evidence-informed product-team partnerships and cross-product UI health.",
     contribution:
-      "I developed an AI-agent-powered analysis workflow and established monthly monitoring that helps the platform team understand adoption, usage patterns, and potential upgrade impact.",
+      "I developed an AI-agent-powered analysis workflow and established monthly monitoring of adoption, usage patterns, and potential upgrade impact. I am now extending integration and design token usage analysis and developing a dashboard to inform evidence-based strategic partnerships with product teams.",
     challenge:
       "In a large organization, package installation alone does not explain whether a design system is truly adopted or how its components are used. Manual inspection does not scale, and incomplete evidence makes upgrades and support reactive.",
     approach: [
@@ -99,10 +99,10 @@ export const caseStudies: CaseStudy[] = [
       { value: "Component + prop", label: "usage detail for confirmed adopters" },
     ],
     outcome:
-      "The workflow gives platform work a more reliable feedback loop: where adoption is confirmed, how shared components are used, and where upgrades or support may require attention.",
+      "The established workflow provides a feedback loop for confirmed adoption, component usage, and potential upgrade or support needs. The partnership dashboard is in development, and agentic cross-product UI health management is in the design stage; their outcomes have not yet been measured.",
     reflection:
-      "AI is most valuable here as part of a bounded system. Repository evidence, confirmation steps, structured reporting, and human interpretation make the analysis useful for real platform decisions.",
-    tags: ["AI agents", "Repository analysis", "Observability", "Developer experience", "Platform operations"],
+      "AI is most valuable here as part of a bounded system. The next question is how to turn technical and collaboration evidence into constructive team partnerships, and how to assess UI quality even where the shared design system is not used. Recommendations should support human judgment, not employee monitoring.",
+    tags: ["AI agents", "Repository analysis", "Observability", "Developer experience", "Platform operations", "Design tokens", "Strategic partnerships", "UI health"],
     confidentiality:
       "The workflow is described at an operating-model level. Internal prompts, credentials, repository identities, source code, and security boundaries are not disclosed.",
   },

@@ -4,9 +4,9 @@ English-language portfolio for Vancouver Staff and Principal Frontend Platform, 
 
 ## Positioning
 
-Kenichi builds frontend platforms, design systems, and AI-native developer workflows that help multi-product teams ship consistent, accessible software faster.
+Kenichi builds and scales design systems and AI-native developer platforms that enable engineering organizations to deliver accessible, consistent, high-quality software with measurable improvements in productivity. The portfolio extends established observability work toward strategic partnerships (in development) and agentic UI health management (in design).
 
-The site leads with established market language - Staff Frontend Platform Engineer, Design Systems and Platform Strategy, and AI-Native Developer Experience - while preserving exact employment titles in the experience content.
+The site leads with established market language - Frontend Platform Engineer, Design Systems Architecture, and AI-Native Developer Experience - while preserving exact employment titles in the experience content.
 
 ## Stack
 
@@ -15,14 +15,14 @@ The site leads with established market language - Staff Frontend Platform Engine
 - Tailwind CSS
 - ESLint
 - Static generation for all public pages
-- Local deterministic workflow demo with no external model or company data
+- Local deterministic workflow and UI health concept demos with no external model or company data
 
 ## Routes
 
 - `/` - positioning, quantified impact, role fit, selected work, operating model, and experience
 - `/case-studies` - selected systems work
 - `/case-studies/[slug]` - three statically generated case studies
-- `/workflow` - AI-native platform operating model and concept artifact
+- `/workflow` - AI-native platform operating model, synthetic UI health assessment concept, and delivery scaffold
 - `/thinking` - complete short-form notes
 - `/about` - career arc, broader leadership, education, and contact
 - `/sitemap.xml` and `/robots.txt` - search metadata

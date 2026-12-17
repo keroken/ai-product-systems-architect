@@ -8,7 +8,7 @@ import { caseStudies } from "@/content/case-studies";
 export const metadata: Metadata = {
   title: "Selected Work",
   description:
-    "Case studies in frontend platform architecture, design systems adoption, AI-assisted observability, and themeable component systems.",
+    "Case studies in frontend platform architecture, design systems adoption, AI-powered platform intelligence, strategic partnerships, and themeable component systems.",
 };
 
 export default function CaseStudiesPage() {
@@ -17,12 +17,12 @@ export default function CaseStudiesPage() {
       <Hero
         eyebrow="Selected work"
         title="Platform work measured by adoption, quality, and team leverage"
-        description="Three systems narratives show how I connect frontend architecture with design, developer experience, organizational adoption, and AI-native platform operations."
+        description="Three systems narratives show how I connect frontend architecture with design, developer experience, organizational adoption, and AI-native platform intelligence."
         aside="Architecture is only the beginning. A platform creates value when teams can adopt it, understand it, and help it evolve."
       />
       <Section
         eyebrow="Case studies"
-        title="From shared UI foundations to observable platform operations"
+        title="From shared UI foundations to platform intelligence"
         description="Each case study separates verified evidence from interpretation and keeps confidential company details out of the public narrative."
       >
         <div>
