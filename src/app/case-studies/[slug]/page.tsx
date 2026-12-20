@@ -33,7 +33,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
               &larr; All work
             </Link>
             <p className="mt-10 text-xs font-semibold uppercase tracking-[0.22em] text-accent">{study.context}</p>
-            <h1 className="mt-5 max-w-5xl text-5xl font-semibold leading-[1] tracking-[-0.04em] text-foreground sm:text-7xl">{study.title}</h1>
+            <h1 className="mt-5 max-w-5xl text-[clamp(2.25rem,12vw,3rem)] font-semibold leading-[1] tracking-[-0.04em] text-foreground [overflow-wrap:anywhere] sm:text-7xl">{study.title}</h1>
             <p className="mt-7 max-w-3xl text-xl leading-9 text-muted">{study.summary}</p>
             <dl className="mt-12 grid gap-5 border-t border-border pt-6 text-sm sm:grid-cols-2">
               <div><dt className="text-muted">Organization</dt><dd className="mt-1 font-semibold text-foreground">{study.organization}</dd></div>
@@ -64,10 +64,10 @@ export default async function CaseStudyPage({ params }: PageProps) {
         <CaseStudyTechnicalDepth slug={study.slug} />
 
         <Section eyebrow="Evidence" title="Reported outcomes and evidence" className="border-y border-border bg-surface">
-          <div className="grid gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
             {study.evidence.map((item) => (
-              <div key={item.label} className="bg-background p-6">
-                <p className="text-3xl font-semibold tracking-[-0.03em] text-foreground">{item.value}</p>
+              <div key={item.label} className="min-w-0 bg-background p-6">
+                <p className="text-3xl font-semibold tracking-[-0.03em] text-foreground [overflow-wrap:anywhere]">{item.value}</p>
                 <p className="mt-3 text-sm leading-6 text-muted">{item.label}</p>
               </div>
             ))}

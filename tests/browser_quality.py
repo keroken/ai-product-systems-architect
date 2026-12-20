@@ -16,11 +16,26 @@ out.mkdir(parents=True,exist_ok=True)
 baseline=Path(args.baseline)
 axe_files=sorted(Path("node_modules/.pnpm").glob("axe-core@*/node_modules/axe-core/axe.min.js"))
 assert axe_files,"axe-core not found in the locked dependency tree"
-results={"checks":[],"violations":[],"screenshots":[],"visualComparisons":[],"errors":[]}
+results={"checks":[],"violations":[],"screenshots":[],"visualComparisons":[],"overflowDiagnostics":[],"errors":[]}
 routes=["/","/design-system","/design-system/foundations","/design-system/components","/design-system/patterns","/design-system/quality","/workflow","/case-studies/company-wide-ui-platform","/case-studies/measuring-design-system-impact","/case-studies/ai-platform-observability","/case-studies/themeable-component-architecture","/case-studies","/thinking","/about"]
 visual_routes={"/","/design-system/components","/design-system/patterns"}
 def record(name,condition):
     results["checks"].append({"name":name,"pass":bool(condition)})
+def check_overflow(page,tag):
+    layout=page.evaluate("""() => {
+        const width=innerWidth, scrollWidth=document.documentElement.scrollWidth;
+        const elements=scrollWidth > width+1 ? Array.from(document.querySelectorAll('body *')).flatMap(el=>{
+            const rect=el.getBoundingClientRect();
+            const contentOverflow=el.clientWidth>0 && el.scrollWidth>el.clientWidth+1;
+            if((rect.right<=width+1 && !contentOverflow) || el.closest('.overflow-x-auto')) return [];
+            return [{tag:el.tagName, className:el.getAttribute('class'), right:Math.round(rect.right), width:Math.round(rect.width), scrollWidth:el.scrollWidth, clientWidth:el.clientWidth, text:el.textContent.trim().slice(0,120)}];
+        }).slice(0,20) : [];
+        return {width,scrollWidth,elements};
+    }""")
+    passed=layout["scrollWidth"]<=layout["width"]+1
+    record(tag,passed)
+    if not passed:
+        results["overflowDiagnostics"].append({"scope":tag,**layout})
 def compare(path):
     other=baseline/path.name
     if not other.exists():
@@ -52,7 +67,7 @@ try:
                         record(tag+" HTTP",response is not None and response.ok)
                         record(tag+" theme",page.locator("html").get_attribute("data-theme")==theme and page.locator("html").get_attribute("data-mode")==mode)
                         record(tag+" resolved mode",page.evaluate("getComputedStyle(document.documentElement).colorScheme")==mode)
-                        record(tag+" no page overflow",page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"))
+                        check_overflow(page,tag+" no page overflow")
                         if route == "/":
                             record(tag+" responsive primary navigation",page.get_by_role("navigation",name="Primary navigation",exact=True).is_visible()==(width==1440))
                         if route == "/design-system/components":
@@ -60,7 +75,7 @@ try:
                             page.get_by_label("Preview appearance").select_option(mode)
                             previews=page.locator(".ns-preview")
                             record(tag+" specimen appearance",previews.count()==8 and previews.evaluate_all("(els) => els.every(el => el.dataset.theme === "+json.dumps(theme)+" && getComputedStyle(el).colorScheme === "+json.dumps(mode)+")"))
-                            record(tag+" specimen no page overflow",page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"))
+                            check_overflow(page,tag+" specimen no page overflow")
                         if route in visual_routes:
                             page.add_script_tag(path=str(axe_files[-1]))
                             violation=page.evaluate("async()=> (await axe.run({runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}})).violations.map(v=>({id:v.id,impact:v.impact,nodes:v.nodes.map(n=>n.target)}))")
