@@ -21,7 +21,7 @@ The site leads with established market language - Frontend Platform Engineer, De
 
 - `/` - positioning, quantified impact, role fit, selected work, operating model, and experience
 - `/case-studies` - selected systems work
-- `/case-studies/[slug]` - three statically generated case studies
+- `/case-studies/[slug]` - four statically generated case studies
 - `/workflow` - AI-native platform operating model, synthetic UI health assessment concept, and delivery scaffold
 - `/thinking` - complete short-form notes
 - `/about` - career arc, broader leadership, education, and contact
@@ -35,6 +35,7 @@ Typed content lives in `src/content`:
 - `profile.ts`
 - `metrics.ts`
 - `case-studies.ts`
+- `case-study-depth.ts` — technical rationale, conceptual models, evidence scope, and measurement presentation
 - `thinking.ts`
 - `experience.ts`
 
