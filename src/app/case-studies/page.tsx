@@ -17,7 +17,7 @@ export default function CaseStudiesPage() {
       <Hero
         eyebrow="Selected work"
         title="Platform work measured by adoption, quality, and team leverage"
-        description="Three systems narratives show how I connect frontend architecture with design, developer experience, organizational adoption, and AI-native platform intelligence."
+        description="Explore the architectural decisions, measured outcomes, and evidence behind shared UI infrastructure, developer experience, and AI-native platform intelligence."
         aside="Architecture is only the beginning. A platform creates value when teams can adopt it, understand it, and help it evolve."
       />
       <Section

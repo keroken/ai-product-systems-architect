@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { CaseStudyTechnicalDepth, CaseStudyEvidenceScope, ProductivityComparison, PartnershipIllustration } from "@/components/CaseStudyDepth";
 import { ConfidentialityNote } from "@/components/ConfidentialityNote";
 import { ContactPanel } from "@/components/ContactPanel";
 import { Section } from "@/components/Section";
@@ -51,17 +52,18 @@ export default async function CaseStudyPage({ params }: PageProps) {
 
         <Section eyebrow="Operating model" title="Architecture, adoption, and evidence in one loop">
           <div className="grid gap-4 md:grid-cols-3">
-            {study.approach.map((step, index) => (
+            {study.approach.map((step) => (
               <div key={step.title} className="border-t border-black/10 pt-5 dark:border-white/10">
-                <p className="text-xs font-semibold tracking-[0.22em] text-accent">0{index + 1}</p>
-                <h2 className="mt-5 text-2xl font-semibold text-foreground">{step.title}</h2>
+                <h3 className="text-2xl font-semibold text-foreground">{step.title}</h3>
                 <p className="mt-4 text-sm leading-7 text-muted">{step.description}</p>
               </div>
             ))}
           </div>
         </Section>
 
-        <Section eyebrow="Evidence" title="What changed" className="border-y border-black/10 bg-surface dark:border-white/10">
+        <CaseStudyTechnicalDepth slug={study.slug} />
+
+        <Section eyebrow="Evidence" title="Reported outcomes and evidence" className="border-y border-black/10 bg-surface dark:border-white/10">
           <div className="grid gap-px overflow-hidden rounded-xl border border-black/10 bg-black/10 dark:border-white/10 dark:bg-white/10 sm:grid-cols-2 lg:grid-cols-4">
             {study.evidence.map((item) => (
               <div key={item.label} className="bg-background p-6">
@@ -70,8 +72,12 @@ export default async function CaseStudyPage({ params }: PageProps) {
               </div>
             ))}
           </div>
+          {study.slug === "measuring-design-system-impact" && <ProductivityComparison />}
           <p className="mt-10 max-w-4xl text-lg leading-9 text-foreground">{study.outcome}</p>
         </Section>
+
+        {study.slug === "ai-platform-observability" && <PartnershipIllustration />}
+        <CaseStudyEvidenceScope slug={study.slug} />
 
         <Section eyebrow="Reflection" title="The transferable lesson">
           <p className="max-w-4xl text-xl leading-9 text-foreground">{study.reflection}</p>

@@ -28,21 +28,21 @@ export const caseStudies: CaseStudy[] = [
     organization: "Money Forward, Inc.",
     period: "2024 - Present",
     summary:
-      "Defining the technical and adoption strategy for a shared UI platform across a complex SaaS environment while respecting the autonomy of individual product teams.",
+      "Evolving a business-focused UI library into a reusable, adaptable platform for autonomous product teams with different visual and migration requirements.",
     contribution:
-      "I define the platform vision, technical architecture, and adoption strategy, then build alignment across engineering, design, product management, and teams in Japan, Vietnam, and India.",
+      "I shape the platform architecture and adoption strategy, including color-token analysis, CLI-based theme switching, and a design-led standardization approach. I build alignment across engineering, design, product management, and teams in Japan, Vietnam, and India.",
     challenge:
-      "A shared platform in a multi-product organization must create meaningful consistency without assuming that every team has the same constraints. The work requires architecture, evidence, migration support, and trusted relationships - not only a component library.",
+      "Autonomous product teams had evolved distinct technology stacks and UI designs. Earlier design standardization left teams maintaining separate UI components. The initial shared library covered business-domain designs and was easier to use for new products than to integrate into existing products.",
     approach: [
       {
-        title: "Create a trusted foundation",
+        title: "Extend the shared foundation",
         description:
-          "Establish scalable React and TypeScript architecture, component-driven development practices, and shared quality expectations.",
+          "Analyze color tokens and introduce CLI-based theme switching to extend reuse beyond business-domain products.",
       },
       {
         title: "Design for adoption",
         description:
-          "Connect platform decisions to product-team needs, make integration value visible, and support adoption across organizational boundaries.",
+          "Separate design standardization from implementation rigidity. Support engineers in adapting existing products while partnering with designers on shared standards.",
       },
       {
         title: "Measure the system",
@@ -57,12 +57,52 @@ export const caseStudies: CaseStudy[] = [
       { value: "14.9% / 30.9%", label: "higher measured engineering / design quality scores" },
     ],
     outcome:
-      "The shared platform became an organizational capability rather than a central team's isolated asset, with measurable improvements in delivery speed and UI quality in equivalent-screen comparisons.",
+      "The platform became usable beyond the business domain and gained acceptance among existing products as an internal standard. Separate comparative evaluations reported improvements in delivery time and UI quality; these figures describe platform value rather than the isolated effects of either decision.",
     reflection:
-      "The most transferable lesson is that platform leverage comes from the combination of durable technical contracts and an adoption model that treats teams as partners.",
-    tags: ["React", "TypeScript", "Design systems", "Platform strategy", "Adoption"],
+      "Shared implementation does not require identical visual expression, and design consistency does not require rigid integration. Platform leverage depends on making the shared path valuable enough for autonomous teams to adopt.",
+    tags: ["React", "TypeScript", "Design systems", "Design tokens", "Theming", "Platform strategy", "Migration"],
     confidentiality:
       "This case study uses approved aggregate measures and a conceptual operating model. Internal repositories, product details, source code, and implementation diagrams are intentionally excluded.",
+  },
+  {
+    slug: "measuring-design-system-impact",
+    title: "Measuring the Business Impact of Design Systems",
+    context: "Engineering productivity and UI quality",
+    organization: "Money Forward, Inc.",
+    period: "Within current role",
+    summary:
+      "A counterbalanced within-subject experiment with four designers and four frontend engineers, comparing back-office UI tasks with and without the shared design system.",
+    contribution:
+      "I lead the platform architecture and adoption strategy. Comparative evaluation provides evidence of the shared platform's value to both engineers and designers, alongside repository adoption and usage evidence.",
+    challenge:
+      "Adoption measures reach, not value. A platform can be widely installed without making delivery easier or improving the resulting experience. The meaningful question is whether teams can deliver equivalent UI work more efficiently while maintaining or improving quality.",
+    approach: [
+      {
+        title: "Compare the same task",
+        description: "Each of four designers and four engineers completed the same role-specific back-office UI task with and without the shared design system. Within each group, two participants started without the system and two started with it."
+      },
+      {
+        title: "Evaluate quality alongside speed",
+        description: "Measure task completion time and evaluate the resulting work against task-specific, five-point rubric criteria. UI quality included design fidelity, accessibility compliance, and interaction quality. AI and human evaluations were averaged.",
+      },
+      {
+        title: "Interpret within scope",
+        description: "Calculate improvement rates for each participant first, then average the rates within the designer and engineer groups. Interpret the results as task-level evidence, not production-wide or AI-specific productivity gains.",
+      },
+    ],
+    evidence: [
+      { value: "48.8%", label: "less engineering UI implementation time" },
+      { value: "61.4%", label: "less UI design time" },
+      { value: "14.9%", label: "higher engineering UI quality score" },
+      { value: "30.9%", label: "higher design UI quality score" },
+    ],
+    outcome:
+      "The comparative evaluations reported improvements in both time and measured UI quality. These are the same platform outcomes described in the architecture case study, not additional independent results.",
+    reflection:
+      "Treat productivity and quality as complementary dimensions of platform value. A credible platform strategy makes the measurement conditions visible, acknowledges uncertainty, and avoids generalizing a bounded comparison to every team.",
+    tags: ["Developer productivity", "Design systems", "UI quality", "Accessibility", "Comparative evaluation"],
+    confidentiality:
+      "Only previously reported aggregate outcomes are shown. Internal tasks, participant-level data, and scoring artifacts are not disclosed. The number of participants and comparison design are reported; raw timings, detailed rubrics, and the full evaluation protocol are not published here.",
   },
   {
     slug: "ai-platform-observability",
