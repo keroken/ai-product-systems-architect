@@ -70,6 +70,13 @@ try:
                         check_overflow(page,tag+" no page overflow")
                         if route == "/":
                             record(tag+" responsive primary navigation",page.get_by_role("navigation",name="Primary navigation",exact=True).is_visible()==(width==1440))
+                            record(tag+" brand and controls do not overlap",page.evaluate("""() => {
+                                const brand=document.querySelector('.ns-brand span');
+                                const adjacent=innerWidth<1280 ? document.querySelector('.ns-theme-menu summary') : document.querySelector('nav[aria-label="Primary navigation"]');
+                                const range=document.createRange();
+                                range.selectNodeContents(brand);
+                                return Array.from(range.getClientRects()).every(rect=>rect.right <= adjacent.getBoundingClientRect().left-2);
+                            }"""))
                         if route == "/design-system/components":
                             page.get_by_label("Preview theme").select_option(theme)
                             page.get_by_label("Preview appearance").select_option(mode)

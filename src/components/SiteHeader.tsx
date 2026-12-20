@@ -15,7 +15,7 @@ export function SiteHeader() {
     <header className="sticky top-0 z-20 border-b border-border bg-background/85 backdrop-blur-xl">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 sm:gap-6 sm:px-5 py-4 sm:px-8 lg:px-10">
         <Link href="/" className="ns-brand group min-w-0 w-fit">
-          <span className="block text-sm font-semibold uppercase tracking-[0.12em] sm:tracking-[0.22em] text-foreground">
+          <span className="block max-w-full text-xs font-semibold uppercase tracking-[0.06em] text-foreground [overflow-wrap:anywhere] sm:text-sm sm:tracking-[0.22em]">
             KENICHI SHINAGAWA
           </span>
           <span className="mt-1 hidden text-xs text-muted sm:block">
