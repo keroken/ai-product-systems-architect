@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Link } from "@/design-system/components";
 import { profile } from "@/content/profile";
 
 type HeroProps = {
@@ -23,19 +23,9 @@ export function Hero({
   aside = profile.roleLine,
 }: HeroProps) {
   const action = (href: string, label: string, primary = false) => {
-    const className = primary
-      ? "inline-flex min-h-12 items-center justify-center rounded-full bg-foreground px-6 text-sm font-semibold text-background transition hover:opacity-85 focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-4 focus:ring-offset-background"
-      : "inline-flex min-h-12 items-center justify-center rounded-full border border-black/15 px-6 text-sm font-semibold text-foreground transition hover:border-foreground dark:border-white/20 focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-4 focus:ring-offset-background";
-
-    return href.startsWith("http") || href.startsWith("mailto:") ? (
-      <a href={href} className={className} target={href.startsWith("http") ? "_blank" : undefined} rel={href.startsWith("http") ? "noreferrer" : undefined}>
-        {label}
-      </a>
-    ) : (
-      <Link href={href} className={className}>
-        {label}
-      </Link>
-    );
+    return <Link href={href} variant={primary ? "primary" : "secondary"} size="lg"
+      target={href.startsWith("http") ? "_blank" : undefined}
+      rel={href.startsWith("http") ? "noreferrer" : undefined}>{label}</Link>;
   };
 
   return (

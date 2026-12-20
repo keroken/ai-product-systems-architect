@@ -64,3 +64,16 @@ pnpm build
 3. Check desktop and mobile layouts, navigation, links, and the workflow interaction.
 4. Push the approved source to the existing GitHub repository.
 5. Verify the deployment at `https://kenichishinagawa.com`.
+
+## NextStage — Phase 3A
+
+The portfolio now consumes an original token-driven foundation. Vancouver is the default brand theme and follows the system light/dark preference. Gallery previews can override appearance locally; a global preference switch and alternate brand themes are future work.
+
+- `/design-system` — architecture and live specimen
+- `/design-system/foundations` — palette, theme preview, semantic mappings and scales
+- `/design-system/components` — seven shared React primitives with contracts and examples
+- `/nextstage/manifest.json` — generated machine-readable design context
+
+Run `pnpm ds:build` after editing token or component contract JSON. Commit the generated CSS, TypeScript contract constants and static JSON together. `pnpm ds:check` validates references, example variants and sizes, selected contrast pairs and generated artifact freshness. Build runs this check through prebuild. Human review remains necessary for semantic behavior and accessibility.
+
+See `docs/design-system/phase3a.md` for boundaries and migration notes.

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Button, Status } from "@/design-system/components";
 
 type Finding = {
   dimension: string;
@@ -9,11 +10,11 @@ type Finding = {
   recommendation: string;
 };
 
-const statusStyles: Record<Finding["status"], string> = {
-  "Review needed": "border-accent/35 bg-accent/10 text-accent",
-  "No issue detected": "border-foreground/15 bg-foreground/5 text-foreground",
-  "Insufficient evidence": "border-muted/30 bg-muted/10 text-muted",
-};
+const statusVariants = {
+  "Review needed": "attention",
+  "No issue detected": "positive",
+  "Insufficient evidence": "neutral",
+} as const;
 
 const products: { name: string; adoption: string; findings: Finding[] }[] = [
   {
@@ -74,7 +75,7 @@ export function UIHealthDemo() {
       <div className="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         {product.findings.map((finding) => (
           <article key={`${product.name}-${finding.dimension}`} className="flex min-w-0 flex-col rounded-xl border border-black/10 bg-background p-5 dark:border-white/10">
-            <p className={`w-fit rounded-full border px-2.5 py-1 text-xs font-semibold ${statusStyles[finding.status]}`}>{finding.status}</p>
+            <Status variant={statusVariants[finding.status]}>{finding.status}</Status>
             <h3 className="mt-4 text-xl font-semibold text-foreground">{finding.dimension}</h3>
             <p className="mt-4 text-xs font-semibold uppercase tracking-wide text-muted">Illustrative evidence</p>
             <p className="mt-2 text-sm leading-6 text-foreground">{finding.evidence}</p>
@@ -88,7 +89,7 @@ export function UIHealthDemo() {
           <p className="font-semibold text-foreground">Human review gate</p>
           <p role="status" aria-live="polite" aria-atomic="true" className="mt-1 text-sm leading-6 text-muted">{reviewed ? "Recommendations marked as reviewed in this demo. No real action was taken." : "Review the evidence with product teams. Findings are not personal performance scores, and no changes are made automatically."}</p>
         </div>
-        <button type="button" aria-pressed={reviewed} onClick={() => setReviewed(!reviewed)} className="min-h-11 shrink-0 rounded-full border border-foreground/30 px-5 text-sm font-semibold text-foreground transition hover:border-foreground hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background">{reviewed ? "Reset review" : "Mark as reviewed"}</button>
+        <Button variant="secondary" aria-pressed={reviewed} onClick={() => setReviewed(!reviewed)} className="shrink-0">{reviewed ? "Reset review" : "Mark as reviewed"}</Button>
       </div>
       </div>
     </div>

@@ -1,0 +1,7 @@
+# NextStage — foundation decisions
+
+- Canonical JSON token source: preserve the seven supplied Vancouver colors; add three supporting neutrals. Brand identity and appearance mode are separate. Root follows system mode; gallery overrides are scoped. More brand themes can be added to the same role mapping.
+- Compile deterministic CSS and a public JSON manifest. Do not edit generated outputs. Direct aliases reference palette keys; no nested alias chains are supported in this release. Selected contrast checks cover text, actions, focus, control boundaries and status pairs in both modes.
+- Component variants and size unions are derived from generated contract constants. Human-readable semantic constraints are documented, not fully runtime-enforced. Example variant/size checks do not prove arbitrary JSX is valid.
+- Original CSS classes implement primitives while Tailwind remains for page layout. Legacy five color variables are aliases for semantic roles. Hero and header contact actions, Section container and label, shared Card, home status, workflow textarea, and UI health review action/status use the registry; outstanding route-specific styling, metadata image, and remaining controls are Phase 3B migration work.
+- Gallery imports production components. No live AI, MCP, Figma sync, runtime composition validator, comprehensive accessibility conformance or visual regression suite is claimed. Manifest is agent-readable context, not an agent integration.

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { Link as ActionLink } from "@/design-system/components";
 import { usePathname } from "next/navigation";
 import { navItems, profile } from "@/content/profile";
 
@@ -23,7 +24,7 @@ export function SiteHeader() {
         </Link>
         <nav
           aria-label="Primary navigation"
-          className="hidden items-center gap-5 text-sm lg:flex"
+          className="hidden items-center gap-5 text-sm xl:flex"
         >
           {navItems.map((item) => (
             <Link
@@ -39,14 +40,9 @@ export function SiteHeader() {
               {item.label}
             </Link>
           ))}
-          <a
-            href={`mailto:${profile.email}`}
-            className="rounded-full border border-foreground/20 px-4 py-2 font-semibold text-foreground transition hover:bg-foreground hover:text-background focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-4 focus:ring-offset-background"
-          >
-            Contact
-          </a>
+          <ActionLink href={`mailto:${profile.email}`} variant="secondary" size="sm">Contact</ActionLink>
         </nav>
-        <details className="group relative lg:hidden">
+        <details className="group relative xl:hidden">
           <summary className="cursor-pointer list-none rounded-full border border-foreground/20 px-4 py-2 text-sm font-semibold text-foreground marker:content-none focus:outline-none focus:ring-2 focus:ring-accent">
             Menu
           </summary>
@@ -68,12 +64,7 @@ export function SiteHeader() {
                 {item.label}
               </Link>
             ))}
-            <a
-              href={`mailto:${profile.email}`}
-              className="mt-2 block rounded-lg bg-foreground px-4 py-3 text-center text-sm font-semibold text-background"
-            >
-              Contact
-            </a>
+            <ActionLink href={`mailto:${profile.email}`} variant="primary" className="mt-2 w-full">Contact</ActionLink>
           </nav>
         </details>
       </div>

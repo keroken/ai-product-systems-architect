@@ -17,6 +17,7 @@ export const profile = {
 export const navItems = [
   { href: "/", label: "Index" },
   { href: "/case-studies", label: "Work" },
+  { href: "/design-system", label: "Design System" },
   { href: "/workflow", label: "AI-Native Practice" },
   { href: "/thinking", label: "Thinking" },
   { href: "/about", label: "About" },
