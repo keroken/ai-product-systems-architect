@@ -1,0 +1,544 @@
+{
+  "name": "NextStage",
+  "schemaVersion": 1,
+  "defaultTheme": "vancouver",
+  "tokens": {
+    "schemaVersion": 1,
+    "palette": {
+      "forest": "#163C35",
+      "cedar": "#38705C",
+      "moss": "#92AF99",
+      "coastal-mist": "#78AFBF",
+      "mountain-slate": "#405E77",
+      "stone": "#D5D6CC",
+      "copper": "#C48A54",
+      "fog-paper": "#F6F7F3",
+      "white": "#FFFFFF",
+      "deep-forest": "#102923"
+    },
+    "scales": {
+      "space": {
+        "1": "0.25rem",
+        "2": "0.5rem",
+        "3": "0.75rem",
+        "4": "1rem",
+        "6": "1.5rem",
+        "8": "2rem",
+        "12": "3rem",
+        "16": "4rem"
+      },
+      "radius": {
+        "sm": "0.375rem",
+        "md": "0.5rem",
+        "lg": "0.75rem",
+        "pill": "999px"
+      },
+      "font": {
+        "sans": "Inter, system-ui, sans-serif",
+        "mono": "SFMono-Regular, Consolas, monospace"
+      },
+      "type": {
+        "label": "0.875rem",
+        "body": "1rem",
+        "heading": "1.5rem",
+        "display": "3rem"
+      },
+      "weight": {
+        "normal": "400",
+        "strong": "600"
+      },
+      "line": {
+        "body": "1.65",
+        "heading": "1.15"
+      },
+      "motion": {
+        "fast": "150ms"
+      },
+      "border": {
+        "width": "1px",
+        "focus-width": "2px"
+      },
+      "size": {
+        "control-sm": "2.25rem",
+        "control-md": "2.75rem",
+        "control-lg": "3rem",
+        "container": "80rem"
+      }
+    },
+    "themes": {
+      "vancouver": {
+        "light": {
+          "surface.canvas": "fog-paper",
+          "surface.panel": "white",
+          "text.primary": "forest",
+          "text.secondary": "mountain-slate",
+          "action.primary.background": "cedar",
+          "action.primary.foreground": "white",
+          "action.primary.hover": "forest",
+          "action.secondary.foreground": "mountain-slate",
+          "focus.ring": "mountain-slate",
+          "border.subtle": "stone",
+          "border.control": "cedar",
+          "accent.warm": "copper",
+          "status.neutral.background": "stone",
+          "status.neutral.foreground": "deep-forest",
+          "status.positive.background": "moss",
+          "status.positive.foreground": "deep-forest",
+          "status.attention.background": "copper",
+          "status.attention.foreground": "deep-forest"
+        },
+        "dark": {
+          "surface.canvas": "deep-forest",
+          "surface.panel": "forest",
+          "text.primary": "fog-paper",
+          "text.secondary": "stone",
+          "action.primary.background": "moss",
+          "action.primary.foreground": "deep-forest",
+          "action.primary.hover": "coastal-mist",
+          "action.secondary.foreground": "coastal-mist",
+          "focus.ring": "coastal-mist",
+          "border.subtle": "cedar",
+          "border.control": "moss",
+          "accent.warm": "copper",
+          "status.neutral.background": "stone",
+          "status.neutral.foreground": "deep-forest",
+          "status.positive.background": "moss",
+          "status.positive.foreground": "deep-forest",
+          "status.attention.background": "copper",
+          "status.attention.foreground": "deep-forest"
+        }
+      }
+    }
+  },
+  "components": [
+    {
+      "id": "Button",
+      "intent": "Trigger an action on the current page.",
+      "variants": [
+        "primary",
+        "secondary",
+        "quiet"
+      ],
+      "sizes": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "semantics": "Native button. Use a visible label; icon-only actions need an accessible name. Navigation uses Link.",
+      "tokenRoles": [
+        "action.primary.background",
+        "action.primary.foreground",
+        "action.secondary.foreground",
+        "focus.ring"
+      ],
+      "example": "<Button variant=\"primary\" size=\"md\">Save changes</Button>"
+    },
+    {
+      "id": "Link",
+      "intent": "Navigate to a destination.",
+      "variants": [
+        "primary",
+        "secondary",
+        "quiet",
+        "text"
+      ],
+      "sizes": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "semantics": "Anchor with href and descriptive link text. Never use it for a form action.",
+      "tokenRoles": [
+        "action.primary.background",
+        "action.primary.foreground",
+        "action.secondary.foreground",
+        "focus.ring"
+      ],
+      "example": "<Link href=\"/case-studies\" variant=\"secondary\">View work</Link>"
+    },
+    {
+      "id": "Card",
+      "intent": "Group related information into a readable surface.",
+      "variants": [
+        "default",
+        "flat"
+      ],
+      "sizes": [],
+      "semantics": "Non-interactive article. Keep heading levels appropriate to the surrounding page.",
+      "tokenRoles": [
+        "surface.panel",
+        "text.primary",
+        "border.subtle"
+      ],
+      "example": "<Card><h3>Integration health</h3><p>Review usage evidence.</p></Card>"
+    },
+    {
+      "id": "Status",
+      "intent": "Communicate a named semantic state.",
+      "variants": [
+        "neutral",
+        "positive",
+        "attention"
+      ],
+      "sizes": [],
+      "semantics": "Always include a meaningful visible text label. Color alone does not communicate status.",
+      "tokenRoles": [
+        "status.neutral.background",
+        "status.neutral.foreground",
+        "status.positive.background",
+        "status.positive.foreground",
+        "status.attention.background",
+        "status.attention.foreground"
+      ],
+      "example": "<Status variant=\"attention\">Needs review</Status>"
+    },
+    {
+      "id": "Textarea",
+      "intent": "Collect multiline text.",
+      "variants": [],
+      "sizes": [],
+      "semantics": "Native textarea with associated label. Use id and describe errors with associated text.",
+      "tokenRoles": [
+        "surface.canvas",
+        "text.primary",
+        "text.secondary",
+        "border.control",
+        "focus.ring"
+      ],
+      "example": "<Textarea id=\"note\" label=\"Project note\" rows={3} />"
+    },
+    {
+      "id": "Text",
+      "intent": "Express typographic hierarchy with a semantic HTML element.",
+      "variants": [
+        "label",
+        "body",
+        "heading",
+        "display"
+      ],
+      "sizes": [],
+      "semantics": "Choose an appropriate heading or paragraph element independently of visual size.",
+      "tokenRoles": [
+        "text.primary",
+        "text.secondary",
+        "action.secondary.foreground"
+      ],
+      "example": "<Text as=\"h2\" variant=\"heading\">Foundations</Text>"
+    },
+    {
+      "id": "Container",
+      "intent": "Constrain content width and provide consistent page gutters.",
+      "variants": [],
+      "sizes": [],
+      "semantics": "Non-interactive layout div; preserve document order.",
+      "tokenRoles": [],
+      "example": "<Container>Page content</Container>"
+    }
+  ],
+  "contrastChecks": [
+    {
+      "theme": "vancouver",
+      "mode": "light",
+      "foreground": "text.primary",
+      "background": "surface.canvas",
+      "ratio": 11.27,
+      "minimum": 4.5
+    },
+    {
+      "theme": "vancouver",
+      "mode": "light",
+      "foreground": "text.secondary",
+      "background": "surface.canvas",
+      "ratio": 6.33,
+      "minimum": 4.5
+    },
+    {
+      "theme": "vancouver",
+      "mode": "light",
+      "foreground": "action.secondary.foreground",
+      "background": "surface.canvas",
+      "ratio": 6.33,
+      "minimum": 4.5
+    },
+    {
+      "theme": "vancouver",
+      "mode": "light",
+      "foreground": "focus.ring",
+      "background": "surface.canvas",
+      "ratio": 6.33,
+      "minimum": 3
+    },
+    {
+      "theme": "vancouver",
+      "mode": "light",
+      "foreground": "border.control",
+      "background": "surface.canvas",
+      "ratio": 5.36,
+      "minimum": 3
+    },
+    {
+      "theme": "vancouver",
+      "mode": "light",
+      "foreground": "action.primary.background",
+      "background": "surface.canvas",
+      "ratio": 5.36,
+      "minimum": 3
+    },
+    {
+      "theme": "vancouver",
+      "mode": "light",
+      "foreground": "action.primary.hover",
+      "background": "surface.canvas",
+      "ratio": 11.27,
+      "minimum": 3
+    },
+    {
+      "theme": "vancouver",
+      "mode": "light",
+      "foreground": "text.primary",
+      "background": "surface.panel",
+      "ratio": 12.13,
+      "minimum": 4.5
+    },
+    {
+      "theme": "vancouver",
+      "mode": "light",
+      "foreground": "text.secondary",
+      "background": "surface.panel",
+      "ratio": 6.81,
+      "minimum": 4.5
+    },
+    {
+      "theme": "vancouver",
+      "mode": "light",
+      "foreground": "action.secondary.foreground",
+      "background": "surface.panel",
+      "ratio": 6.81,
+      "minimum": 4.5
+    },
+    {
+      "theme": "vancouver",
+      "mode": "light",
+      "foreground": "focus.ring",
+      "background": "surface.panel",
+      "ratio": 6.81,
+      "minimum": 3
+    },
+    {
+      "theme": "vancouver",
+      "mode": "light",
+      "foreground": "border.control",
+      "background": "surface.panel",
+      "ratio": 5.77,
+      "minimum": 3
+    },
+    {
+      "theme": "vancouver",
+      "mode": "light",
+      "foreground": "action.primary.background",
+      "background": "surface.panel",
+      "ratio": 5.77,
+      "minimum": 3
+    },
+    {
+      "theme": "vancouver",
+      "mode": "light",
+      "foreground": "action.primary.hover",
+      "background": "surface.panel",
+      "ratio": 12.13,
+      "minimum": 3
+    },
+    {
+      "theme": "vancouver",
+      "mode": "light",
+      "foreground": "action.primary.foreground",
+      "background": "action.primary.background",
+      "ratio": 5.77,
+      "minimum": 4.5
+    },
+    {
+      "theme": "vancouver",
+      "mode": "light",
+      "foreground": "action.primary.foreground",
+      "background": "action.primary.hover",
+      "ratio": 12.13,
+      "minimum": 4.5
+    },
+    {
+      "theme": "vancouver",
+      "mode": "light",
+      "foreground": "status.neutral.foreground",
+      "background": "status.neutral.background",
+      "ratio": 10.5,
+      "minimum": 4.5
+    },
+    {
+      "theme": "vancouver",
+      "mode": "light",
+      "foreground": "status.positive.foreground",
+      "background": "status.positive.background",
+      "ratio": 6.46,
+      "minimum": 4.5
+    },
+    {
+      "theme": "vancouver",
+      "mode": "light",
+      "foreground": "status.attention.foreground",
+      "background": "status.attention.background",
+      "ratio": 5.22,
+      "minimum": 4.5
+    },
+    {
+      "theme": "vancouver",
+      "mode": "dark",
+      "foreground": "text.primary",
+      "background": "surface.canvas",
+      "ratio": 14.31,
+      "minimum": 4.5
+    },
+    {
+      "theme": "vancouver",
+      "mode": "dark",
+      "foreground": "text.secondary",
+      "background": "surface.canvas",
+      "ratio": 10.5,
+      "minimum": 4.5
+    },
+    {
+      "theme": "vancouver",
+      "mode": "dark",
+      "foreground": "action.secondary.foreground",
+      "background": "surface.canvas",
+      "ratio": 6.37,
+      "minimum": 4.5
+    },
+    {
+      "theme": "vancouver",
+      "mode": "dark",
+      "foreground": "focus.ring",
+      "background": "surface.canvas",
+      "ratio": 6.37,
+      "minimum": 3
+    },
+    {
+      "theme": "vancouver",
+      "mode": "dark",
+      "foreground": "border.control",
+      "background": "surface.canvas",
+      "ratio": 6.46,
+      "minimum": 3
+    },
+    {
+      "theme": "vancouver",
+      "mode": "dark",
+      "foreground": "action.primary.background",
+      "background": "surface.canvas",
+      "ratio": 6.46,
+      "minimum": 3
+    },
+    {
+      "theme": "vancouver",
+      "mode": "dark",
+      "foreground": "action.primary.hover",
+      "background": "surface.canvas",
+      "ratio": 6.37,
+      "minimum": 3
+    },
+    {
+      "theme": "vancouver",
+      "mode": "dark",
+      "foreground": "text.primary",
+      "background": "surface.panel",
+      "ratio": 11.27,
+      "minimum": 4.5
+    },
+    {
+      "theme": "vancouver",
+      "mode": "dark",
+      "foreground": "text.secondary",
+      "background": "surface.panel",
+      "ratio": 8.27,
+      "minimum": 4.5
+    },
+    {
+      "theme": "vancouver",
+      "mode": "dark",
+      "foreground": "action.secondary.foreground",
+      "background": "surface.panel",
+      "ratio": 5.01,
+      "minimum": 4.5
+    },
+    {
+      "theme": "vancouver",
+      "mode": "dark",
+      "foreground": "focus.ring",
+      "background": "surface.panel",
+      "ratio": 5.01,
+      "minimum": 3
+    },
+    {
+      "theme": "vancouver",
+      "mode": "dark",
+      "foreground": "border.control",
+      "background": "surface.panel",
+      "ratio": 5.09,
+      "minimum": 3
+    },
+    {
+      "theme": "vancouver",
+      "mode": "dark",
+      "foreground": "action.primary.background",
+      "background": "surface.panel",
+      "ratio": 5.09,
+      "minimum": 3
+    },
+    {
+      "theme": "vancouver",
+      "mode": "dark",
+      "foreground": "action.primary.hover",
+      "background": "surface.panel",
+      "ratio": 5.01,
+      "minimum": 3
+    },
+    {
+      "theme": "vancouver",
+      "mode": "dark",
+      "foreground": "action.primary.foreground",
+      "background": "action.primary.background",
+      "ratio": 6.46,
+      "minimum": 4.5
+    },
+    {
+      "theme": "vancouver",
+      "mode": "dark",
+      "foreground": "action.primary.foreground",
+      "background": "action.primary.hover",
+      "ratio": 6.37,
+      "minimum": 4.5
+    },
+    {
+      "theme": "vancouver",
+      "mode": "dark",
+      "foreground": "status.neutral.foreground",
+      "background": "status.neutral.background",
+      "ratio": 10.5,
+      "minimum": 4.5
+    },
+    {
+      "theme": "vancouver",
+      "mode": "dark",
+      "foreground": "status.positive.foreground",
+      "background": "status.positive.background",
+      "ratio": 6.46,
+      "minimum": 4.5
+    },
+    {
+      "theme": "vancouver",
+      "mode": "dark",
+      "foreground": "status.attention.foreground",
+      "background": "status.attention.background",
+      "ratio": 5.22,
+      "minimum": 4.5
+    }
+  ]
+}

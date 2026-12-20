@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Container, Text } from "@/design-system/components";
 
 type SectionProps = {
   eyebrow?: string;
@@ -11,14 +12,14 @@ type SectionProps = {
 export function Section({ eyebrow, title, description, children, className = "" }: SectionProps) {
   return (
     <section className={`w-full ${className}`}>
-      <div className="mx-auto w-full max-w-7xl px-5 py-16 sm:px-8 sm:py-20 lg:px-10">
+      <Container className="py-16 sm:py-20">
         {(eyebrow || title || description) && (
           <div className="mb-10 grid gap-5 md:grid-cols-[0.7fr_1.3fr] md:items-end">
             <div>
               {eyebrow && (
-                <p className="text-xs font-semibold uppercase tracking-[0.24em] text-accent">
+                <Text variant="label" tone="accent" className="uppercase tracking-[0.24em]">
                   {eyebrow}
-                </p>
+                </Text>
               )}
               {title && (
                 <h2 className="mt-3 max-w-3xl text-3xl font-semibold leading-tight text-foreground sm:text-4xl">
@@ -30,7 +31,7 @@ export function Section({ eyebrow, title, description, children, className = "" 
           </div>
         )}
         {children}
-      </div>
+      </Container>
     </section>
   );
 }

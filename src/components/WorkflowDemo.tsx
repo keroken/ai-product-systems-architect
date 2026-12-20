@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { buildWorkflowOutput } from "@/lib/content";
-import { Card } from "./Card";
+import { Card, Textarea } from "@/design-system/components";
 
 export function WorkflowDemo() {
   const [productIdea, setProductIdea] = useState(
@@ -13,17 +13,9 @@ export function WorkflowDemo() {
   return (
     <div className="grid gap-6 lg:grid-cols-[0.85fr_1.15fr]">
       <Card className="h-fit">
-        <label htmlFor="product-idea" className="text-sm font-semibold text-foreground">
-          Product idea
-        </label>
-        <textarea
-          id="product-idea"
-          value={productIdea}
+        <Textarea id="product-idea" label="Product idea" value={productIdea}
           onChange={(event) => setProductIdea(event.target.value)}
-          rows={8}
-          className="mt-4 w-full resize-none rounded-md border border-black/15 bg-background p-4 text-base leading-7 text-foreground outline-none transition placeholder:text-muted focus:border-accent focus:ring-2 focus:ring-accent/30 dark:border-white/15"
-          placeholder="Describe the product you want to explore..."
-        />
+          rows={8} placeholder="Describe the product you want to explore..." />
         <p className="mt-4 text-sm leading-6 text-muted">
           Concept artifact: this demo uses local deterministic logic only. It does not call an
           external model or use company data.

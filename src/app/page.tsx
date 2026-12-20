@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Link as ActionLink, Status } from "@/design-system/components";
 import { CaseStudyPreview } from "@/components/CaseStudyPreview";
 import { ContactPanel } from "@/components/ContactPanel";
 import { ExperienceTimeline } from "@/components/ExperienceTimeline";
@@ -39,7 +40,7 @@ export default function Home() {
           {platformDirection.map((item) => (
             <article key={item.title} className="border-b border-black/10 p-6 last:border-b-0 dark:border-white/10 md:border-b-0 lg:p-8">
               <div className="flex items-center justify-between gap-4">
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">{item.status}</p>
+                <Status variant={item.status === "Established practice" ? "positive" : "neutral"}>{item.status}</Status>
                 <span aria-hidden="true" className="font-mono text-xs text-muted">{item.number}</span>
               </div>
               <h3 className="mt-3 text-2xl font-semibold text-foreground">{item.title}</h3>
@@ -66,6 +67,9 @@ export default function Home() {
             <CaseStudyPreview key={study.slug} study={study} index={index} />
           ))}
         </div>
+      </Section>
+      <Section eyebrow="NextStage" title="The design system behind this portfolio" description="Explore the shared components, Vancouver tokens and machine-readable contracts used to build this site.">
+        <ActionLink href="/design-system" variant="primary">Explore NextStage</ActionLink>
       </Section>
       <Section
         eyebrow="AI-native practice"

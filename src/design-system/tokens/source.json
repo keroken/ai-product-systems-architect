@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "palette": {
+    "forest": "#163C35", "cedar": "#38705C", "moss": "#92AF99",
+    "coastal-mist": "#78AFBF", "mountain-slate": "#405E77", "stone": "#D5D6CC",
+    "copper": "#C48A54", "fog-paper": "#F6F7F3", "white": "#FFFFFF", "deep-forest": "#102923"
+  },
+  "scales": {
+    "space": {"1":"0.25rem","2":"0.5rem","3":"0.75rem","4":"1rem","6":"1.5rem","8":"2rem","12":"3rem","16":"4rem"},
+    "radius": {"sm":"0.375rem","md":"0.5rem","lg":"0.75rem","pill":"999px"},
+    "font": {"sans":"Inter, system-ui, sans-serif","mono":"SFMono-Regular, Consolas, monospace"},
+    "type": {"label":"0.875rem","body":"1rem","heading":"1.5rem","display":"3rem"},
+    "weight": {"normal":"400","strong":"600"},
+    "line": {"body":"1.65","heading":"1.15"},
+    "motion": {"fast":"150ms"},
+    "border": {"width":"1px","focus-width":"2px"},
+    "size": {"control-sm":"2.25rem","control-md":"2.75rem","control-lg":"3rem","container":"80rem"}
+  },
+  "themes": {
+    "vancouver": {
+      "light": {
+        "surface.canvas":"fog-paper","surface.panel":"white","text.primary":"forest","text.secondary":"mountain-slate",
+        "action.primary.background":"cedar","action.primary.foreground":"white","action.primary.hover":"forest",
+        "action.secondary.foreground":"mountain-slate","focus.ring":"mountain-slate",
+        "border.subtle":"stone","border.control":"cedar","accent.warm":"copper",
+        "status.neutral.background":"stone","status.neutral.foreground":"deep-forest",
+        "status.positive.background":"moss","status.positive.foreground":"deep-forest",
+        "status.attention.background":"copper","status.attention.foreground":"deep-forest"
+      },
+      "dark": {
+        "surface.canvas":"deep-forest","surface.panel":"forest","text.primary":"fog-paper","text.secondary":"stone",
+        "action.primary.background":"moss","action.primary.foreground":"deep-forest","action.primary.hover":"coastal-mist",
+        "action.secondary.foreground":"coastal-mist","focus.ring":"coastal-mist",
+        "border.subtle":"cedar","border.control":"moss","accent.warm":"copper",
+        "status.neutral.background":"stone","status.neutral.foreground":"deep-forest",
+        "status.positive.background":"moss","status.positive.foreground":"deep-forest",
+        "status.attention.background":"copper","status.attention.foreground":"deep-forest"
+      }
+    }
+  }
+}

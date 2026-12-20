@@ -1,12 +1,14 @@
 @import "tailwindcss";
 
+@import "../design-system/generated/tokens.css";
+@import "../design-system/components.css";
+
 :root {
-  --background: #f7f5f0;
-  --foreground: #171511;
-  --surface: #fffdf8;
-  --muted: #665f55;
-  --accent: #9d3f2f;
-  color-scheme: light;
+  --background: var(--ns-surface-canvas);
+  --foreground: var(--ns-text-primary);
+  --surface: var(--ns-surface-panel);
+  --muted: var(--ns-text-secondary);
+  --accent: var(--ns-action-secondary-foreground);
 }
 
 @theme inline {
@@ -15,19 +17,8 @@
   --color-surface: var(--surface);
   --color-muted: var(--muted);
   --color-accent: var(--accent);
-  --font-sans: "Inter", "SF Pro Display", "Segoe UI", Arial, Helvetica, sans-serif;
-  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #11100e;
-    --foreground: #f2eee7;
-    --surface: #191713;
-    --muted: #b8afa2;
-    --accent: #e09368;
-    color-scheme: dark;
-  }
+  --font-sans: var(--ns-font-sans);
+  --font-mono: var(--ns-font-mono);
 }
 
 * {
