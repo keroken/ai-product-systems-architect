@@ -14,7 +14,28 @@
       "copper": "#C48A54",
       "fog-paper": "#F6F7F3",
       "white": "#FFFFFF",
-      "deep-forest": "#102923"
+      "deep-forest": "#102923",
+      "editorial-paper": "#F7F5F0",
+      "editorial-panel": "#FFFDF8",
+      "editorial-ink": "#171511",
+      "editorial-muted": "#665F55",
+      "editorial-clay": "#9D3F2F",
+      "editorial-dark": "#11100E",
+      "editorial-dark-panel": "#191713",
+      "editorial-light-text": "#F2EEE7",
+      "editorial-dark-muted": "#B8AFA2",
+      "editorial-copper": "#E09368",
+      "editorial-border": "#D8D0C5",
+      "tokyo-ai-indigo": "#243A6B",
+      "tokyo-shu-vermilion": "#D94C3F",
+      "tokyo-sakura": "#E8A6B1",
+      "tokyo-washi": "#F2E7D4",
+      "tokyo-matcha": "#73865B",
+      "tokyo-asagi": "#3AAAB6",
+      "tokyo-sumi": "#292B33",
+      "tokyo-deep-vermilion": "#A52F27",
+      "tokyo-midnight": "#171E32",
+      "tokyo-washi-shadow": "#CFC0A7"
     },
     "scales": {
       "space": {
@@ -106,6 +127,90 @@
           "status.positive.foreground": "deep-forest",
           "status.attention.background": "copper",
           "status.attention.foreground": "deep-forest"
+        }
+      },
+      "editorial": {
+        "light": {
+          "surface.canvas": "editorial-paper",
+          "surface.panel": "editorial-panel",
+          "text.primary": "editorial-ink",
+          "text.secondary": "editorial-muted",
+          "action.primary.background": "editorial-clay",
+          "action.primary.foreground": "white",
+          "action.primary.hover": "editorial-ink",
+          "action.secondary.foreground": "editorial-clay",
+          "focus.ring": "editorial-clay",
+          "border.subtle": "editorial-border",
+          "border.control": "editorial-muted",
+          "accent.warm": "editorial-copper",
+          "status.neutral.background": "stone",
+          "status.neutral.foreground": "deep-forest",
+          "status.positive.background": "moss",
+          "status.positive.foreground": "deep-forest",
+          "status.attention.background": "copper",
+          "status.attention.foreground": "deep-forest"
+        },
+        "dark": {
+          "surface.canvas": "editorial-dark",
+          "surface.panel": "editorial-dark-panel",
+          "text.primary": "editorial-light-text",
+          "text.secondary": "editorial-dark-muted",
+          "action.primary.background": "editorial-copper",
+          "action.primary.foreground": "editorial-dark",
+          "action.primary.hover": "editorial-light-text",
+          "action.secondary.foreground": "editorial-copper",
+          "focus.ring": "editorial-copper",
+          "border.subtle": "editorial-muted",
+          "border.control": "editorial-dark-muted",
+          "accent.warm": "editorial-copper",
+          "status.neutral.background": "stone",
+          "status.neutral.foreground": "deep-forest",
+          "status.positive.background": "moss",
+          "status.positive.foreground": "deep-forest",
+          "status.attention.background": "copper",
+          "status.attention.foreground": "deep-forest"
+        }
+      },
+      "tokyo": {
+        "light": {
+          "surface.canvas": "tokyo-washi",
+          "surface.panel": "white",
+          "text.primary": "tokyo-sumi",
+          "text.secondary": "tokyo-ai-indigo",
+          "action.primary.background": "tokyo-deep-vermilion",
+          "action.primary.foreground": "white",
+          "action.primary.hover": "tokyo-ai-indigo",
+          "action.secondary.foreground": "tokyo-ai-indigo",
+          "focus.ring": "tokyo-shu-vermilion",
+          "border.subtle": "tokyo-washi-shadow",
+          "border.control": "tokyo-matcha",
+          "accent.warm": "tokyo-shu-vermilion",
+          "status.neutral.background": "tokyo-washi-shadow",
+          "status.neutral.foreground": "tokyo-sumi",
+          "status.positive.background": "tokyo-asagi",
+          "status.positive.foreground": "tokyo-sumi",
+          "status.attention.background": "tokyo-sakura",
+          "status.attention.foreground": "tokyo-sumi"
+        },
+        "dark": {
+          "surface.canvas": "tokyo-midnight",
+          "surface.panel": "tokyo-sumi",
+          "text.primary": "tokyo-washi",
+          "text.secondary": "tokyo-sakura",
+          "action.primary.background": "tokyo-sakura",
+          "action.primary.foreground": "tokyo-sumi",
+          "action.primary.hover": "tokyo-asagi",
+          "action.secondary.foreground": "tokyo-asagi",
+          "focus.ring": "tokyo-asagi",
+          "border.subtle": "tokyo-ai-indigo",
+          "border.control": "tokyo-matcha",
+          "accent.warm": "tokyo-shu-vermilion",
+          "status.neutral.background": "tokyo-washi",
+          "status.neutral.foreground": "tokyo-sumi",
+          "status.positive.background": "tokyo-asagi",
+          "status.positive.foreground": "tokyo-sumi",
+          "status.attention.background": "tokyo-sakura",
+          "status.attention.foreground": "tokyo-sumi"
         }
       }
     }
@@ -233,6 +338,20 @@
       "semantics": "Non-interactive layout div; preserve document order.",
       "tokenRoles": [],
       "example": "<Container>Page content</Container>"
+    },
+    {
+      "id": "Select",
+      "intent": "Choose one option from a finite set.",
+      "variants": [],
+      "sizes": [],
+      "semantics": "Native select with associated visible label. Options require descriptive labels.",
+      "tokenRoles": [
+        "surface.panel",
+        "text.primary",
+        "border.control",
+        "focus.ring"
+      ],
+      "example": "<Select id=\"theme\" label=\"Theme\"><option value=\"vancouver\">Vancouver</option></Select>"
     }
   ],
   "contrastChecks": [
@@ -538,6 +657,614 @@
       "foreground": "status.attention.foreground",
       "background": "status.attention.background",
       "ratio": 5.22,
+      "minimum": 4.5
+    },
+    {
+      "theme": "editorial",
+      "mode": "light",
+      "foreground": "text.primary",
+      "background": "surface.canvas",
+      "ratio": 16.73,
+      "minimum": 4.5
+    },
+    {
+      "theme": "editorial",
+      "mode": "light",
+      "foreground": "text.secondary",
+      "background": "surface.canvas",
+      "ratio": 5.78,
+      "minimum": 4.5
+    },
+    {
+      "theme": "editorial",
+      "mode": "light",
+      "foreground": "action.secondary.foreground",
+      "background": "surface.canvas",
+      "ratio": 6.05,
+      "minimum": 4.5
+    },
+    {
+      "theme": "editorial",
+      "mode": "light",
+      "foreground": "focus.ring",
+      "background": "surface.canvas",
+      "ratio": 6.05,
+      "minimum": 3
+    },
+    {
+      "theme": "editorial",
+      "mode": "light",
+      "foreground": "border.control",
+      "background": "surface.canvas",
+      "ratio": 5.78,
+      "minimum": 3
+    },
+    {
+      "theme": "editorial",
+      "mode": "light",
+      "foreground": "action.primary.background",
+      "background": "surface.canvas",
+      "ratio": 6.05,
+      "minimum": 3
+    },
+    {
+      "theme": "editorial",
+      "mode": "light",
+      "foreground": "action.primary.hover",
+      "background": "surface.canvas",
+      "ratio": 16.73,
+      "minimum": 3
+    },
+    {
+      "theme": "editorial",
+      "mode": "light",
+      "foreground": "text.primary",
+      "background": "surface.panel",
+      "ratio": 17.94,
+      "minimum": 4.5
+    },
+    {
+      "theme": "editorial",
+      "mode": "light",
+      "foreground": "text.secondary",
+      "background": "surface.panel",
+      "ratio": 6.2,
+      "minimum": 4.5
+    },
+    {
+      "theme": "editorial",
+      "mode": "light",
+      "foreground": "action.secondary.foreground",
+      "background": "surface.panel",
+      "ratio": 6.48,
+      "minimum": 4.5
+    },
+    {
+      "theme": "editorial",
+      "mode": "light",
+      "foreground": "focus.ring",
+      "background": "surface.panel",
+      "ratio": 6.48,
+      "minimum": 3
+    },
+    {
+      "theme": "editorial",
+      "mode": "light",
+      "foreground": "border.control",
+      "background": "surface.panel",
+      "ratio": 6.2,
+      "minimum": 3
+    },
+    {
+      "theme": "editorial",
+      "mode": "light",
+      "foreground": "action.primary.background",
+      "background": "surface.panel",
+      "ratio": 6.48,
+      "minimum": 3
+    },
+    {
+      "theme": "editorial",
+      "mode": "light",
+      "foreground": "action.primary.hover",
+      "background": "surface.panel",
+      "ratio": 17.94,
+      "minimum": 3
+    },
+    {
+      "theme": "editorial",
+      "mode": "light",
+      "foreground": "action.primary.foreground",
+      "background": "action.primary.background",
+      "ratio": 6.59,
+      "minimum": 4.5
+    },
+    {
+      "theme": "editorial",
+      "mode": "light",
+      "foreground": "action.primary.foreground",
+      "background": "action.primary.hover",
+      "ratio": 18.23,
+      "minimum": 4.5
+    },
+    {
+      "theme": "editorial",
+      "mode": "light",
+      "foreground": "status.neutral.foreground",
+      "background": "status.neutral.background",
+      "ratio": 10.5,
+      "minimum": 4.5
+    },
+    {
+      "theme": "editorial",
+      "mode": "light",
+      "foreground": "status.positive.foreground",
+      "background": "status.positive.background",
+      "ratio": 6.46,
+      "minimum": 4.5
+    },
+    {
+      "theme": "editorial",
+      "mode": "light",
+      "foreground": "status.attention.foreground",
+      "background": "status.attention.background",
+      "ratio": 5.22,
+      "minimum": 4.5
+    },
+    {
+      "theme": "editorial",
+      "mode": "dark",
+      "foreground": "text.primary",
+      "background": "surface.canvas",
+      "ratio": 16.44,
+      "minimum": 4.5
+    },
+    {
+      "theme": "editorial",
+      "mode": "dark",
+      "foreground": "text.secondary",
+      "background": "surface.canvas",
+      "ratio": 8.78,
+      "minimum": 4.5
+    },
+    {
+      "theme": "editorial",
+      "mode": "dark",
+      "foreground": "action.secondary.foreground",
+      "background": "surface.canvas",
+      "ratio": 7.74,
+      "minimum": 4.5
+    },
+    {
+      "theme": "editorial",
+      "mode": "dark",
+      "foreground": "focus.ring",
+      "background": "surface.canvas",
+      "ratio": 7.74,
+      "minimum": 3
+    },
+    {
+      "theme": "editorial",
+      "mode": "dark",
+      "foreground": "border.control",
+      "background": "surface.canvas",
+      "ratio": 8.78,
+      "minimum": 3
+    },
+    {
+      "theme": "editorial",
+      "mode": "dark",
+      "foreground": "action.primary.background",
+      "background": "surface.canvas",
+      "ratio": 7.74,
+      "minimum": 3
+    },
+    {
+      "theme": "editorial",
+      "mode": "dark",
+      "foreground": "action.primary.hover",
+      "background": "surface.canvas",
+      "ratio": 16.44,
+      "minimum": 3
+    },
+    {
+      "theme": "editorial",
+      "mode": "dark",
+      "foreground": "text.primary",
+      "background": "surface.panel",
+      "ratio": 15.48,
+      "minimum": 4.5
+    },
+    {
+      "theme": "editorial",
+      "mode": "dark",
+      "foreground": "text.secondary",
+      "background": "surface.panel",
+      "ratio": 8.26,
+      "minimum": 4.5
+    },
+    {
+      "theme": "editorial",
+      "mode": "dark",
+      "foreground": "action.secondary.foreground",
+      "background": "surface.panel",
+      "ratio": 7.28,
+      "minimum": 4.5
+    },
+    {
+      "theme": "editorial",
+      "mode": "dark",
+      "foreground": "focus.ring",
+      "background": "surface.panel",
+      "ratio": 7.28,
+      "minimum": 3
+    },
+    {
+      "theme": "editorial",
+      "mode": "dark",
+      "foreground": "border.control",
+      "background": "surface.panel",
+      "ratio": 8.26,
+      "minimum": 3
+    },
+    {
+      "theme": "editorial",
+      "mode": "dark",
+      "foreground": "action.primary.background",
+      "background": "surface.panel",
+      "ratio": 7.28,
+      "minimum": 3
+    },
+    {
+      "theme": "editorial",
+      "mode": "dark",
+      "foreground": "action.primary.hover",
+      "background": "surface.panel",
+      "ratio": 15.48,
+      "minimum": 3
+    },
+    {
+      "theme": "editorial",
+      "mode": "dark",
+      "foreground": "action.primary.foreground",
+      "background": "action.primary.background",
+      "ratio": 7.74,
+      "minimum": 4.5
+    },
+    {
+      "theme": "editorial",
+      "mode": "dark",
+      "foreground": "action.primary.foreground",
+      "background": "action.primary.hover",
+      "ratio": 16.44,
+      "minimum": 4.5
+    },
+    {
+      "theme": "editorial",
+      "mode": "dark",
+      "foreground": "status.neutral.foreground",
+      "background": "status.neutral.background",
+      "ratio": 10.5,
+      "minimum": 4.5
+    },
+    {
+      "theme": "editorial",
+      "mode": "dark",
+      "foreground": "status.positive.foreground",
+      "background": "status.positive.background",
+      "ratio": 6.46,
+      "minimum": 4.5
+    },
+    {
+      "theme": "editorial",
+      "mode": "dark",
+      "foreground": "status.attention.foreground",
+      "background": "status.attention.background",
+      "ratio": 5.22,
+      "minimum": 4.5
+    },
+    {
+      "theme": "tokyo",
+      "mode": "light",
+      "foreground": "text.primary",
+      "background": "surface.canvas",
+      "ratio": 11.53,
+      "minimum": 4.5
+    },
+    {
+      "theme": "tokyo",
+      "mode": "light",
+      "foreground": "text.secondary",
+      "background": "surface.canvas",
+      "ratio": 9.07,
+      "minimum": 4.5
+    },
+    {
+      "theme": "tokyo",
+      "mode": "light",
+      "foreground": "action.secondary.foreground",
+      "background": "surface.canvas",
+      "ratio": 9.07,
+      "minimum": 4.5
+    },
+    {
+      "theme": "tokyo",
+      "mode": "light",
+      "foreground": "focus.ring",
+      "background": "surface.canvas",
+      "ratio": 3.39,
+      "minimum": 3
+    },
+    {
+      "theme": "tokyo",
+      "mode": "light",
+      "foreground": "border.control",
+      "background": "surface.canvas",
+      "ratio": 3.24,
+      "minimum": 3
+    },
+    {
+      "theme": "tokyo",
+      "mode": "light",
+      "foreground": "action.primary.background",
+      "background": "surface.canvas",
+      "ratio": 5.65,
+      "minimum": 3
+    },
+    {
+      "theme": "tokyo",
+      "mode": "light",
+      "foreground": "action.primary.hover",
+      "background": "surface.canvas",
+      "ratio": 9.07,
+      "minimum": 3
+    },
+    {
+      "theme": "tokyo",
+      "mode": "light",
+      "foreground": "text.primary",
+      "background": "surface.panel",
+      "ratio": 14.12,
+      "minimum": 4.5
+    },
+    {
+      "theme": "tokyo",
+      "mode": "light",
+      "foreground": "text.secondary",
+      "background": "surface.panel",
+      "ratio": 11.1,
+      "minimum": 4.5
+    },
+    {
+      "theme": "tokyo",
+      "mode": "light",
+      "foreground": "action.secondary.foreground",
+      "background": "surface.panel",
+      "ratio": 11.1,
+      "minimum": 4.5
+    },
+    {
+      "theme": "tokyo",
+      "mode": "light",
+      "foreground": "focus.ring",
+      "background": "surface.panel",
+      "ratio": 4.15,
+      "minimum": 3
+    },
+    {
+      "theme": "tokyo",
+      "mode": "light",
+      "foreground": "border.control",
+      "background": "surface.panel",
+      "ratio": 3.97,
+      "minimum": 3
+    },
+    {
+      "theme": "tokyo",
+      "mode": "light",
+      "foreground": "action.primary.background",
+      "background": "surface.panel",
+      "ratio": 6.92,
+      "minimum": 3
+    },
+    {
+      "theme": "tokyo",
+      "mode": "light",
+      "foreground": "action.primary.hover",
+      "background": "surface.panel",
+      "ratio": 11.1,
+      "minimum": 3
+    },
+    {
+      "theme": "tokyo",
+      "mode": "light",
+      "foreground": "action.primary.foreground",
+      "background": "action.primary.background",
+      "ratio": 6.92,
+      "minimum": 4.5
+    },
+    {
+      "theme": "tokyo",
+      "mode": "light",
+      "foreground": "action.primary.foreground",
+      "background": "action.primary.hover",
+      "ratio": 11.1,
+      "minimum": 4.5
+    },
+    {
+      "theme": "tokyo",
+      "mode": "light",
+      "foreground": "status.neutral.foreground",
+      "background": "status.neutral.background",
+      "ratio": 7.9,
+      "minimum": 4.5
+    },
+    {
+      "theme": "tokyo",
+      "mode": "light",
+      "foreground": "status.positive.foreground",
+      "background": "status.positive.background",
+      "ratio": 5.11,
+      "minimum": 4.5
+    },
+    {
+      "theme": "tokyo",
+      "mode": "light",
+      "foreground": "status.attention.foreground",
+      "background": "status.attention.background",
+      "ratio": 7.07,
+      "minimum": 4.5
+    },
+    {
+      "theme": "tokyo",
+      "mode": "dark",
+      "foreground": "text.primary",
+      "background": "surface.canvas",
+      "ratio": 13.53,
+      "minimum": 4.5
+    },
+    {
+      "theme": "tokyo",
+      "mode": "dark",
+      "foreground": "text.secondary",
+      "background": "surface.canvas",
+      "ratio": 8.3,
+      "minimum": 4.5
+    },
+    {
+      "theme": "tokyo",
+      "mode": "dark",
+      "foreground": "action.secondary.foreground",
+      "background": "surface.canvas",
+      "ratio": 6,
+      "minimum": 4.5
+    },
+    {
+      "theme": "tokyo",
+      "mode": "dark",
+      "foreground": "focus.ring",
+      "background": "surface.canvas",
+      "ratio": 6,
+      "minimum": 3
+    },
+    {
+      "theme": "tokyo",
+      "mode": "dark",
+      "foreground": "border.control",
+      "background": "surface.canvas",
+      "ratio": 4.17,
+      "minimum": 3
+    },
+    {
+      "theme": "tokyo",
+      "mode": "dark",
+      "foreground": "action.primary.background",
+      "background": "surface.canvas",
+      "ratio": 8.3,
+      "minimum": 3
+    },
+    {
+      "theme": "tokyo",
+      "mode": "dark",
+      "foreground": "action.primary.hover",
+      "background": "surface.canvas",
+      "ratio": 6,
+      "minimum": 3
+    },
+    {
+      "theme": "tokyo",
+      "mode": "dark",
+      "foreground": "text.primary",
+      "background": "surface.panel",
+      "ratio": 11.53,
+      "minimum": 4.5
+    },
+    {
+      "theme": "tokyo",
+      "mode": "dark",
+      "foreground": "text.secondary",
+      "background": "surface.panel",
+      "ratio": 7.07,
+      "minimum": 4.5
+    },
+    {
+      "theme": "tokyo",
+      "mode": "dark",
+      "foreground": "action.secondary.foreground",
+      "background": "surface.panel",
+      "ratio": 5.11,
+      "minimum": 4.5
+    },
+    {
+      "theme": "tokyo",
+      "mode": "dark",
+      "foreground": "focus.ring",
+      "background": "surface.panel",
+      "ratio": 5.11,
+      "minimum": 3
+    },
+    {
+      "theme": "tokyo",
+      "mode": "dark",
+      "foreground": "border.control",
+      "background": "surface.panel",
+      "ratio": 3.56,
+      "minimum": 3
+    },
+    {
+      "theme": "tokyo",
+      "mode": "dark",
+      "foreground": "action.primary.background",
+      "background": "surface.panel",
+      "ratio": 7.07,
+      "minimum": 3
+    },
+    {
+      "theme": "tokyo",
+      "mode": "dark",
+      "foreground": "action.primary.hover",
+      "background": "surface.panel",
+      "ratio": 5.11,
+      "minimum": 3
+    },
+    {
+      "theme": "tokyo",
+      "mode": "dark",
+      "foreground": "action.primary.foreground",
+      "background": "action.primary.background",
+      "ratio": 7.07,
+      "minimum": 4.5
+    },
+    {
+      "theme": "tokyo",
+      "mode": "dark",
+      "foreground": "action.primary.foreground",
+      "background": "action.primary.hover",
+      "ratio": 5.11,
+      "minimum": 4.5
+    },
+    {
+      "theme": "tokyo",
+      "mode": "dark",
+      "foreground": "status.neutral.foreground",
+      "background": "status.neutral.background",
+      "ratio": 11.53,
+      "minimum": 4.5
+    },
+    {
+      "theme": "tokyo",
+      "mode": "dark",
+      "foreground": "status.positive.foreground",
+      "background": "status.positive.background",
+      "ratio": 5.11,
+      "minimum": 4.5
+    },
+    {
+      "theme": "tokyo",
+      "mode": "dark",
+      "foreground": "status.attention.foreground",
+      "background": "status.attention.background",
+      "ratio": 7.07,
       "minimum": 4.5
     }
   ]

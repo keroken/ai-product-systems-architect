@@ -3,12 +3,15 @@
 @import "../design-system/generated/tokens.css";
 @import "../design-system/components.css";
 
-:root {
+:root, [data-theme] {
   --background: var(--ns-surface-canvas);
   --foreground: var(--ns-text-primary);
   --surface: var(--ns-surface-panel);
   --muted: var(--ns-text-secondary);
   --accent: var(--ns-action-secondary-foreground);
+  --border: var(--ns-border-subtle);
+  --control: var(--ns-border-control);
+  --focus: var(--ns-focus-ring);
 }
 
 @theme inline {
@@ -17,6 +20,9 @@
   --color-surface: var(--surface);
   --color-muted: var(--muted);
   --color-accent: var(--accent);
+  --color-border: var(--border);
+  --color-control: var(--control);
+  --color-focus: var(--focus);
   --font-sans: var(--ns-font-sans);
   --font-mono: var(--ns-font-mono);
 }

@@ -10,6 +10,27 @@
   --ns-palette-fog-paper: #F6F7F3;
   --ns-palette-white: #FFFFFF;
   --ns-palette-deep-forest: #102923;
+  --ns-palette-editorial-paper: #F7F5F0;
+  --ns-palette-editorial-panel: #FFFDF8;
+  --ns-palette-editorial-ink: #171511;
+  --ns-palette-editorial-muted: #665F55;
+  --ns-palette-editorial-clay: #9D3F2F;
+  --ns-palette-editorial-dark: #11100E;
+  --ns-palette-editorial-dark-panel: #191713;
+  --ns-palette-editorial-light-text: #F2EEE7;
+  --ns-palette-editorial-dark-muted: #B8AFA2;
+  --ns-palette-editorial-copper: #E09368;
+  --ns-palette-editorial-border: #D8D0C5;
+  --ns-palette-tokyo-ai-indigo: #243A6B;
+  --ns-palette-tokyo-shu-vermilion: #D94C3F;
+  --ns-palette-tokyo-sakura: #E8A6B1;
+  --ns-palette-tokyo-washi: #F2E7D4;
+  --ns-palette-tokyo-matcha: #73865B;
+  --ns-palette-tokyo-asagi: #3AAAB6;
+  --ns-palette-tokyo-sumi: #292B33;
+  --ns-palette-tokyo-deep-vermilion: #A52F27;
+  --ns-palette-tokyo-midnight: #171E32;
+  --ns-palette-tokyo-washi-shadow: #CFC0A7;
   --ns-space-1: 0.25rem;
   --ns-space-2: 0.5rem;
   --ns-space-3: 0.75rem;
@@ -125,4 +146,176 @@
   --ns-status-positive-foreground: var(--ns-palette-deep-forest);
   --ns-status-attention-background: var(--ns-palette-copper);
   --ns-status-attention-foreground: var(--ns-palette-deep-forest);
+}
+[data-theme="editorial"] {
+  color-scheme: light;
+  --ns-surface-canvas: var(--ns-palette-editorial-paper);
+  --ns-surface-panel: var(--ns-palette-editorial-panel);
+  --ns-text-primary: var(--ns-palette-editorial-ink);
+  --ns-text-secondary: var(--ns-palette-editorial-muted);
+  --ns-action-primary-background: var(--ns-palette-editorial-clay);
+  --ns-action-primary-foreground: var(--ns-palette-white);
+  --ns-action-primary-hover: var(--ns-palette-editorial-ink);
+  --ns-action-secondary-foreground: var(--ns-palette-editorial-clay);
+  --ns-focus-ring: var(--ns-palette-editorial-clay);
+  --ns-border-subtle: var(--ns-palette-editorial-border);
+  --ns-border-control: var(--ns-palette-editorial-muted);
+  --ns-accent-warm: var(--ns-palette-editorial-copper);
+  --ns-status-neutral-background: var(--ns-palette-stone);
+  --ns-status-neutral-foreground: var(--ns-palette-deep-forest);
+  --ns-status-positive-background: var(--ns-palette-moss);
+  --ns-status-positive-foreground: var(--ns-palette-deep-forest);
+  --ns-status-attention-background: var(--ns-palette-copper);
+  --ns-status-attention-foreground: var(--ns-palette-deep-forest);
+}
+@media (prefers-color-scheme: dark) {
+[data-theme="editorial"] {
+  color-scheme: dark;
+  --ns-surface-canvas: var(--ns-palette-editorial-dark);
+  --ns-surface-panel: var(--ns-palette-editorial-dark-panel);
+  --ns-text-primary: var(--ns-palette-editorial-light-text);
+  --ns-text-secondary: var(--ns-palette-editorial-dark-muted);
+  --ns-action-primary-background: var(--ns-palette-editorial-copper);
+  --ns-action-primary-foreground: var(--ns-palette-editorial-dark);
+  --ns-action-primary-hover: var(--ns-palette-editorial-light-text);
+  --ns-action-secondary-foreground: var(--ns-palette-editorial-copper);
+  --ns-focus-ring: var(--ns-palette-editorial-copper);
+  --ns-border-subtle: var(--ns-palette-editorial-muted);
+  --ns-border-control: var(--ns-palette-editorial-dark-muted);
+  --ns-accent-warm: var(--ns-palette-editorial-copper);
+  --ns-status-neutral-background: var(--ns-palette-stone);
+  --ns-status-neutral-foreground: var(--ns-palette-deep-forest);
+  --ns-status-positive-background: var(--ns-palette-moss);
+  --ns-status-positive-foreground: var(--ns-palette-deep-forest);
+  --ns-status-attention-background: var(--ns-palette-copper);
+  --ns-status-attention-foreground: var(--ns-palette-deep-forest);
+}
+}
+[data-theme="editorial"][data-mode="light"] {
+  color-scheme: light;
+  --ns-surface-canvas: var(--ns-palette-editorial-paper);
+  --ns-surface-panel: var(--ns-palette-editorial-panel);
+  --ns-text-primary: var(--ns-palette-editorial-ink);
+  --ns-text-secondary: var(--ns-palette-editorial-muted);
+  --ns-action-primary-background: var(--ns-palette-editorial-clay);
+  --ns-action-primary-foreground: var(--ns-palette-white);
+  --ns-action-primary-hover: var(--ns-palette-editorial-ink);
+  --ns-action-secondary-foreground: var(--ns-palette-editorial-clay);
+  --ns-focus-ring: var(--ns-palette-editorial-clay);
+  --ns-border-subtle: var(--ns-palette-editorial-border);
+  --ns-border-control: var(--ns-palette-editorial-muted);
+  --ns-accent-warm: var(--ns-palette-editorial-copper);
+  --ns-status-neutral-background: var(--ns-palette-stone);
+  --ns-status-neutral-foreground: var(--ns-palette-deep-forest);
+  --ns-status-positive-background: var(--ns-palette-moss);
+  --ns-status-positive-foreground: var(--ns-palette-deep-forest);
+  --ns-status-attention-background: var(--ns-palette-copper);
+  --ns-status-attention-foreground: var(--ns-palette-deep-forest);
+}
+[data-theme="editorial"][data-mode="dark"] {
+  color-scheme: dark;
+  --ns-surface-canvas: var(--ns-palette-editorial-dark);
+  --ns-surface-panel: var(--ns-palette-editorial-dark-panel);
+  --ns-text-primary: var(--ns-palette-editorial-light-text);
+  --ns-text-secondary: var(--ns-palette-editorial-dark-muted);
+  --ns-action-primary-background: var(--ns-palette-editorial-copper);
+  --ns-action-primary-foreground: var(--ns-palette-editorial-dark);
+  --ns-action-primary-hover: var(--ns-palette-editorial-light-text);
+  --ns-action-secondary-foreground: var(--ns-palette-editorial-copper);
+  --ns-focus-ring: var(--ns-palette-editorial-copper);
+  --ns-border-subtle: var(--ns-palette-editorial-muted);
+  --ns-border-control: var(--ns-palette-editorial-dark-muted);
+  --ns-accent-warm: var(--ns-palette-editorial-copper);
+  --ns-status-neutral-background: var(--ns-palette-stone);
+  --ns-status-neutral-foreground: var(--ns-palette-deep-forest);
+  --ns-status-positive-background: var(--ns-palette-moss);
+  --ns-status-positive-foreground: var(--ns-palette-deep-forest);
+  --ns-status-attention-background: var(--ns-palette-copper);
+  --ns-status-attention-foreground: var(--ns-palette-deep-forest);
+}
+[data-theme="tokyo"] {
+  color-scheme: light;
+  --ns-surface-canvas: var(--ns-palette-tokyo-washi);
+  --ns-surface-panel: var(--ns-palette-white);
+  --ns-text-primary: var(--ns-palette-tokyo-sumi);
+  --ns-text-secondary: var(--ns-palette-tokyo-ai-indigo);
+  --ns-action-primary-background: var(--ns-palette-tokyo-deep-vermilion);
+  --ns-action-primary-foreground: var(--ns-palette-white);
+  --ns-action-primary-hover: var(--ns-palette-tokyo-ai-indigo);
+  --ns-action-secondary-foreground: var(--ns-palette-tokyo-ai-indigo);
+  --ns-focus-ring: var(--ns-palette-tokyo-shu-vermilion);
+  --ns-border-subtle: var(--ns-palette-tokyo-washi-shadow);
+  --ns-border-control: var(--ns-palette-tokyo-matcha);
+  --ns-accent-warm: var(--ns-palette-tokyo-shu-vermilion);
+  --ns-status-neutral-background: var(--ns-palette-tokyo-washi-shadow);
+  --ns-status-neutral-foreground: var(--ns-palette-tokyo-sumi);
+  --ns-status-positive-background: var(--ns-palette-tokyo-asagi);
+  --ns-status-positive-foreground: var(--ns-palette-tokyo-sumi);
+  --ns-status-attention-background: var(--ns-palette-tokyo-sakura);
+  --ns-status-attention-foreground: var(--ns-palette-tokyo-sumi);
+}
+@media (prefers-color-scheme: dark) {
+[data-theme="tokyo"] {
+  color-scheme: dark;
+  --ns-surface-canvas: var(--ns-palette-tokyo-midnight);
+  --ns-surface-panel: var(--ns-palette-tokyo-sumi);
+  --ns-text-primary: var(--ns-palette-tokyo-washi);
+  --ns-text-secondary: var(--ns-palette-tokyo-sakura);
+  --ns-action-primary-background: var(--ns-palette-tokyo-sakura);
+  --ns-action-primary-foreground: var(--ns-palette-tokyo-sumi);
+  --ns-action-primary-hover: var(--ns-palette-tokyo-asagi);
+  --ns-action-secondary-foreground: var(--ns-palette-tokyo-asagi);
+  --ns-focus-ring: var(--ns-palette-tokyo-asagi);
+  --ns-border-subtle: var(--ns-palette-tokyo-ai-indigo);
+  --ns-border-control: var(--ns-palette-tokyo-matcha);
+  --ns-accent-warm: var(--ns-palette-tokyo-shu-vermilion);
+  --ns-status-neutral-background: var(--ns-palette-tokyo-washi);
+  --ns-status-neutral-foreground: var(--ns-palette-tokyo-sumi);
+  --ns-status-positive-background: var(--ns-palette-tokyo-asagi);
+  --ns-status-positive-foreground: var(--ns-palette-tokyo-sumi);
+  --ns-status-attention-background: var(--ns-palette-tokyo-sakura);
+  --ns-status-attention-foreground: var(--ns-palette-tokyo-sumi);
+}
+}
+[data-theme="tokyo"][data-mode="light"] {
+  color-scheme: light;
+  --ns-surface-canvas: var(--ns-palette-tokyo-washi);
+  --ns-surface-panel: var(--ns-palette-white);
+  --ns-text-primary: var(--ns-palette-tokyo-sumi);
+  --ns-text-secondary: var(--ns-palette-tokyo-ai-indigo);
+  --ns-action-primary-background: var(--ns-palette-tokyo-deep-vermilion);
+  --ns-action-primary-foreground: var(--ns-palette-white);
+  --ns-action-primary-hover: var(--ns-palette-tokyo-ai-indigo);
+  --ns-action-secondary-foreground: var(--ns-palette-tokyo-ai-indigo);
+  --ns-focus-ring: var(--ns-palette-tokyo-shu-vermilion);
+  --ns-border-subtle: var(--ns-palette-tokyo-washi-shadow);
+  --ns-border-control: var(--ns-palette-tokyo-matcha);
+  --ns-accent-warm: var(--ns-palette-tokyo-shu-vermilion);
+  --ns-status-neutral-background: var(--ns-palette-tokyo-washi-shadow);
+  --ns-status-neutral-foreground: var(--ns-palette-tokyo-sumi);
+  --ns-status-positive-background: var(--ns-palette-tokyo-asagi);
+  --ns-status-positive-foreground: var(--ns-palette-tokyo-sumi);
+  --ns-status-attention-background: var(--ns-palette-tokyo-sakura);
+  --ns-status-attention-foreground: var(--ns-palette-tokyo-sumi);
+}
+[data-theme="tokyo"][data-mode="dark"] {
+  color-scheme: dark;
+  --ns-surface-canvas: var(--ns-palette-tokyo-midnight);
+  --ns-surface-panel: var(--ns-palette-tokyo-sumi);
+  --ns-text-primary: var(--ns-palette-tokyo-washi);
+  --ns-text-secondary: var(--ns-palette-tokyo-sakura);
+  --ns-action-primary-background: var(--ns-palette-tokyo-sakura);
+  --ns-action-primary-foreground: var(--ns-palette-tokyo-sumi);
+  --ns-action-primary-hover: var(--ns-palette-tokyo-asagi);
+  --ns-action-secondary-foreground: var(--ns-palette-tokyo-asagi);
+  --ns-focus-ring: var(--ns-palette-tokyo-asagi);
+  --ns-border-subtle: var(--ns-palette-tokyo-ai-indigo);
+  --ns-border-control: var(--ns-palette-tokyo-matcha);
+  --ns-accent-warm: var(--ns-palette-tokyo-shu-vermilion);
+  --ns-status-neutral-background: var(--ns-palette-tokyo-washi);
+  --ns-status-neutral-foreground: var(--ns-palette-tokyo-sumi);
+  --ns-status-positive-background: var(--ns-palette-tokyo-asagi);
+  --ns-status-positive-foreground: var(--ns-palette-tokyo-sumi);
+  --ns-status-attention-background: var(--ns-palette-tokyo-sakura);
+  --ns-status-attention-foreground: var(--ns-palette-tokyo-sumi);
 }

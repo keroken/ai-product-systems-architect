@@ -122,5 +122,19 @@ export const contracts = [
     "semantics": "Non-interactive layout div; preserve document order.",
     "tokenRoles": [],
     "example": "<Container>Page content</Container>"
+  },
+  {
+    "id": "Select",
+    "intent": "Choose one option from a finite set.",
+    "variants": [],
+    "sizes": [],
+    "semantics": "Native select with associated visible label. Options require descriptive labels.",
+    "tokenRoles": [
+      "surface.panel",
+      "text.primary",
+      "border.control",
+      "focus.ring"
+    ],
+    "example": "<Select id=\"theme\" label=\"Theme\"><option value=\"vancouver\">Vancouver</option></Select>"
   }
 ] as const;

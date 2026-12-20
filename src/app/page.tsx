@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Link } from "@/design-system/components";
 import { Link as ActionLink, Status } from "@/design-system/components";
 import { CaseStudyPreview } from "@/components/CaseStudyPreview";
 import { ContactPanel } from "@/components/ContactPanel";
@@ -34,11 +34,11 @@ export default function Home() {
         eyebrow="Current direction"
         title="From platform adoption to cross-product UI health"
         description="A design system is a foundation, not the end goal. I am extending platform intelligence from integration and token usage toward evidence-based partnerships with product teams and continuous UI health improvement."
-        className="border-b border-black/10 bg-surface dark:border-white/10"
+        className="border-b border-border bg-surface"
       >
-        <div className="grid overflow-hidden rounded-2xl border border-black/10 bg-background dark:border-white/10 md:grid-cols-3 md:divide-x md:divide-black/10 dark:md:divide-white/10">
+        <div className="grid overflow-hidden rounded-2xl border border-border bg-background md:grid-cols-3 md:divide-x md:divide-border">
           {platformDirection.map((item) => (
-            <article key={item.title} className="border-b border-black/10 p-6 last:border-b-0 dark:border-white/10 md:border-b-0 lg:p-8">
+            <article key={item.title} className="border-b border-border p-6 last:border-b-0 md:border-b-0 lg:p-8">
               <div className="flex items-center justify-between gap-4">
                 <Status variant={item.status === "Established practice" ? "positive" : "neutral"}>{item.status}</Status>
                 <span aria-hidden="true" className="font-mono text-xs text-muted">{item.number}</span>
@@ -48,7 +48,7 @@ export default function Home() {
             </article>
           ))}
         </div>
-        <Link href="/workflow#ui-health" className="mt-8 inline-flex min-h-11 items-center rounded-sm font-semibold text-foreground underline decoration-accent underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4 focus-visible:ring-offset-surface">Explore the UI health concept &rarr;</Link>
+        <Link href="/workflow#ui-health" className="mt-8 inline-flex min-h-11 items-center rounded-sm font-semibold text-foreground underline decoration-accent underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-4 focus-visible:ring-offset-surface">Explore the UI health concept &rarr;</Link>
       </Section>
       <Section
         eyebrow="Role fit"

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Link } from "@/design-system/components";
 import { Section } from "./Section";
 import { caseStudyDepth } from "@/content/case-study-depth";
 
@@ -11,7 +11,7 @@ export function CaseStudyTechnicalDepth({ slug }: { slug: string }) {
       <Section eyebrow="Technical model" title={detail.modelTitle} description={detail.modelNote}>
         <ol className="grid gap-4 lg:grid-cols-3">
           {detail.model.map((item, index) => (
-            <li key={item.title} className="relative min-w-0 rounded-xl border border-black/10 bg-surface p-6 dark:border-white/10">
+            <li key={item.title} className="relative min-w-0 rounded-xl border border-border bg-surface p-6">
               <h3 className="text-xl font-semibold leading-tight text-foreground">{item.title}</h3>
               <p className="mt-3 text-sm leading-7 text-muted">{item.detail}</p>
               {index < detail.model.length - 1 && <span aria-hidden="true" className="absolute -right-4 top-1/2 z-10 hidden h-px w-4 bg-accent lg:block" />}
@@ -20,15 +20,15 @@ export function CaseStudyTechnicalDepth({ slug }: { slug: string }) {
         </ol>
         {slug === "measuring-design-system-impact" && <ExperimentProtocol />}
       </Section>
-      <Section eyebrow="Architecture rationale" title="Design choices and trade-offs" description={slug === "company-wide-ui-platform" ? "Two technical decisions I led. The trade-offs identify architectural implications rather than separately measured outcomes." : "The reasoning below explains the engineering implications of the documented approach, rather than reproducing internal decision records."} className="border-y border-black/10 bg-surface dark:border-white/10">
+      <Section eyebrow="Architecture rationale" title="Design choices and trade-offs" description={slug === "company-wide-ui-platform" ? "Two technical decisions I led. The trade-offs identify architectural implications rather than separately measured outcomes." : "The reasoning below explains the engineering implications of the documented approach, rather than reproducing internal decision records."} className="border-y border-border bg-surface">
         <div className="grid gap-6 md:grid-cols-2">
           {detail.decisions.map((decision) => (
-            <article key={decision.question} className="rounded-xl border border-black/10 bg-background p-6 dark:border-white/10">
+            <article key={decision.question} className="rounded-xl border border-border bg-background p-6">
               <h3 className="text-xl font-semibold leading-tight text-foreground">{decision.question}</h3>
               {decision.context && <p className="mt-4 text-sm leading-7 text-muted"><span className="font-semibold text-foreground">Context: </span>{decision.context}</p>}
               {decision.alternative && <p className="mt-3 text-sm leading-7 text-muted"><span className="font-semibold text-foreground">Alternative: </span>{decision.alternative}</p>}
               <p className="mt-4 text-sm leading-7 text-foreground">{decision.context && <span className="font-semibold">Decision I led: </span>}{decision.rationale}</p>
-              <p className="mt-5 border-t border-black/10 pt-4 text-sm leading-7 text-muted dark:border-white/10"><span className="font-semibold text-foreground">Trade-off: </span>{decision.tradeoff}</p>
+              <p className="mt-5 border-t border-border pt-4 text-sm leading-7 text-muted"><span className="font-semibold text-foreground">Trade-off: </span>{decision.tradeoff}</p>
               {decision.outcome && <p className="mt-4 text-sm leading-7 text-foreground"><span className="font-semibold">Outcome: </span>{decision.outcome}</p>}
             </article>
           ))}
@@ -45,7 +45,7 @@ const timeComparisons = [
 
 export function ProductivityComparison() {
   return (
-    <figure className="mt-8 rounded-xl border border-black/10 bg-background p-5 sm:p-8 dark:border-white/10">
+    <figure className="mt-8 rounded-xl border border-border bg-background p-5 sm:p-8">
       <h3 className="text-xl font-semibold text-foreground">Relative time required</h3>
       <p className="mt-2 text-sm leading-6 text-muted">Each participant’s without-system time = 100. Bars show the mean participant-relative time for each group (n = 4). Lower is better.</p>
       <div className="mt-6 space-y-8">
@@ -66,7 +66,7 @@ export function ProductivityComparison() {
           </div>
         ))}
       </div>
-      <figcaption className="mt-6 border-t border-black/10 pt-4 text-sm leading-6 text-muted dark:border-white/10">
+      <figcaption className="mt-6 border-t border-border pt-4 text-sm leading-6 text-muted">
         Calculated as 100 minus the mean of individual percentage time reductions, not from group-average raw times. These are normalized comparison outcomes, not absolute hours or a company-wide savings estimate.
       </figcaption>
     </figure>
@@ -78,14 +78,14 @@ export function CaseStudyEvidenceScope({ slug }: { slug: string }) {
   if (!detail) return null;
   return (
     <Section eyebrow="Evidence scope" title="What the evidence supports">
-      <ul className="max-w-4xl divide-y divide-black/10 border-y border-black/10 dark:divide-white/10 dark:border-white/10">
+      <ul className="max-w-4xl divide-y divide-border border-y border-border">
         {detail.evidenceScope.map((item) => <li key={item} className="py-4 text-sm leading-7 text-muted">{item}</li>)}
       </ul>
       {detail.next && (
-        <div className="mt-8 rounded-xl border border-black/10 bg-surface p-6 sm:p-8 dark:border-white/10">
+        <div className="mt-8 rounded-xl border border-border bg-surface p-6 sm:p-8">
           <h3 className="text-xl font-semibold text-foreground">{detail.next.title}</h3>
           <p className="mt-3 max-w-3xl text-sm leading-7 text-muted">{detail.next.description}</p>
-          {detail.next.href && <Link href={detail.next.href} className="mt-4 inline-flex min-h-11 items-center rounded-sm font-semibold text-foreground underline decoration-accent underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">{detail.next.label} &rarr;</Link>}
+          {detail.next.href && <Link href={detail.next.href} className="mt-4 inline-flex min-h-11 items-center rounded-sm font-semibold text-foreground underline decoration-accent underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">{detail.next.label} &rarr;</Link>}
         </div>
       )}
     </Section>
@@ -101,7 +101,7 @@ export function PartnershipIllustration() {
           { title: "Validate together", detail: "Review the signals with the product team. Confirm whether the package is actually used, whether the variation is intentional, and what constraints matter before proposing changes." },
           { title: "Agree on support", detail: "If the team confirms an actionable issue, agree on a targeted upgrade or token improvement, a responsible owner, and a follow-up quality check." },
         ].map((item) => (
-          <article key={item.title} className="rounded-xl border border-black/10 bg-surface p-6 dark:border-white/10">
+          <article key={item.title} className="rounded-xl border border-border bg-surface p-6">
             <h3 className="text-xl font-semibold text-foreground">{item.title}</h3>
             <p className="mt-3 text-sm leading-7 text-muted">{item.detail}</p>
           </article>
@@ -115,12 +115,12 @@ export function PartnershipIllustration() {
 function ExperimentProtocol() {
   return (
     <div className="mt-8 space-y-6">
-      <div className="rounded-xl border border-black/10 bg-background p-5 sm:p-8 dark:border-white/10">
+      <div className="rounded-xl border border-border bg-background p-5 sm:p-8">
         <h3 className="text-xl font-semibold text-foreground">Participant allocation</h3>
         <p className="mt-2 text-sm leading-6 text-muted">Same role-specific task in both conditions. Each sequence has two participants within each professional group.</p>
         <div className="mt-6 grid gap-5 md:grid-cols-2">
           {["Designers", "Frontend engineers"].map((group) => (
-            <div key={group} className="rounded-lg border border-black/10 bg-surface p-4 dark:border-white/10">
+            <div key={group} className="rounded-lg border border-border bg-surface p-4">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <h4 className="font-semibold text-foreground">{group}</h4>
                 <span className="text-xs font-medium text-muted">n = 4</span>
@@ -129,9 +129,9 @@ function ExperimentProtocol() {
                 {[["Without MFUI", "With MFUI"], ["With MFUI", "Without MFUI"]].map(([first, second]) => (
                   <div key={first} className="grid grid-cols-[3rem_minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 text-xs">
                     <span className="text-muted">2 people</span>
-                    <span className="rounded-md border border-black/10 bg-background px-2 py-3 text-center font-medium text-foreground dark:border-white/10">{first}</span>
+                    <span className="rounded-md border border-border bg-background px-2 py-3 text-center font-medium text-foreground">{first}</span>
                     <span aria-label="then" className="text-accent">&rarr;</span>
-                    <span className="rounded-md border border-black/10 bg-background px-2 py-3 text-center font-medium text-foreground dark:border-white/10">{second}</span>
+                    <span className="rounded-md border border-border bg-background px-2 py-3 text-center font-medium text-foreground">{second}</span>
                   </div>
                 ))}
               </div>
@@ -141,11 +141,11 @@ function ExperimentProtocol() {
         <p className="mt-4 text-xs leading-6 text-muted">Balanced condition order mitigates potential practice and order effects; it does not eliminate them.</p>
       </div>
       <div className="grid gap-4 md:grid-cols-2">
-        <div className="rounded-xl border border-black/10 bg-surface p-5 dark:border-white/10">
+        <div className="rounded-xl border border-border bg-surface p-5">
           <h3 className="text-lg font-semibold text-foreground">Quality evaluation</h3>
           <p className="mt-3 text-sm leading-7 text-muted">Design and implementation tasks had their own evaluation criteria, each with a five-point rubric. AI and human evaluations of the submitted work were averaged.</p>
         </div>
-        <div className="rounded-xl border border-black/10 bg-surface p-5 dark:border-white/10">
+        <div className="rounded-xl border border-border bg-surface p-5">
           <h3 className="text-lg font-semibold text-foreground">Aggregation</h3>
           <p className="mt-3 text-sm leading-7 text-muted">Compute the relative improvement for each participant and average those rates within each role. For time, the individual reduction is (time without MFUI minus time with MFUI) divided by time without MFUI.</p>
         </div>

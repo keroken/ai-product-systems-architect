@@ -10,7 +10,7 @@ export default function DesignSystemPage() {
         <Text tone="secondary" className="mt-6 max-w-xl">Designed for humans. Structured for AI. Built to evolve. NextStage is the shared UI foundation of this portfolio, with versioned tokens and machine-readable component contracts.</Text>
         <div className="mt-8 flex flex-wrap gap-3"><Link variant="primary" href="/design-system/components" size="lg">Explore components</Link><Link variant="secondary" href="/design-system/foundations" size="lg">View foundations</Link></div>
       </div>
-      <div className="ns-preview">
+      <div className="ns-preview" data-theme="vancouver" data-mode="system">
         <div className="flex items-center justify-between gap-3"><Text variant="label" tone="secondary">Vancouver · live specimen</Text><Status variant="positive">Foundation</Status></div>
         <div className="my-6 grid min-h-32 grid-cols-7 overflow-hidden rounded-md" aria-label="Vancouver palette">
           {["forest","cedar","moss","coastal-mist","mountain-slate","stone","copper"].map(name=><div key={name} title={name} style={{background:`var(--ns-palette-${name})`}} />)}
@@ -18,7 +18,7 @@ export default function DesignSystemPage() {
         <Card><Text as="h2" variant="heading">Shared structure, distinct expression.</Text><Text tone="secondary" className="mt-3">The same React implementation is used here and throughout the site. Presentation is controlled by semantic tokens rather than hard-coded brand colors.</Text><div className="mt-5"><Link href="/design-system/foundations" variant="secondary">Inspect token mappings</Link></div></Card>
       </div>
     </Container>
-    <section className="border-t border-black/10 py-16 dark:border-white/10">
+    <section className="border-t border-border py-16">
       <Container>
         <Text as="h2" variant="display">One system, multiple consumers</Text>
         <div className="mt-8 grid gap-4 md:grid-cols-3">
@@ -28,7 +28,7 @@ export default function DesignSystemPage() {
             ["Verified implementation","Token references, component contract checks and selected contrast pairs are checked before release."],
           ].map(([title,desc])=><Card key={title}><Text as="h3" variant="heading">{title}</Text><Text tone="secondary" className="mt-3">{desc}</Text></Card>)}
         </div>
-        <Text tone="secondary" className="mt-6 max-w-3xl">Foundation release: the manifest and validation are real; agent execution, full accessibility audits, alternate themes and visual regression infrastructure are planned, not claimed as complete.</Text>
+        <Text tone="secondary" className="mt-6 max-w-3xl">Three theme identities, one component implementation. Explore production patterns and the scope of the quality checks. Agent execution and full accessibility conformance are not claimed.</Text><div className="mt-6 flex flex-wrap gap-4"><Link variant="secondary" href="/design-system/patterns">View patterns</Link><Link variant="secondary" href="/design-system/quality">Quality evidence</Link></div>
       </Container>
     </section>
   </>;

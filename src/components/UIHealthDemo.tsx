@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Button, Status } from "@/design-system/components";
+import { Button, Status, Select } from "@/design-system/components";
 
 type Finding = {
   dimension: string;
@@ -53,18 +53,17 @@ export function UIHealthDemo() {
   const needsReview = product.findings.filter((finding) => finding.status !== "No issue detected").length;
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-black/10 bg-surface shadow-[0_24px_80px_-48px_color-mix(in_srgb,var(--foreground)_45%,transparent)] dark:border-white/10">
-      <div className="border-b border-black/10 bg-background/60 px-5 py-4 dark:border-white/10 sm:px-8">
+    <div className="overflow-hidden rounded-2xl border border-border bg-surface shadow-[0_24px_80px_-48px_color-mix(in_srgb,var(--foreground)_45%,transparent)]">
+      <div className="border-b border-border bg-background/60 px-5 py-4 sm:px-8">
         <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted">Concept dashboard</p>
         <p className="mt-1 text-sm leading-6 text-muted">Fictional evidence only · No external model · No automated changes</p>
       </div>
       <div className="p-5 sm:p-8">
-      <div className="flex flex-col gap-6 border-b border-black/10 pb-6 dark:border-white/10 sm:flex-row sm:items-end sm:justify-between">
+      <div className="flex flex-col gap-6 border-b border-border pb-6 sm:flex-row sm:items-end sm:justify-between">
         <div className="w-full max-w-sm">
-          <label htmlFor="health-product" className="text-sm font-semibold text-foreground">Select a fictional product</label>
-          <select id="health-product" value={index} onChange={(event) => { setIndex(Number(event.target.value)); setReviewed(false); }} aria-describedby="health-product-description" className="mt-2 block min-h-12 w-full rounded-lg border border-foreground/20 bg-background px-3 pr-8 text-foreground outline-none transition hover:border-foreground/40 focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+          <Select id="health-product" label="Select a fictional product" value={index} onChange={(event) => { setIndex(Number(event.target.value)); setReviewed(false); }} aria-describedby="health-product-description">
             {products.map((entry, i) => <option key={entry.name} value={i}>{entry.name}</option>)}
-          </select>
+          </Select>
           <p id="health-product-description" className="mt-3 text-sm text-muted">{product.adoption}</p>
         </div>
         <div role="status" aria-live="polite" aria-atomic="true" className="max-w-xs text-sm leading-6 text-muted sm:text-right">
@@ -74,17 +73,17 @@ export function UIHealthDemo() {
       </div>
       <div className="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         {product.findings.map((finding) => (
-          <article key={`${product.name}-${finding.dimension}`} className="flex min-w-0 flex-col rounded-xl border border-black/10 bg-background p-5 dark:border-white/10">
+          <article key={`${product.name}-${finding.dimension}`} className="flex min-w-0 flex-col rounded-xl border border-border bg-background p-5">
             <Status variant={statusVariants[finding.status]}>{finding.status}</Status>
             <h3 className="mt-4 text-xl font-semibold text-foreground">{finding.dimension}</h3>
             <p className="mt-4 text-xs font-semibold uppercase tracking-wide text-muted">Illustrative evidence</p>
             <p className="mt-2 text-sm leading-6 text-foreground">{finding.evidence}</p>
-            <p className="mt-5 border-t border-black/10 pt-4 text-xs font-semibold uppercase tracking-wide text-muted dark:border-white/10">Proposed next step</p>
+            <p className="mt-5 border-t border-border pt-4 text-xs font-semibold uppercase tracking-wide text-muted">Proposed next step</p>
             <p className="mt-2 text-sm leading-6 text-muted">{finding.recommendation}</p>
           </article>
         ))}
       </div>
-      <div className="mt-6 flex flex-col gap-5 rounded-xl border border-black/10 bg-background/60 p-5 dark:border-white/10 sm:flex-row sm:items-center sm:justify-between">
+      <div className="mt-6 flex flex-col gap-5 rounded-xl border border-border bg-background/60 p-5 sm:flex-row sm:items-center sm:justify-between">
         <div className="max-w-xl">
           <p className="font-semibold text-foreground">Human review gate</p>
           <p role="status" aria-live="polite" aria-atomic="true" className="mt-1 text-sm leading-6 text-muted">{reviewed ? "Recommendations marked as reviewed in this demo. No real action was taken." : "Review the evidence with product teams. Findings are not personal performance scores, and no changes are made automatically."}</p>

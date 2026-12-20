@@ -31,11 +31,11 @@ export default function WorkflowPage() {
       <Section
         eyebrow="Working principles"
         title="Platform thinking for the AI era"
-        className="border-y border-black/10 bg-surface dark:border-white/10"
+        className="border-y border-border bg-surface"
       >
         <div className="grid gap-x-8 gap-y-10 md:grid-cols-2">
           {principles.map((principle) => (
-            <article key={principle.number} className="border-t border-black/10 pt-5 dark:border-white/10">
+            <article key={principle.number} className="border-t border-border pt-5">
               <p className="text-xs font-semibold tracking-[0.22em] text-accent">{principle.number}</p>
               <h2 className="mt-5 text-2xl font-semibold text-foreground">{principle.title}</h2>
               <p className="mt-4 max-w-xl text-sm leading-7 text-muted">{principle.description}</p>

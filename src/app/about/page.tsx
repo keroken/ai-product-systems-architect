@@ -35,11 +35,11 @@ export default function AboutPage() {
       <Section
         eyebrow="Broader leadership"
         title="Experience across cultures, institutions, and disciplines"
-        className="border-y border-black/10 bg-surface dark:border-white/10"
+        className="border-y border-border bg-surface"
       >
         <ul className="grid gap-6 md:grid-cols-3">
           {broaderLeadership.map((item, index) => (
-            <li key={item} className="border-t border-black/10 pt-5 text-sm leading-7 text-muted dark:border-white/10">
+            <li key={item} className="border-t border-border pt-5 text-sm leading-7 text-muted">
               <span className="mb-4 block text-xs font-semibold tracking-[0.22em] text-accent">0{index + 1}</span>
               {item}
             </li>
@@ -47,7 +47,7 @@ export default function AboutPage() {
         </ul>
       </Section>
       <Section eyebrow="Education" title="Design, architecture, software, and the humanities">
-        <ul className="divide-y divide-black/10 border-y border-black/10 dark:divide-white/10 dark:border-white/10">
+        <ul className="divide-y divide-border border-y border-border">
           {education.map((item) => <li key={item} className="py-5 text-base text-foreground">{item}</li>)}
         </ul>
       </Section>
