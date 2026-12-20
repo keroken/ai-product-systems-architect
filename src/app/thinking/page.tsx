@@ -19,7 +19,7 @@ export default function ThinkingPage() {
         aside="Written to make platform decisions discussable across design, engineering, and product leadership."
       />
       <Section eyebrow="Current notes" title="Design systems, adoption, and AI-native delivery">
-        <div className="divide-y divide-black/10 border-y border-black/10 dark:divide-white/10 dark:border-white/10">
+        <div className="divide-y divide-border border-y border-border">
           {thoughts.map((thought, index) => (
             <article id={thought.slug} key={thought.slug} className="grid gap-8 py-12 md:grid-cols-[0.35fr_0.65fr]">
               <div>

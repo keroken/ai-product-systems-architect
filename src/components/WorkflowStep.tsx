@@ -7,7 +7,7 @@ type WorkflowStepProps = {
 
 export function WorkflowStep({ number, title, description, signal }: WorkflowStepProps) {
   return (
-    <div className="border-t border-black/10 pt-5 dark:border-white/10">
+    <div className="border-t border-border pt-5">
       <div className="flex items-center justify-between gap-4">
         <p className="text-xs font-semibold uppercase tracking-[0.24em] text-accent">{number}</p>
         <p className="text-xs uppercase tracking-[0.18em] text-muted">{signal}</p>

@@ -1,40 +1,212 @@
 {
   "schemaVersion": 1,
   "palette": {
-    "forest": "#163C35", "cedar": "#38705C", "moss": "#92AF99",
-    "coastal-mist": "#78AFBF", "mountain-slate": "#405E77", "stone": "#D5D6CC",
-    "copper": "#C48A54", "fog-paper": "#F6F7F3", "white": "#FFFFFF", "deep-forest": "#102923"
+    "forest": "#163C35",
+    "cedar": "#38705C",
+    "moss": "#92AF99",
+    "coastal-mist": "#78AFBF",
+    "mountain-slate": "#405E77",
+    "stone": "#D5D6CC",
+    "copper": "#C48A54",
+    "fog-paper": "#F6F7F3",
+    "white": "#FFFFFF",
+    "deep-forest": "#102923",
+    "editorial-paper": "#F7F5F0",
+    "editorial-panel": "#FFFDF8",
+    "editorial-ink": "#171511",
+    "editorial-muted": "#665F55",
+    "editorial-clay": "#9D3F2F",
+    "editorial-dark": "#11100E",
+    "editorial-dark-panel": "#191713",
+    "editorial-light-text": "#F2EEE7",
+    "editorial-dark-muted": "#B8AFA2",
+    "editorial-copper": "#E09368",
+    "editorial-border": "#D8D0C5",
+    "tokyo-ai-indigo": "#243A6B",
+    "tokyo-shu-vermilion": "#D94C3F",
+    "tokyo-sakura": "#E8A6B1",
+    "tokyo-washi": "#F2E7D4",
+    "tokyo-matcha": "#73865B",
+    "tokyo-asagi": "#3AAAB6",
+    "tokyo-sumi": "#292B33",
+    "tokyo-deep-vermilion": "#A52F27",
+    "tokyo-midnight": "#171E32",
+    "tokyo-washi-shadow": "#CFC0A7"
   },
   "scales": {
-    "space": {"1":"0.25rem","2":"0.5rem","3":"0.75rem","4":"1rem","6":"1.5rem","8":"2rem","12":"3rem","16":"4rem"},
-    "radius": {"sm":"0.375rem","md":"0.5rem","lg":"0.75rem","pill":"999px"},
-    "font": {"sans":"Inter, system-ui, sans-serif","mono":"SFMono-Regular, Consolas, monospace"},
-    "type": {"label":"0.875rem","body":"1rem","heading":"1.5rem","display":"3rem"},
-    "weight": {"normal":"400","strong":"600"},
-    "line": {"body":"1.65","heading":"1.15"},
-    "motion": {"fast":"150ms"},
-    "border": {"width":"1px","focus-width":"2px"},
-    "size": {"control-sm":"2.25rem","control-md":"2.75rem","control-lg":"3rem","container":"80rem"}
+    "space": {
+      "1": "0.25rem",
+      "2": "0.5rem",
+      "3": "0.75rem",
+      "4": "1rem",
+      "6": "1.5rem",
+      "8": "2rem",
+      "12": "3rem",
+      "16": "4rem"
+    },
+    "radius": {
+      "sm": "0.375rem",
+      "md": "0.5rem",
+      "lg": "0.75rem",
+      "pill": "999px"
+    },
+    "font": {
+      "sans": "Inter, system-ui, sans-serif",
+      "mono": "SFMono-Regular, Consolas, monospace"
+    },
+    "type": {
+      "label": "0.875rem",
+      "body": "1rem",
+      "heading": "1.5rem",
+      "display": "3rem"
+    },
+    "weight": {
+      "normal": "400",
+      "strong": "600"
+    },
+    "line": {
+      "body": "1.65",
+      "heading": "1.15"
+    },
+    "motion": {
+      "fast": "150ms"
+    },
+    "border": {
+      "width": "1px",
+      "focus-width": "2px"
+    },
+    "size": {
+      "control-sm": "2.25rem",
+      "control-md": "2.75rem",
+      "control-lg": "3rem",
+      "container": "80rem"
+    }
   },
   "themes": {
     "vancouver": {
       "light": {
-        "surface.canvas":"fog-paper","surface.panel":"white","text.primary":"forest","text.secondary":"mountain-slate",
-        "action.primary.background":"cedar","action.primary.foreground":"white","action.primary.hover":"forest",
-        "action.secondary.foreground":"mountain-slate","focus.ring":"mountain-slate",
-        "border.subtle":"stone","border.control":"cedar","accent.warm":"copper",
-        "status.neutral.background":"stone","status.neutral.foreground":"deep-forest",
-        "status.positive.background":"moss","status.positive.foreground":"deep-forest",
-        "status.attention.background":"copper","status.attention.foreground":"deep-forest"
+        "surface.canvas": "fog-paper",
+        "surface.panel": "white",
+        "text.primary": "forest",
+        "text.secondary": "mountain-slate",
+        "action.primary.background": "cedar",
+        "action.primary.foreground": "white",
+        "action.primary.hover": "forest",
+        "action.secondary.foreground": "mountain-slate",
+        "focus.ring": "mountain-slate",
+        "border.subtle": "stone",
+        "border.control": "cedar",
+        "accent.warm": "copper",
+        "status.neutral.background": "stone",
+        "status.neutral.foreground": "deep-forest",
+        "status.positive.background": "moss",
+        "status.positive.foreground": "deep-forest",
+        "status.attention.background": "copper",
+        "status.attention.foreground": "deep-forest"
       },
       "dark": {
-        "surface.canvas":"deep-forest","surface.panel":"forest","text.primary":"fog-paper","text.secondary":"stone",
-        "action.primary.background":"moss","action.primary.foreground":"deep-forest","action.primary.hover":"coastal-mist",
-        "action.secondary.foreground":"coastal-mist","focus.ring":"coastal-mist",
-        "border.subtle":"cedar","border.control":"moss","accent.warm":"copper",
-        "status.neutral.background":"stone","status.neutral.foreground":"deep-forest",
-        "status.positive.background":"moss","status.positive.foreground":"deep-forest",
-        "status.attention.background":"copper","status.attention.foreground":"deep-forest"
+        "surface.canvas": "deep-forest",
+        "surface.panel": "forest",
+        "text.primary": "fog-paper",
+        "text.secondary": "stone",
+        "action.primary.background": "moss",
+        "action.primary.foreground": "deep-forest",
+        "action.primary.hover": "coastal-mist",
+        "action.secondary.foreground": "coastal-mist",
+        "focus.ring": "coastal-mist",
+        "border.subtle": "cedar",
+        "border.control": "moss",
+        "accent.warm": "copper",
+        "status.neutral.background": "stone",
+        "status.neutral.foreground": "deep-forest",
+        "status.positive.background": "moss",
+        "status.positive.foreground": "deep-forest",
+        "status.attention.background": "copper",
+        "status.attention.foreground": "deep-forest"
+      }
+    },
+    "editorial": {
+      "light": {
+        "surface.canvas": "editorial-paper",
+        "surface.panel": "editorial-panel",
+        "text.primary": "editorial-ink",
+        "text.secondary": "editorial-muted",
+        "action.primary.background": "editorial-clay",
+        "action.primary.foreground": "white",
+        "action.primary.hover": "editorial-ink",
+        "action.secondary.foreground": "editorial-clay",
+        "focus.ring": "editorial-clay",
+        "border.subtle": "editorial-border",
+        "border.control": "editorial-muted",
+        "accent.warm": "editorial-copper",
+        "status.neutral.background": "stone",
+        "status.neutral.foreground": "deep-forest",
+        "status.positive.background": "moss",
+        "status.positive.foreground": "deep-forest",
+        "status.attention.background": "copper",
+        "status.attention.foreground": "deep-forest"
+      },
+      "dark": {
+        "surface.canvas": "editorial-dark",
+        "surface.panel": "editorial-dark-panel",
+        "text.primary": "editorial-light-text",
+        "text.secondary": "editorial-dark-muted",
+        "action.primary.background": "editorial-copper",
+        "action.primary.foreground": "editorial-dark",
+        "action.primary.hover": "editorial-light-text",
+        "action.secondary.foreground": "editorial-copper",
+        "focus.ring": "editorial-copper",
+        "border.subtle": "editorial-muted",
+        "border.control": "editorial-dark-muted",
+        "accent.warm": "editorial-copper",
+        "status.neutral.background": "stone",
+        "status.neutral.foreground": "deep-forest",
+        "status.positive.background": "moss",
+        "status.positive.foreground": "deep-forest",
+        "status.attention.background": "copper",
+        "status.attention.foreground": "deep-forest"
+      }
+    },
+    "tokyo": {
+      "light": {
+        "surface.canvas": "tokyo-washi",
+        "surface.panel": "white",
+        "text.primary": "tokyo-sumi",
+        "text.secondary": "tokyo-ai-indigo",
+        "action.primary.background": "tokyo-deep-vermilion",
+        "action.primary.foreground": "white",
+        "action.primary.hover": "tokyo-ai-indigo",
+        "action.secondary.foreground": "tokyo-ai-indigo",
+        "focus.ring": "tokyo-shu-vermilion",
+        "border.subtle": "tokyo-washi-shadow",
+        "border.control": "tokyo-matcha",
+        "accent.warm": "tokyo-shu-vermilion",
+        "status.neutral.background": "tokyo-washi-shadow",
+        "status.neutral.foreground": "tokyo-sumi",
+        "status.positive.background": "tokyo-asagi",
+        "status.positive.foreground": "tokyo-sumi",
+        "status.attention.background": "tokyo-sakura",
+        "status.attention.foreground": "tokyo-sumi"
+      },
+      "dark": {
+        "surface.canvas": "tokyo-midnight",
+        "surface.panel": "tokyo-sumi",
+        "text.primary": "tokyo-washi",
+        "text.secondary": "tokyo-sakura",
+        "action.primary.background": "tokyo-sakura",
+        "action.primary.foreground": "tokyo-sumi",
+        "action.primary.hover": "tokyo-asagi",
+        "action.secondary.foreground": "tokyo-asagi",
+        "focus.ring": "tokyo-asagi",
+        "border.subtle": "tokyo-ai-indigo",
+        "border.control": "tokyo-matcha",
+        "accent.warm": "tokyo-shu-vermilion",
+        "status.neutral.background": "tokyo-washi",
+        "status.neutral.foreground": "tokyo-sumi",
+        "status.positive.background": "tokyo-asagi",
+        "status.positive.foreground": "tokyo-sumi",
+        "status.attention.background": "tokyo-sakura",
+        "status.attention.foreground": "tokyo-sumi"
       }
     }
   }

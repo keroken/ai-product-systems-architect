@@ -1,5 +1,5 @@
 import NextLink from "next/link";
-import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode, TextareaHTMLAttributes } from "react";
+import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode, TextareaHTMLAttributes, SelectHTMLAttributes } from "react";
 import { contracts } from "./generated/contracts";
 
 type Contract<I extends (typeof contracts)[number]["id"]> = Extract<(typeof contracts)[number], {id:I}>;
@@ -32,4 +32,9 @@ export function Text({as:Tag="p",variant="body",tone="primary",children,classNam
 }
 export function Container({children,className=""}:{children:ReactNode;className?:string}) {
   return <div className={`ns-container ${className}`}>{children}</div>;
+}
+
+type SelectProps = SelectHTMLAttributes<HTMLSelectElement> & {id:string;label:string;wrapperClassName?:string};
+export function Select({id,label,wrapperClassName="",className="",children,...props}:SelectProps) {
+  return <div className={`ns-field ${wrapperClassName}`}><label htmlFor={id}>{label}</label><select {...props} id={id} className={`ns-select ${className}`}>{children}</select></div>;
 }

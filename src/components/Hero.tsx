@@ -29,7 +29,7 @@ export function Hero({
   };
 
   return (
-    <section className="relative overflow-hidden border-b border-black/10 dark:border-white/10">
+    <section className="relative overflow-hidden border-b border-border">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_82%_18%,color-mix(in_srgb,var(--accent)_14%,transparent),transparent_36%)]" />
       <div className="relative mx-auto grid w-full max-w-7xl gap-12 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-[1.35fr_0.65fr] lg:px-10 lg:py-32">
       <div>
@@ -49,7 +49,7 @@ export function Hero({
           </div>
         )}
       </div>
-      <div className="self-end border-l border-black/10 pl-6 dark:border-white/10 lg:pl-8">
+      <div className="self-end border-l border-border pl-6 lg:pl-8">
         <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">Current focus</p>
         <p className="mt-5 text-xl font-medium leading-snug text-foreground sm:text-2xl">{aside}</p>
       </div>

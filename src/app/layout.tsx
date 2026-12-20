@@ -3,6 +3,7 @@ import { Footer } from '@/components/Footer';
 import { SiteHeader } from '@/components/SiteHeader';
 import { profile } from '@/content/profile';
 import './globals.css';
+import { preferenceBootstrap } from '@/design-system/preferences';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://kenichishinagawa.com'),
@@ -33,7 +34,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" data-theme="vancouver" className="h-full antialiased" data-scroll-behavior="smooth">
+    <html lang="en" data-theme="vancouver" data-mode="system" suppressHydrationWarning className="h-full antialiased" data-scroll-behavior="smooth">
+      <head><script dangerouslySetInnerHTML={{__html:preferenceBootstrap}} /></head>
       <body className="min-h-full bg-background text-foreground">
         <div className="flex min-h-screen flex-col">
           <SiteHeader />
