@@ -68,4 +68,10 @@ The code preview uses the existing validated composition renderer. Its narrow-sc
 - The local browser suite passed **1,232 checks** across 16 routes, 320px and 1440px, all six theme/appearance combinations, and 96 axe checks. No errors, axe violations or overflow diagnostics were reported. All 48 existing same-browser Mac screenshot comparisons passed at zero pixel difference against the previously reviewed Phase 3C local capture. Twelve new design-to-code screenshots are baseline pending.
 - The full local report, all 60 screenshots and the measured Figma/React comparison are in ignored `test-results/nextstage-phase3d/`. Ubuntu CI must compare against the committed Ubuntu baselines after the branch is approved for push.
 
-The Figma file remains unpublished. The feature branch is local, and release, CI comparison and any new baseline approval await owner review.
+## Release and visual baselines
+
+- The [Phase 3D PR CI run](https://github.com/keroken/ai-product-systems-architect/actions/runs/50728312989) passed 1,232 checks. All 48 previous Ubuntu baselines were byte-identical; 12 new design-to-code screenshots were baseline pending. The authenticated Vercel preview and all twelve theme/viewport combinations were reviewed.
+- Owner merged [PR #7](https://github.com/keroken/ai-product-systems-architect/pull/7) at `4a095ca9c6223a351ddb4fd135cb086945999625`. The [production deployment](https://vercel.com/kenichish/ai-product-systems-architect/FRwdk5q5XFNSH2aX5RyDUnTTZwbx) succeeded and the production Figma composition JSON matched the checked-in file by SHA-256.
+- The owner approved adding the twelve new CI PNGs from artifact `17407497763`. The follow-up branch preserves all 48 prior baselines byte-for-byte and adds exactly twelve original design-to-code captures. A fresh CI run must compare all 60 committed files before merging the follow-up.
+
+The Figma file remains unpublished. Full screen-reader testing and automatic roundtrip synchronization remain outside the verified scope.
