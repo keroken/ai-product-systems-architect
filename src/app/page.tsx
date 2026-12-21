@@ -69,7 +69,10 @@ export default function Home() {
         </div>
       </Section>
       <Section eyebrow="NextStage" title="The design system behind this portfolio" description="Explore the shared components, Vancouver tokens and machine-readable contracts used to build this site.">
-        <ActionLink href="/design-system" variant="primary">Explore NextStage</ActionLink>
+        <div className="flex flex-wrap gap-3">
+          <ActionLink href="/design-system" variant="primary">Explore NextStage</ActionLink>
+          <ActionLink href="/case-studies/nextstage" variant="secondary">Read NextStage case study</ActionLink>
+        </div>
       </Section>
       <Section
         eyebrow="AI-native practice"

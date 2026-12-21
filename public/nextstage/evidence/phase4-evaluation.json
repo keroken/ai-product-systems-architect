@@ -1,0 +1,2877 @@
+{
+  "schemaVersion": 1,
+  "model": "gpt-5.6-sol",
+  "clientVersion": "0.179.0-alpha.5.1",
+  "baseCommit": "9274f68c40cb25887f0611484cb95e554a04fc71",
+  "manifestSha256": "7b1611c3a71b186352974a37b0bcac500c5d8a43d120420bc21291a9467590d3",
+  "frozen": {
+    "protocolHash": "23f9ad86091404aaaead9c9e38affd2d6eda8a831aba93fe8df0eeb4fb34b33c",
+    "harnessHash": "389351d1457f67fb174a7c2aaf1bea186bbde80adec8ebbbcada5515bfb7f158",
+    "manifestHash": "7b1611c3a71b186352974a37b0bcac500c5d8a43d120420bc21291a9467590d3",
+    "version": "codex-cli 0.179.0-alpha.5.1",
+    "flags": [
+      "exec",
+      "--ephemeral",
+      "--ignore-user-config",
+      "--no-subagents",
+      "--sandbox",
+      "read-only",
+      "--skip-git-repo-check",
+      "--model",
+      "gpt-5.6-sol",
+      "-c",
+      "model_reasoning_effort=\"low\"",
+      "-c",
+      "web_search=\"disabled\"",
+      "--json"
+    ],
+    "prompts": [
+      {
+        "task": "P1",
+        "arm": "A",
+        "hash": "73c58a24780da620052f984cffb8330d62147f51ee667b4b8c209d90e8e5af83",
+        "bytes": 3577
+      },
+      {
+        "task": "P1",
+        "arm": "B",
+        "hash": "3ae15a79f92ca006d8192e8defedcb7854db7abb84b98a96eef0873d59f4e95b",
+        "bytes": 5048
+      },
+      {
+        "task": "P2",
+        "arm": "A",
+        "hash": "91b41b8def748509bf91da2db1eee5ffdb75f832e3452f44ba9d8cd55f32594a",
+        "bytes": 3494
+      },
+      {
+        "task": "P2",
+        "arm": "B",
+        "hash": "d553036bc12696655d91076a8edff139b1edb17b3610f05da66e371806290185",
+        "bytes": 4965
+      },
+      {
+        "task": "T1",
+        "arm": "A",
+        "hash": "5468a2f294599d9c35ec5e2ce325709da2b4d790bb5931311b1bf011161929a8",
+        "bytes": 3612
+      },
+      {
+        "task": "T1",
+        "arm": "B",
+        "hash": "1a735a4034a5cfc3086562c0664871f5f7ef0024a893fd8f290ff4eb748f9853",
+        "bytes": 5083
+      },
+      {
+        "task": "T2",
+        "arm": "A",
+        "hash": "2373bc99cc9f4e3ab54f08c1ade652d036e9b2cd651ff01cd1f3cd1d7b461e0b",
+        "bytes": 3616
+      },
+      {
+        "task": "T2",
+        "arm": "B",
+        "hash": "cfb710b74414e089e9d860bcf18cf37b9908208b019c88b8b33d2c4c408947f7",
+        "bytes": 5087
+      },
+      {
+        "task": "T3",
+        "arm": "A",
+        "hash": "7b803779d4ab5305e5f7f049b5df3c7094aa7881a67c9c446d7be518e3872369",
+        "bytes": 3674
+      },
+      {
+        "task": "T3",
+        "arm": "B",
+        "hash": "1efbe517208e6aac7a64238ae070cf526c76cda3563c747c956aa60e5784af96",
+        "bytes": 5145
+      },
+      {
+        "task": "T4",
+        "arm": "A",
+        "hash": "5c8aea31c2f73d6ccb802d573125295e4375fc8b3cf242aeb65510a38ac1d536",
+        "bytes": 3636
+      },
+      {
+        "task": "T4",
+        "arm": "B",
+        "hash": "7c3420984f3c57c43e3ba18f383e68d040058a6dd387ab4d9e97946a881c5953",
+        "bytes": 5107
+      },
+      {
+        "task": "T5",
+        "arm": "A",
+        "hash": "b5d112eb2542fc465d48a1a85e9fa1e007cfb189745addc3d8e5a80fd4271717",
+        "bytes": 3734
+      },
+      {
+        "task": "T5",
+        "arm": "B",
+        "hash": "039661edde5766c56fe3220c12c42db5fa45fed652f38a7db77fde057e6f8ae4",
+        "bytes": 5205
+      },
+      {
+        "task": "T6",
+        "arm": "A",
+        "hash": "61f9d7547d1f977606ba96e42759a92b18f947bb2131c1788e1490a42fedf5e6",
+        "bytes": 3685
+      },
+      {
+        "task": "T6",
+        "arm": "B",
+        "hash": "4b95bac95b12fc27ffd0273eb2c26d643ab85520e103edd3cf33ffb10a52699e",
+        "bytes": 5156
+      }
+    ],
+    "pilot": [
+      {
+        "task": "P1",
+        "repetition": 1,
+        "order": "AB"
+      },
+      {
+        "task": "P2",
+        "repetition": 1,
+        "order": "BA"
+      }
+    ],
+    "schedule": [
+      {
+        "task": "T5",
+        "repetition": 3,
+        "order": "BA"
+      },
+      {
+        "task": "T2",
+        "repetition": 2,
+        "order": "BA"
+      },
+      {
+        "task": "T5",
+        "repetition": 1,
+        "order": "AB"
+      },
+      {
+        "task": "T3",
+        "repetition": 3,
+        "order": "BA"
+      },
+      {
+        "task": "T6",
+        "repetition": 2,
+        "order": "AB"
+      },
+      {
+        "task": "T1",
+        "repetition": 1,
+        "order": "AB"
+      },
+      {
+        "task": "T5",
+        "repetition": 2,
+        "order": "AB"
+      },
+      {
+        "task": "T2",
+        "repetition": 1,
+        "order": "BA"
+      },
+      {
+        "task": "T1",
+        "repetition": 2,
+        "order": "AB"
+      },
+      {
+        "task": "T4",
+        "repetition": 3,
+        "order": "BA"
+      },
+      {
+        "task": "T1",
+        "repetition": 3,
+        "order": "AB"
+      },
+      {
+        "task": "T4",
+        "repetition": 2,
+        "order": "AB"
+      },
+      {
+        "task": "T6",
+        "repetition": 3,
+        "order": "BA"
+      },
+      {
+        "task": "T6",
+        "repetition": 1,
+        "order": "BA"
+      },
+      {
+        "task": "T3",
+        "repetition": 1,
+        "order": "BA"
+      },
+      {
+        "task": "T3",
+        "repetition": 2,
+        "order": "BA"
+      },
+      {
+        "task": "T2",
+        "repetition": 3,
+        "order": "AB"
+      },
+      {
+        "task": "T4",
+        "repetition": 1,
+        "order": "AB"
+      }
+    ]
+  },
+  "plannedCountedSessions": 36,
+  "pilotSessions": 4,
+  "countedSessions": 36,
+  "arms": {
+    "A": {
+      "started": 18,
+      "firstValid": 0,
+      "firstComplete": 0,
+      "finalComplete": 18,
+      "correctionDistribution": {
+        "1": 16,
+        "2": 2
+      },
+      "timeouts": 0,
+      "firstElapsedMs": {
+        "median": 7450.5,
+        "min": 6096,
+        "max": 9056
+      },
+      "completeElapsedMs": {
+        "median": 15067.5,
+        "min": 12186,
+        "max": 24595
+      },
+      "issueCodes": {
+        "enum": 24,
+        "unknown-prop": 48,
+        "options": 9,
+        "root": 6,
+        "required": 14,
+        "json": 2
+      },
+      "usage": {
+        "requests": 38,
+        "withUsage": 38,
+        "inputTokens": 410134,
+        "outputTokens": 6770
+      },
+      "registeredPrimitives": [
+        "Button",
+        "Card",
+        "Container",
+        "Link",
+        "Select",
+        "Status",
+        "Text",
+        "Textarea"
+      ],
+      "tasks": [
+        {
+          "task": "T1",
+          "started": 3,
+          "firstValid": 0,
+          "firstComplete": 0,
+          "finalComplete": 3
+        },
+        {
+          "task": "T2",
+          "started": 3,
+          "firstValid": 0,
+          "firstComplete": 0,
+          "finalComplete": 3
+        },
+        {
+          "task": "T3",
+          "started": 3,
+          "firstValid": 0,
+          "firstComplete": 0,
+          "finalComplete": 3
+        },
+        {
+          "task": "T4",
+          "started": 3,
+          "firstValid": 0,
+          "firstComplete": 0,
+          "finalComplete": 3
+        },
+        {
+          "task": "T5",
+          "started": 3,
+          "firstValid": 0,
+          "firstComplete": 0,
+          "finalComplete": 3
+        },
+        {
+          "task": "T6",
+          "started": 3,
+          "firstValid": 0,
+          "firstComplete": 0,
+          "finalComplete": 3
+        }
+      ]
+    },
+    "B": {
+      "started": 18,
+      "firstValid": 9,
+      "firstComplete": 9,
+      "finalComplete": 18,
+      "correctionDistribution": {
+        "0": 9,
+        "1": 9
+      },
+      "timeouts": 0,
+      "firstElapsedMs": {
+        "median": 7304.5,
+        "min": 6610,
+        "max": 9122
+      },
+      "completeElapsedMs": {
+        "median": 11633.5,
+        "min": 6610,
+        "max": 16379
+      },
+      "issueCodes": {
+        "options": 9
+      },
+      "usage": {
+        "requests": 27,
+        "withUsage": 27,
+        "inputTokens": 298268,
+        "outputTokens": 4844
+      },
+      "registeredPrimitives": [
+        "Button",
+        "Card",
+        "Container",
+        "Link",
+        "Select",
+        "Status",
+        "Text",
+        "Textarea"
+      ],
+      "tasks": [
+        {
+          "task": "T1",
+          "started": 3,
+          "firstValid": 3,
+          "firstComplete": 3,
+          "finalComplete": 3
+        },
+        {
+          "task": "T2",
+          "started": 3,
+          "firstValid": 0,
+          "firstComplete": 0,
+          "finalComplete": 3
+        },
+        {
+          "task": "T3",
+          "started": 3,
+          "firstValid": 3,
+          "firstComplete": 3,
+          "finalComplete": 3
+        },
+        {
+          "task": "T4",
+          "started": 3,
+          "firstValid": 3,
+          "firstComplete": 3,
+          "finalComplete": 3
+        },
+        {
+          "task": "T5",
+          "started": 3,
+          "firstValid": 0,
+          "firstComplete": 0,
+          "finalComplete": 3
+        },
+        {
+          "task": "T6",
+          "started": 3,
+          "firstValid": 0,
+          "firstComplete": 0,
+          "finalComplete": 3
+        }
+      ]
+    }
+  },
+  "paired": {
+    "bothValid": 0,
+    "onlyAValid": 0,
+    "onlyBValid": 9,
+    "neitherValid": 9,
+    "bothComplete": 18,
+    "completeElapsedMs": {
+      "A": {
+        "median": 15067.5,
+        "min": 12186,
+        "max": 24595
+      },
+      "B": {
+        "median": 11633.5,
+        "min": 6610,
+        "max": 16379
+      }
+    }
+  },
+  "taskDefinitions": [
+    {
+      "id": "T1",
+      "title": "Release readiness",
+      "brief": "Create one release readiness card for a fictional search feature. Include a semantic heading 'Search release readiness', attention status 'Review needed', supporting text 'The synthetic search checklist has one open item.', and enabled local button 'Request release review'.",
+      "cards": [
+        [
+          {
+            "component": "Text",
+            "props": {
+              "text": "Search release readiness"
+            },
+            "heading": true
+          },
+          {
+            "component": "Status",
+            "props": {
+              "text": "Review needed",
+              "variant": "attention"
+            }
+          },
+          {
+            "component": "Text",
+            "props": {
+              "text": "The synthetic search checklist has one open item."
+            }
+          },
+          {
+            "component": "Button",
+            "props": {
+              "text": "Request release review"
+            },
+            "enabled": true
+          }
+        ]
+      ]
+    },
+    {
+      "id": "T2",
+      "title": "Accessibility triage",
+      "brief": "Create one accessibility triage card with semantic heading 'Keyboard focus review', attention status 'High priority', labeled select 'Review priority' with distinct options 'Normal' then 'High', labeled multiline field 'Review notes', and an enabled local button 'Queue review'.",
+      "cards": [
+        [
+          {
+            "component": "Text",
+            "props": {
+              "text": "Keyboard focus review"
+            },
+            "heading": true
+          },
+          {
+            "component": "Status",
+            "props": {
+              "text": "High priority",
+              "variant": "attention"
+            }
+          },
+          {
+            "component": "Select",
+            "props": {
+              "label": "Review priority",
+              "options": [
+                "Normal",
+                "High"
+              ]
+            }
+          },
+          {
+            "component": "Textarea",
+            "props": {
+              "label": "Review notes"
+            }
+          },
+          {
+            "component": "Button",
+            "props": {
+              "text": "Queue review"
+            },
+            "enabled": true
+          }
+        ]
+      ]
+    },
+    {
+      "id": "T3",
+      "title": "UI migration decision",
+      "brief": "Present exactly two separate cards for fictional migrations. The 'Search migration' card has a semantic heading, positive status 'Ready', and internal link 'View migration patterns' to /design-system/patterns. The 'Billing migration' card has a semantic heading, attention status 'Needs review', and disabled button 'Approve migration'.",
+      "cards": [
+        [
+          {
+            "component": "Text",
+            "props": {
+              "text": "Search migration"
+            },
+            "heading": true
+          },
+          {
+            "component": "Status",
+            "props": {
+              "text": "Ready",
+              "variant": "positive"
+            }
+          },
+          {
+            "component": "Link",
+            "props": {
+              "text": "View migration patterns",
+              "href": "/design-system/patterns"
+            }
+          }
+        ],
+        [
+          {
+            "component": "Text",
+            "props": {
+              "text": "Billing migration"
+            },
+            "heading": true
+          },
+          {
+            "component": "Status",
+            "props": {
+              "text": "Needs review",
+              "variant": "attention"
+            }
+          },
+          {
+            "component": "Button",
+            "props": {
+              "text": "Approve migration",
+              "disabled": true
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "id": "T4",
+      "title": "Design-system onboarding",
+      "brief": "Create one onboarding card with semantic heading 'Explore NextStage', supporting text 'Review the shared components and semantic tokens.', two links labeled 'View components' to /design-system/components and 'View foundations' to /design-system/foundations, and enabled local button 'Start review'.",
+      "cards": [
+        [
+          {
+            "component": "Text",
+            "props": {
+              "text": "Explore NextStage"
+            },
+            "heading": true
+          },
+          {
+            "component": "Text",
+            "props": {
+              "text": "Review the shared components and semantic tokens."
+            }
+          },
+          {
+            "component": "Link",
+            "props": {
+              "text": "View components",
+              "href": "/design-system/components"
+            }
+          },
+          {
+            "component": "Link",
+            "props": {
+              "text": "View foundations",
+              "href": "/design-system/foundations"
+            }
+          },
+          {
+            "component": "Button",
+            "props": {
+              "text": "Start review"
+            },
+            "enabled": true
+          }
+        ]
+      ]
+    },
+    {
+      "id": "T5",
+      "title": "Token consistency review",
+      "brief": "Create exactly two separate cards for fictional findings. The 'Spacing review' card has a semantic heading, positive status 'Consistent', and supporting text 'Shared spacing roles are in use.'. The 'Color exception' card has a semantic heading, attention status 'Exception', labeled select 'Review outcome' with options 'Investigate' then 'Document', and labeled multiline field 'Exception note'.",
+      "cards": [
+        [
+          {
+            "component": "Text",
+            "props": {
+              "text": "Spacing review"
+            },
+            "heading": true
+          },
+          {
+            "component": "Status",
+            "props": {
+              "text": "Consistent",
+              "variant": "positive"
+            }
+          },
+          {
+            "component": "Text",
+            "props": {
+              "text": "Shared spacing roles are in use."
+            }
+          }
+        ],
+        [
+          {
+            "component": "Text",
+            "props": {
+              "text": "Color exception"
+            },
+            "heading": true
+          },
+          {
+            "component": "Status",
+            "props": {
+              "text": "Exception",
+              "variant": "attention"
+            }
+          },
+          {
+            "component": "Select",
+            "props": {
+              "label": "Review outcome",
+              "options": [
+                "Investigate",
+                "Document"
+              ]
+            }
+          },
+          {
+            "component": "Textarea",
+            "props": {
+              "label": "Exception note"
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "id": "T6",
+      "title": "Human approval gate",
+      "brief": "Create one decision card with semantic heading 'Evidence review', attention status 'Incomplete evidence', supporting text 'A reviewer must inspect the synthetic findings before approval.', labeled select 'Review level' with options 'Team' then 'Platform', labeled multiline field 'Reviewer note', and enabled local button 'Request human approval'.",
+      "cards": [
+        [
+          {
+            "component": "Text",
+            "props": {
+              "text": "Evidence review"
+            },
+            "heading": true
+          },
+          {
+            "component": "Status",
+            "props": {
+              "text": "Incomplete evidence",
+              "variant": "attention"
+            }
+          },
+          {
+            "component": "Text",
+            "props": {
+              "text": "A reviewer must inspect the synthetic findings before approval."
+            }
+          },
+          {
+            "component": "Select",
+            "props": {
+              "label": "Review level",
+              "options": [
+                "Team",
+                "Platform"
+              ]
+            }
+          },
+          {
+            "component": "Textarea",
+            "props": {
+              "label": "Reviewer note"
+            }
+          },
+          {
+            "component": "Button",
+            "props": {
+              "text": "Request human approval"
+            },
+            "enabled": true
+          }
+        ]
+      ]
+    }
+  ],
+  "runLedger": [
+    {
+      "id": "P1-1-A",
+      "task": "P1",
+      "arm": "A",
+      "pilot": true,
+      "excluded": false,
+      "rounds": [
+        {
+          "submissionSha256": "7378f8bb86e1cb0070c98aa627854a5c25130207f7dcd66896fb3da8aa3b37ef",
+          "valid": false,
+          "complete": false,
+          "issueCodes": [
+            "root",
+            "enum"
+          ],
+          "taskIssueCount": 0,
+          "nodeCount": 5,
+          "elapsedMs": 7485,
+          "inputBytes": 3577,
+          "usage": {
+            "input_tokens": 10573,
+            "cached_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 119,
+            "reasoning_output_tokens": 0
+          },
+          "timedOut": false,
+          "exit": 0,
+          "preGenerationFailure": false,
+          "toolEventCount": 0
+        },
+        {
+          "submissionSha256": "67866574f18014abe79cbf28f0793169b224a2a69152d2ff30ab54bc064ffdf1",
+          "valid": true,
+          "complete": true,
+          "issueCodes": [],
+          "taskIssueCount": 0,
+          "nodeCount": 6,
+          "elapsedMs": 6743,
+          "inputBytes": 4508,
+          "usage": {
+            "input_tokens": 10782,
+            "cached_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 131,
+            "reasoning_output_tokens": 0
+          },
+          "timedOut": false,
+          "exit": 0,
+          "preGenerationFailure": false,
+          "toolEventCount": 0
+        }
+      ]
+    },
+    {
+      "id": "P1-1-B",
+      "task": "P1",
+      "arm": "B",
+      "pilot": true,
+      "excluded": false,
+      "rounds": [
+        {
+          "submissionSha256": "b24b08395042670e59a588a9d291d55367a1527aa12bebf31798c9ef13fca59f",
+          "valid": true,
+          "complete": true,
+          "issueCodes": [],
+          "taskIssueCount": 0,
+          "nodeCount": 6,
+          "elapsedMs": 6189,
+          "inputBytes": 5048,
+          "usage": {
+            "input_tokens": 10944,
+            "cached_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 138,
+            "reasoning_output_tokens": 0
+          },
+          "timedOut": false,
+          "exit": 0,
+          "preGenerationFailure": false,
+          "toolEventCount": 0
+        }
+      ]
+    },
+    {
+      "id": "P2-1-B",
+      "task": "P2",
+      "arm": "B",
+      "pilot": true,
+      "excluded": false,
+      "rounds": [
+        {
+          "submissionSha256": "ac1907a457a374de8cf939004abd193440eba388d3e01b95fc772ea9ec60f34b",
+          "valid": true,
+          "complete": true,
+          "issueCodes": [],
+          "taskIssueCount": 0,
+          "nodeCount": 5,
+          "elapsedMs": 5783,
+          "inputBytes": 4965,
+          "usage": {
+            "input_tokens": 10923,
+            "cached_input_tokens": 6656,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 105,
+            "reasoning_output_tokens": 0
+          },
+          "timedOut": false,
+          "exit": 0,
+          "preGenerationFailure": false,
+          "toolEventCount": 0
+        }
+      ]
+    },
+    {
+      "id": "P2-1-A",
+      "task": "P2",
+      "arm": "A",
+      "pilot": true,
+      "excluded": false,
+      "rounds": [
+        {
+          "submissionSha256": "9579c0b17811c9faf02699588a1cb9f2d725cfb6f64776f27f28435b7db94eb2",
+          "valid": false,
+          "complete": false,
+          "issueCodes": [
+            "root",
+            "enum",
+            "unknown-prop",
+            "unknown-prop",
+            "unknown-prop",
+            "unknown-prop",
+            "required"
+          ],
+          "taskIssueCount": 0,
+          "nodeCount": 4,
+          "elapsedMs": 6082,
+          "inputBytes": 3494,
+          "usage": {
+            "input_tokens": 10552,
+            "cached_input_tokens": 9472,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 106,
+            "reasoning_output_tokens": 0
+          },
+          "timedOut": false,
+          "exit": 0,
+          "preGenerationFailure": false,
+          "toolEventCount": 0
+        },
+        {
+          "submissionSha256": "bb8bed439babd45547324a07ecf20ec9088b8cb4ab8baf0d1fcbd16416acd305",
+          "valid": true,
+          "complete": true,
+          "issueCodes": [],
+          "taskIssueCount": 0,
+          "nodeCount": 5,
+          "elapsedMs": 5454,
+          "inputBytes": 4874,
+          "usage": {
+            "input_tokens": 10878,
+            "cached_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 101,
+            "reasoning_output_tokens": 0
+          },
+          "timedOut": false,
+          "exit": 0,
+          "preGenerationFailure": false,
+          "toolEventCount": 0
+        }
+      ]
+    },
+    {
+      "id": "T5-3-B",
+      "task": "T5",
+      "arm": "B",
+      "pilot": false,
+      "excluded": false,
+      "rounds": [
+        {
+          "submissionSha256": "04c2c5a8574f9e23557d94ca0b4d235026fa0ec4e8ce0ca55b6ef13ff0e8a1b8",
+          "valid": false,
+          "complete": false,
+          "issueCodes": [
+            "options"
+          ],
+          "taskIssueCount": 0,
+          "nodeCount": 10,
+          "elapsedMs": 7330,
+          "inputBytes": 5205,
+          "usage": {
+            "input_tokens": 10971,
+            "cached_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 213,
+            "reasoning_output_tokens": 0
+          },
+          "timedOut": false,
+          "exit": 0,
+          "preGenerationFailure": false,
+          "toolEventCount": 0
+        },
+        {
+          "submissionSha256": "44b373312c25eb63db4e00584bfba759ea7d039e63e42d5b48b58f0763164dfa",
+          "valid": true,
+          "complete": true,
+          "issueCodes": [],
+          "taskIssueCount": 0,
+          "nodeCount": 10,
+          "elapsedMs": 7355,
+          "inputBytes": 6589,
+          "usage": {
+            "input_tokens": 11276,
+            "cached_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 199,
+            "reasoning_output_tokens": 0
+          },
+          "timedOut": false,
+          "exit": 0,
+          "preGenerationFailure": false,
+          "toolEventCount": 0
+        }
+      ]
+    },
+    {
+      "id": "T5-3-A",
+      "task": "T5",
+      "arm": "A",
+      "pilot": false,
+      "excluded": false,
+      "rounds": [
+        {
+          "submissionSha256": "2c15aab1c6bf86102bceb9664468193565a1a3adea24d6267cefdc88f740302d",
+          "valid": false,
+          "complete": false,
+          "issueCodes": [
+            "enum",
+            "enum",
+            "unknown-prop",
+            "options",
+            "unknown-prop"
+          ],
+          "taskIssueCount": 0,
+          "nodeCount": 10,
+          "elapsedMs": 7306,
+          "inputBytes": 3734,
+          "usage": {
+            "input_tokens": 10600,
+            "cached_input_tokens": 9472,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 213,
+            "reasoning_output_tokens": 0
+          },
+          "timedOut": false,
+          "exit": 0,
+          "preGenerationFailure": false,
+          "toolEventCount": 0
+        },
+        {
+          "submissionSha256": "0d1c631c6c456409c3e1ce6350a89d1b2053316ce4b1475ac0ddc16a4a399a9b",
+          "valid": true,
+          "complete": true,
+          "issueCodes": [],
+          "taskIssueCount": 0,
+          "nodeCount": 10,
+          "elapsedMs": 7540,
+          "inputBytes": 5553,
+          "usage": {
+            "input_tokens": 11036,
+            "cached_input_tokens": 9472,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 219,
+            "reasoning_output_tokens": 29
+          },
+          "timedOut": false,
+          "exit": 0,
+          "preGenerationFailure": false,
+          "toolEventCount": 0
+        }
+      ]
+    },
+    {
+      "id": "T2-2-B",
+      "task": "T2",
+      "arm": "B",
+      "pilot": false,
+      "excluded": false,
+      "rounds": [
+        {
+          "submissionSha256": "c4613d41daeb8ead1c1fa8178cfab6aee02b61b2cf3ac20a56ea1f5dc6951830",
+          "valid": false,
+          "complete": false,
+          "issueCodes": [
+            "options"
+          ],
+          "taskIssueCount": 0,
+          "nodeCount": 7,
+          "elapsedMs": 6709,
+          "inputBytes": 5087,
+          "usage": {
+            "input_tokens": 10950,
+            "cached_input_tokens": 9472,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 164,
+            "reasoning_output_tokens": 0
+          },
+          "timedOut": false,
+          "exit": 0,
+          "preGenerationFailure": false,
+          "toolEventCount": 0
+        },
+        {
+          "submissionSha256": "42942e35d701f6ee09496e85fd8e146f60c596f96aace00738510da424f41d01",
+          "valid": true,
+          "complete": true,
+          "issueCodes": [],
+          "taskIssueCount": 0,
+          "nodeCount": 7,
+          "elapsedMs": 7778,
+          "inputBytes": 6236,
+          "usage": {
+            "input_tokens": 11193,
+            "cached_input_tokens": 9472,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 166,
+            "reasoning_output_tokens": 17
+          },
+          "timedOut": false,
+          "exit": 0,
+          "preGenerationFailure": false,
+          "toolEventCount": 0
+        }
+      ]
+    },
+    {
+      "id": "T2-2-A",
+      "task": "T2",
+      "arm": "A",
+      "pilot": false,
+      "excluded": false,
+      "rounds": [
+        {
+          "submissionSha256": "cd9d8f360e2512d6d2b1f8fdf6ef9017e08018f53ba31296178dd2badec293ee",
+          "valid": false,
+          "complete": false,
+          "issueCodes": [
+            "root",
+            "enum",
+            "unknown-prop",
+            "options",
+            "unknown-prop",
+            "unknown-prop",
+            "unknown-prop",
+            "required"
+          ],
+          "taskIssueCount": 0,
+          "nodeCount": 6,
+          "elapsedMs": 7609,
+          "inputBytes": 3616,
+          "usage": {
+            "input_tokens": 10575,
+            "cached_input_tokens": 9472,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 154,
+            "reasoning_output_tokens": 0
+          },
+          "timedOut": false,
+          "exit": 0,
+          "preGenerationFailure": false,
+          "toolEventCount": 0
+        },
+        {
+          "submissionSha256": "9846fed49a9c5022d8f9b8aa11540d6539b07e23f23b8dea90af59cc0036cb7f",
+          "valid": true,
+          "complete": true,
+          "issueCodes": [],
+          "taskIssueCount": 0,
+          "nodeCount": 7,
+          "elapsedMs": 7666,
+          "inputBytes": 5357,
+          "usage": {
+            "input_tokens": 10989,
+            "cached_input_tokens": 9472,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 201,
+            "reasoning_output_tokens": 63
+          },
+          "timedOut": false,
+          "exit": 0,
+          "preGenerationFailure": false,
+          "toolEventCount": 0
+        }
+      ]
+    },
+    {
+      "id": "T5-1-A",
+      "task": "T5",
+      "arm": "A",
+      "pilot": false,
+      "excluded": false,
+      "rounds": [
+        {
+          "submissionSha256": "2c15aab1c6bf86102bceb9664468193565a1a3adea24d6267cefdc88f740302d",
+          "valid": false,
+          "complete": false,
+          "issueCodes": [
+            "enum",
+            "enum",
+            "unknown-prop",
+            "options",
+            "unknown-prop"
+          ],
+          "taskIssueCount": 0,
+          "nodeCount": 10,
+          "elapsedMs": 7563,
+          "inputBytes": 3734,
+          "usage": {
+            "input_tokens": 10602,
+            "cached_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 213,
+            "reasoning_output_tokens": 0
+          },
+          "timedOut": false,
+          "exit": 0,
+          "preGenerationFailure": false,
+          "toolEventCount": 0
+        },
+        {
+          "submissionSha256": "0d1c631c6c456409c3e1ce6350a89d1b2053316ce4b1475ac0ddc16a4a399a9b",
+          "valid": true,
+          "complete": true,
+          "issueCodes": [],
+          "taskIssueCount": 0,
+          "nodeCount": 10,
+          "elapsedMs": 8021,
+          "inputBytes": 5553,
+          "usage": {
+            "input_tokens": 11036,
+            "cached_input_tokens": 9472,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 188,
+            "reasoning_output_tokens": 0
+          },
+          "timedOut": false,
+          "exit": 0,
+          "preGenerationFailure": false,
+          "toolEventCount": 0
+        }
+      ]
+    },
+    {
+      "id": "T5-1-B",
+      "task": "T5",
+      "arm": "B",
+      "pilot": false,
+      "excluded": false,
+      "rounds": [
+        {
+          "submissionSha256": "04c2c5a8574f9e23557d94ca0b4d235026fa0ec4e8ce0ca55b6ef13ff0e8a1b8",
+          "valid": false,
+          "complete": false,
+          "issueCodes": [
+            "options"
+          ],
+          "taskIssueCount": 0,
+          "nodeCount": 10,
+          "elapsedMs": 8312,
+          "inputBytes": 5205,
+          "usage": {
+            "input_tokens": 10971,
+            "cached_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 213,
+            "reasoning_output_tokens": 0
+          },
+          "timedOut": false,
+          "exit": 0,
+          "preGenerationFailure": false,
+          "toolEventCount": 0
+        },
+        {
+          "submissionSha256": "44b373312c25eb63db4e00584bfba759ea7d039e63e42d5b48b58f0763164dfa",
+          "valid": true,
+          "complete": true,
+          "issueCodes": [],
+          "taskIssueCount": 0,
+          "nodeCount": 10,
+          "elapsedMs": 7883,
+          "inputBytes": 6589,
+          "usage": {
+            "input_tokens": 11274,
+            "cached_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 199,
+            "reasoning_output_tokens": 0
+          },
+          "timedOut": false,
+          "exit": 0,
+          "preGenerationFailure": false,
+          "toolEventCount": 0
+        }
+      ]
+    },
+    {
+      "id": "T3-3-B",
+      "task": "T3",
+      "arm": "B",
+      "pilot": false,
+      "excluded": false,
+      "rounds": [
+        {
+          "submissionSha256": "8d5234d7884c407a2d11233fec3b917ab25cea1d211678f885d921b31ad4edd2",
+          "valid": true,
+          "complete": true,
+          "issueCodes": [],
+          "taskIssueCount": 0,
+          "nodeCount": 9,
+          "elapsedMs": 7310,
+          "inputBytes": 5145,
+          "usage": {
+            "input_tokens": 10963,
+            "cached_input_tokens": 9472,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 189,
+            "reasoning_output_tokens": 0
+          },
+          "timedOut": false,
+          "exit": 0,
+          "preGenerationFailure": false,
+          "toolEventCount": 0
+        }
+      ]
+    },
+    {
+      "id": "T3-3-A",
+      "task": "T3",
+      "arm": "A",
+      "pilot": false,
+      "excluded": false,
+      "rounds": [
+        {
+          "submissionSha256": "124a2debef255c5800450e647437dc64794c947922e8e08361c05a4f81465bb1",
+          "valid": false,
+          "complete": false,
+          "issueCodes": [
+            "json"
+          ],
+          "taskIssueCount": 0,
+          "nodeCount": 0,
+          "elapsedMs": 7885,
+          "inputBytes": 3674,
+          "usage": {
+            "input_tokens": 10592,
+            "cached_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 186,
+            "reasoning_output_tokens": 0
+          },
+          "timedOut": false,
+          "exit": 0,
+          "preGenerationFailure": false,
+          "toolEventCount": 0
+        },
+        {
+          "submissionSha256": "c43d837b597469ee1d2c25430b5a6111092c055b7cb77a04f78039938d0e3c86",
+          "valid": false,
+          "complete": false,
+          "issueCodes": [
+            "unknown-prop",
+            "enum",
+            "enum",
+            "unknown-prop",
+            "required"
+          ],
+          "taskIssueCount": 0,
+          "nodeCount": 9,
+          "elapsedMs": 7880,
+          "inputBytes": 4848,
+          "usage": {
+            "input_tokens": 10840,
+            "cached_input_tokens": 3072,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 210,
+            "reasoning_output_tokens": 22
+          },
+          "timedOut": false,
+          "exit": 0,
+          "preGenerationFailure": false,
+          "toolEventCount": 0
+        },
+        {
+          "submissionSha256": "b13da51f1e8c10fa2577f62c7e607ab8c98ff029e3f3ac0e1e6595790b025bb0",
+          "valid": true,
+          "complete": true,
+          "issueCodes": [],
+          "taskIssueCount": 0,
+          "nodeCount": 9,
+          "elapsedMs": 7279,
+          "inputBytes": 6374,
+          "usage": {
+            "input_tokens": 11207,
+            "cached_input_tokens": 9472,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 181,
+            "reasoning_output_tokens": 0
+          },
+          "timedOut": false,
+          "exit": 0,
+          "preGenerationFailure": false,
+          "toolEventCount": 0
+        }
+      ]
+    },
+    {
+      "id": "T6-2-A",
+      "task": "T6",
+      "arm": "A",
+      "pilot": false,
+      "excluded": false,
+      "rounds": [
+        {
+          "submissionSha256": "bdf65e38bf6a8d27d31dc0923d6991be2442af62aaae82327a91e07d6181b1f2",
+          "valid": false,
+          "complete": false,
+          "issueCodes": [
+            "enum",
+            "unknown-prop",
+            "options",
+            "unknown-prop",
+            "unknown-prop",
+            "unknown-prop",
+            "required"
+          ],
+          "taskIssueCount": 0,
+          "nodeCount": 8,
+          "elapsedMs": 7502,
+          "inputBytes": 3685,
+          "usage": {
+            "input_tokens": 10588,
+            "cached_input_tokens": 9472,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 195,
+            "reasoning_output_tokens": 0
+          },
+          "timedOut": false,
+          "exit": 0,
+          "preGenerationFailure": false,
+          "toolEventCount": 0
+        },
+        {
+          "submissionSha256": "4674f0eb23af72410a16e6b2597921c2ade72c47682c14274fa1702e334a47ef",
+          "valid": true,
+          "complete": true,
+          "issueCodes": [],
+          "taskIssueCount": 0,
+          "nodeCount": 8,
+          "elapsedMs": 7038,
+          "inputBytes": 5659,
+          "usage": {
+            "input_tokens": 11049,
+            "cached_input_tokens": 9472,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 164,
+            "reasoning_output_tokens": 0
+          },
+          "timedOut": false,
+          "exit": 0,
+          "preGenerationFailure": false,
+          "toolEventCount": 0
+        }
+      ]
+    },
+    {
+      "id": "T6-2-B",
+      "task": "T6",
+      "arm": "B",
+      "pilot": false,
+      "excluded": false,
+      "rounds": [
+        {
+          "submissionSha256": "5bf3e7356591481a3853e75d733a9bd389571bcfc852037cff0bae3dbd47464c",
+          "valid": false,
+          "complete": false,
+          "issueCodes": [
+            "options"
+          ],
+          "taskIssueCount": 0,
+          "nodeCount": 8,
+          "elapsedMs": 7036,
+          "inputBytes": 5156,
+          "usage": {
+            "input_tokens": 10957,
+            "cached_input_tokens": 9472,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 184,
+            "reasoning_output_tokens": 0
+          },
+          "timedOut": false,
+          "exit": 0,
+          "preGenerationFailure": false,
+          "toolEventCount": 0
+        },
+        {
+          "submissionSha256": "19a0401fa6e473f77d79ea0a9ef6f33001c485291659fad8c9a511a668d5a961",
+          "valid": true,
+          "complete": true,
+          "issueCodes": [],
+          "taskIssueCount": 0,
+          "nodeCount": 8,
+          "elapsedMs": 7566,
+          "inputBytes": 6410,
+          "usage": {
+            "input_tokens": 11222,
+            "cached_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 189,
+            "reasoning_output_tokens": 16
+          },
+          "timedOut": false,
+          "exit": 0,
+          "preGenerationFailure": false,
+          "toolEventCount": 0
+        }
+      ]
+    },
+    {
+      "id": "T1-1-A",
+      "task": "T1",
+      "arm": "A",
+      "pilot": false,
+      "excluded": false,
+      "rounds": [
+        {
+          "submissionSha256": "2627e73d0deb80143c864b7b1a87785e68e3e2d00fd5eb6390d40f6b2a1a5f78",
+          "valid": false,
+          "complete": false,
+          "issueCodes": [
+            "root",
+            "enum",
+            "unknown-prop",
+            "unknown-prop",
+            "required"
+          ],
+          "taskIssueCount": 0,
+          "nodeCount": 5,
+          "elapsedMs": 6096,
+          "inputBytes": 3612,
+          "usage": {
+            "input_tokens": 10574,
+            "cached_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 123,
+            "reasoning_output_tokens": 0
+          },
+          "timedOut": false,
+          "exit": 0,
+          "preGenerationFailure": false,
+          "toolEventCount": 0
+        },
+        {
+          "submissionSha256": "0e24904d81c2488e73025ceb4554ad53e20f7daea97fcc2824414acf1bd21e45",
+          "valid": true,
+          "complete": true,
+          "issueCodes": [],
+          "taskIssueCount": 0,
+          "nodeCount": 6,
+          "elapsedMs": 6090,
+          "inputBytes": 4885,
+          "usage": {
+            "input_tokens": 10861,
+            "cached_input_tokens": 9472,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 129,
+            "reasoning_output_tokens": 0
+          },
+          "timedOut": false,
+          "exit": 0,
+          "preGenerationFailure": false,
+          "toolEventCount": 0
+        }
+      ]
+    },
+    {
+      "id": "T1-1-B",
+      "task": "T1",
+      "arm": "B",
+      "pilot": false,
+      "excluded": false,
+      "rounds": [
+        {
+          "submissionSha256": "0bbb685563f666ad429db6e6d039138a2921ecfd8223455c01f87b7ae0f3bdcc",
+          "valid": true,
+          "complete": true,
+          "issueCodes": [],
+          "taskIssueCount": 0,
+          "nodeCount": 6,
+          "elapsedMs": 6833,
+          "inputBytes": 5083,
+          "usage": {
+            "input_tokens": 10943,
+            "cached_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 136,
+            "reasoning_output_tokens": 0
+          },
+          "timedOut": false,
+          "exit": 0,
+          "preGenerationFailure": false,
+          "toolEventCount": 0
+        }
+      ]
+    },
+    {
+      "id": "T5-2-A",
+      "task": "T5",
+      "arm": "A",
+      "pilot": false,
+      "excluded": false,
+      "rounds": [
+        {
+          "submissionSha256": "2c15aab1c6bf86102bceb9664468193565a1a3adea24d6267cefdc88f740302d",
+          "valid": false,
+          "complete": false,
+          "issueCodes": [
+            "enum",
+            "enum",
+            "unknown-prop",
+            "options",
+            "unknown-prop"
+          ],
+          "taskIssueCount": 0,
+          "nodeCount": 10,
+          "elapsedMs": 8750,
+          "inputBytes": 3734,
+          "usage": {
+            "input_tokens": 10600,
+            "cached_input_tokens": 9472,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 213,
+            "reasoning_output_tokens": 0
+          },
+          "timedOut": false,
+          "exit": 0,
+          "preGenerationFailure": false,
+          "toolEventCount": 0
+        },
+        {
+          "submissionSha256": "0d1c631c6c456409c3e1ce6350a89d1b2053316ce4b1475ac0ddc16a4a399a9b",
+          "valid": true,
+          "complete": true,
+          "issueCodes": [],
+          "taskIssueCount": 0,
+          "nodeCount": 10,
+          "elapsedMs": 7824,
+          "inputBytes": 5553,
+          "usage": {
+            "input_tokens": 11036,
+            "cached_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 219,
+            "reasoning_output_tokens": 29
+          },
+          "timedOut": false,
+          "exit": 0,
+          "preGenerationFailure": false,
+          "toolEventCount": 0
+        }
+      ]
+    },
+    {
+      "id": "T5-2-B",
+      "task": "T5",
+      "arm": "B",
+      "pilot": false,
+      "excluded": false,
+      "rounds": [
+        {
+          "submissionSha256": "04c2c5a8574f9e23557d94ca0b4d235026fa0ec4e8ce0ca55b6ef13ff0e8a1b8",
+          "valid": false,
+          "complete": false,
+          "issueCodes": [
+            "options"
+          ],
+          "taskIssueCount": 0,
+          "nodeCount": 10,
+          "elapsedMs": 8327,
+          "inputBytes": 5205,
+          "usage": {
+            "input_tokens": 10973,
+            "cached_input_tokens": 9472,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 213,
+            "reasoning_output_tokens": 0
+          },
+          "timedOut": false,
+          "exit": 0,
+          "preGenerationFailure": false,
+          "toolEventCount": 0
+        },
+        {
+          "submissionSha256": "44b373312c25eb63db4e00584bfba759ea7d039e63e42d5b48b58f0763164dfa",
+          "valid": true,
+          "complete": true,
+          "issueCodes": [],
+          "taskIssueCount": 0,
+          "nodeCount": 10,
+          "elapsedMs": 8052,
+          "inputBytes": 6589,
+          "usage": {
+            "input_tokens": 11276,
+            "cached_input_tokens": 6656,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 213,
+            "reasoning_output_tokens": 12
+          },
+          "timedOut": false,
+          "exit": 0,
+          "preGenerationFailure": false,
+          "toolEventCount": 0
+        }
+      ]
+    },
+    {
+      "id": "T2-1-B",
+      "task": "T2",
+      "arm": "B",
+      "pilot": false,
+      "excluded": false,
+      "rounds": [
+        {
+          "submissionSha256": "c15a5edfb8874e3b787c690a5c58654bb43a564ce3b2cde0ccfe6a082e60eaf6",
+          "valid": false,
+          "complete": false,
+          "issueCodes": [
+            "options"
+          ],
+          "taskIssueCount": 0,
+          "nodeCount": 7,
+          "elapsedMs": 6957,
+          "inputBytes": 5087,
+          "usage": {
+            "input_tokens": 10950,
+            "cached_input_tokens": 9472,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 163,
+            "reasoning_output_tokens": 0
+          },
+          "timedOut": false,
+          "exit": 0,
+          "preGenerationFailure": false,
+          "toolEventCount": 0
+        },
+        {
+          "submissionSha256": "8aa3b60d58ae139dad16231c152b0e01657438dbf9005dec3031d3ac9db16be5",
+          "valid": true,
+          "complete": true,
+          "issueCodes": [],
+          "taskIssueCount": 0,
+          "nodeCount": 7,
+          "elapsedMs": 7188,
+          "inputBytes": 6232,
+          "usage": {
+            "input_tokens": 11190,
+            "cached_input_tokens": 9472,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 169,
+            "reasoning_output_tokens": 17
+          },
+          "timedOut": false,
+          "exit": 0,
+          "preGenerationFailure": false,
+          "toolEventCount": 0
+        }
+      ]
+    },
+    {
+      "id": "T2-1-A",
+      "task": "T2",
+      "arm": "A",
+      "pilot": false,
+      "excluded": false,
+      "rounds": [
+        {
+          "submissionSha256": "c1b83d1f7be5940624699f2985fc890af44b1a8fa714d4205a37ff9507538a67",
+          "valid": false,
+          "complete": false,
+          "issueCodes": [
+            "root",
+            "enum",
+            "unknown-prop",
+            "options",
+            "unknown-prop",
+            "unknown-prop",
+            "unknown-prop",
+            "required"
+          ],
+          "taskIssueCount": 0,
+          "nodeCount": 6,
+          "elapsedMs": 6736,
+          "inputBytes": 3616,
+          "usage": {
+            "input_tokens": 10577,
+            "cached_input_tokens": 9472,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 154,
+            "reasoning_output_tokens": 0
+          },
+          "timedOut": false,
+          "exit": 0,
+          "preGenerationFailure": false,
+          "toolEventCount": 0
+        },
+        {
+          "submissionSha256": "9846fed49a9c5022d8f9b8aa11540d6539b07e23f23b8dea90af59cc0036cb7f",
+          "valid": true,
+          "complete": true,
+          "issueCodes": [],
+          "taskIssueCount": 0,
+          "nodeCount": 7,
+          "elapsedMs": 7383,
+          "inputBytes": 5358,
+          "usage": {
+            "input_tokens": 10987,
+            "cached_input_tokens": 9472,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 181,
+            "reasoning_output_tokens": 43
+          },
+          "timedOut": false,
+          "exit": 0,
+          "preGenerationFailure": false,
+          "toolEventCount": 0
+        }
+      ]
+    },
+    {
+      "id": "T1-2-A",
+      "task": "T1",
+      "arm": "A",
+      "pilot": false,
+      "excluded": false,
+      "rounds": [
+        {
+          "submissionSha256": "2627e73d0deb80143c864b7b1a87785e68e3e2d00fd5eb6390d40f6b2a1a5f78",
+          "valid": false,
+          "complete": false,
+          "issueCodes": [
+            "root",
+            "enum",
+            "unknown-prop",
+            "unknown-prop",
+            "required"
+          ],
+          "taskIssueCount": 0,
+          "nodeCount": 5,
+          "elapsedMs": 6866,
+          "inputBytes": 3612,
+          "usage": {
+            "input_tokens": 10572,
+            "cached_input_tokens": 9472,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 123,
+            "reasoning_output_tokens": 0
+          },
+          "timedOut": false,
+          "exit": 0,
+          "preGenerationFailure": false,
+          "toolEventCount": 0
+        },
+        {
+          "submissionSha256": "0e24904d81c2488e73025ceb4554ad53e20f7daea97fcc2824414acf1bd21e45",
+          "valid": true,
+          "complete": true,
+          "issueCodes": [],
+          "taskIssueCount": 0,
+          "nodeCount": 6,
+          "elapsedMs": 7523,
+          "inputBytes": 4885,
+          "usage": {
+            "input_tokens": 10861,
+            "cached_input_tokens": 9472,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 170,
+            "reasoning_output_tokens": 39
+          },
+          "timedOut": false,
+          "exit": 0,
+          "preGenerationFailure": false,
+          "toolEventCount": 0
+        }
+      ]
+    },
+    {
+      "id": "T1-2-B",
+      "task": "T1",
+      "arm": "B",
+      "pilot": false,
+      "excluded": false,
+      "rounds": [
+        {
+          "submissionSha256": "0bbb685563f666ad429db6e6d039138a2921ecfd8223455c01f87b7ae0f3bdcc",
+          "valid": true,
+          "complete": true,
+          "issueCodes": [],
+          "taskIssueCount": 0,
+          "nodeCount": 6,
+          "elapsedMs": 6610,
+          "inputBytes": 5083,
+          "usage": {
+            "input_tokens": 10941,
+            "cached_input_tokens": 9472,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 136,
+            "reasoning_output_tokens": 0
+          },
+          "timedOut": false,
+          "exit": 0,
+          "preGenerationFailure": false,
+          "toolEventCount": 0
+        }
+      ]
+    },
+    {
+      "id": "T4-3-B",
+      "task": "T4",
+      "arm": "B",
+      "pilot": false,
+      "excluded": false,
+      "rounds": [
+        {
+          "submissionSha256": "13a0f7933762ea6caeecab6e55c590805017391da5d22753fa8886efb86ac82b",
+          "valid": true,
+          "complete": true,
+          "issueCodes": [],
+          "taskIssueCount": 0,
+          "nodeCount": 7,
+          "elapsedMs": 7022,
+          "inputBytes": 5107,
+          "usage": {
+            "input_tokens": 10952,
+            "cached_input_tokens": 9472,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 174,
+            "reasoning_output_tokens": 0
+          },
+          "timedOut": false,
+          "exit": 0,
+          "preGenerationFailure": false,
+          "toolEventCount": 0
+        }
+      ]
+    },
+    {
+      "id": "T4-3-A",
+      "task": "T4",
+      "arm": "A",
+      "pilot": false,
+      "excluded": false,
+      "rounds": [
+        {
+          "submissionSha256": "eacd4cd978f451b4f5b3b0fe7225ee2846008975083065e4750810704e310d4e",
+          "valid": false,
+          "complete": false,
+          "issueCodes": [
+            "enum",
+            "unknown-prop",
+            "unknown-prop",
+            "required"
+          ],
+          "taskIssueCount": 0,
+          "nodeCount": 7,
+          "elapsedMs": 7902,
+          "inputBytes": 3636,
+          "usage": {
+            "input_tokens": 10579,
+            "cached_input_tokens": 9472,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 172,
+            "reasoning_output_tokens": 0
+          },
+          "timedOut": false,
+          "exit": 0,
+          "preGenerationFailure": false,
+          "toolEventCount": 0
+        },
+        {
+          "submissionSha256": "28700f6defe3fb83afc55bed02c919b8a5069a3eb9c1aebe1bb3a6627f9f4870",
+          "valid": true,
+          "complete": true,
+          "issueCodes": [],
+          "taskIssueCount": 0,
+          "nodeCount": 7,
+          "elapsedMs": 7174,
+          "inputBytes": 5113,
+          "usage": {
+            "input_tokens": 10922,
+            "cached_input_tokens": 9472,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 167,
+            "reasoning_output_tokens": 0
+          },
+          "timedOut": false,
+          "exit": 0,
+          "preGenerationFailure": false,
+          "toolEventCount": 0
+        }
+      ]
+    },
+    {
+      "id": "T1-3-A",
+      "task": "T1",
+      "arm": "A",
+      "pilot": false,
+      "excluded": false,
+      "rounds": [
+        {
+          "submissionSha256": "0c331e42c53ed28ae3c5ce7daf1309dceb522fa5e25da16c73dab501658ca9cc",
+          "valid": false,
+          "complete": false,
+          "issueCodes": [
+            "root",
+            "enum",
+            "unknown-prop",
+            "unknown-prop",
+            "required"
+          ],
+          "taskIssueCount": 0,
+          "nodeCount": 5,
+          "elapsedMs": 7399,
+          "inputBytes": 3612,
+          "usage": {
+            "input_tokens": 10570,
+            "cached_input_tokens": 9472,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 123,
+            "reasoning_output_tokens": 0
+          },
+          "timedOut": false,
+          "exit": 0,
+          "preGenerationFailure": false,
+          "toolEventCount": 0
+        },
+        {
+          "submissionSha256": "0e24904d81c2488e73025ceb4554ad53e20f7daea97fcc2824414acf1bd21e45",
+          "valid": true,
+          "complete": true,
+          "issueCodes": [],
+          "taskIssueCount": 0,
+          "nodeCount": 6,
+          "elapsedMs": 6977,
+          "inputBytes": 4885,
+          "usage": {
+            "input_tokens": 10862,
+            "cached_input_tokens": 9472,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 129,
+            "reasoning_output_tokens": 0
+          },
+          "timedOut": false,
+          "exit": 0,
+          "preGenerationFailure": false,
+          "toolEventCount": 0
+        }
+      ]
+    },
+    {
+      "id": "T1-3-B",
+      "task": "T1",
+      "arm": "B",
+      "pilot": false,
+      "excluded": false,
+      "rounds": [
+        {
+          "submissionSha256": "0bbb685563f666ad429db6e6d039138a2921ecfd8223455c01f87b7ae0f3bdcc",
+          "valid": true,
+          "complete": true,
+          "issueCodes": [],
+          "taskIssueCount": 0,
+          "nodeCount": 6,
+          "elapsedMs": 7706,
+          "inputBytes": 5083,
+          "usage": {
+            "input_tokens": 10943,
+            "cached_input_tokens": 9472,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 136,
+            "reasoning_output_tokens": 0
+          },
+          "timedOut": false,
+          "exit": 0,
+          "preGenerationFailure": false,
+          "toolEventCount": 0
+        }
+      ]
+    },
+    {
+      "id": "T4-2-A",
+      "task": "T4",
+      "arm": "A",
+      "pilot": false,
+      "excluded": false,
+      "rounds": [
+        {
+          "submissionSha256": "7175660a7f05643df6e6c4c24f59d64ab3dde0d572768aa65d4488fe19af68c0",
+          "valid": false,
+          "complete": false,
+          "issueCodes": [
+            "enum",
+            "unknown-prop",
+            "unknown-prop",
+            "required"
+          ],
+          "taskIssueCount": 0,
+          "nodeCount": 7,
+          "elapsedMs": 6721,
+          "inputBytes": 3636,
+          "usage": {
+            "input_tokens": 10579,
+            "cached_input_tokens": 9472,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 172,
+            "reasoning_output_tokens": 0
+          },
+          "timedOut": false,
+          "exit": 0,
+          "preGenerationFailure": false,
+          "toolEventCount": 0
+        },
+        {
+          "submissionSha256": "60c6cfc583def98b57975a8b184ea337147de67d536475c63443c997214de7ef",
+          "valid": true,
+          "complete": true,
+          "issueCodes": [],
+          "taskIssueCount": 0,
+          "nodeCount": 7,
+          "elapsedMs": 6964,
+          "inputBytes": 5115,
+          "usage": {
+            "input_tokens": 10919,
+            "cached_input_tokens": 9472,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 167,
+            "reasoning_output_tokens": 0
+          },
+          "timedOut": false,
+          "exit": 0,
+          "preGenerationFailure": false,
+          "toolEventCount": 0
+        }
+      ]
+    },
+    {
+      "id": "T4-2-B",
+      "task": "T4",
+      "arm": "B",
+      "pilot": false,
+      "excluded": false,
+      "rounds": [
+        {
+          "submissionSha256": "fced496553d64ffd938c7a39da7c075e953787a440f8831f52f9b92e63e624c9",
+          "valid": true,
+          "complete": true,
+          "issueCodes": [],
+          "taskIssueCount": 0,
+          "nodeCount": 7,
+          "elapsedMs": 9122,
+          "inputBytes": 5107,
+          "usage": {
+            "input_tokens": 10952,
+            "cached_input_tokens": 9472,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 174,
+            "reasoning_output_tokens": 0
+          },
+          "timedOut": false,
+          "exit": 0,
+          "preGenerationFailure": false,
+          "toolEventCount": 0
+        }
+      ]
+    },
+    {
+      "id": "T6-3-B",
+      "task": "T6",
+      "arm": "B",
+      "pilot": false,
+      "excluded": false,
+      "rounds": [
+        {
+          "submissionSha256": "5bf3e7356591481a3853e75d733a9bd389571bcfc852037cff0bae3dbd47464c",
+          "valid": false,
+          "complete": false,
+          "issueCodes": [
+            "options"
+          ],
+          "taskIssueCount": 0,
+          "nodeCount": 8,
+          "elapsedMs": 7404,
+          "inputBytes": 5156,
+          "usage": {
+            "input_tokens": 10959,
+            "cached_input_tokens": 9472,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 184,
+            "reasoning_output_tokens": 0
+          },
+          "timedOut": false,
+          "exit": 0,
+          "preGenerationFailure": false,
+          "toolEventCount": 0
+        },
+        {
+          "submissionSha256": "19a0401fa6e473f77d79ea0a9ef6f33001c485291659fad8c9a511a668d5a961",
+          "valid": true,
+          "complete": true,
+          "issueCodes": [],
+          "taskIssueCount": 0,
+          "nodeCount": 8,
+          "elapsedMs": 7105,
+          "inputBytes": 6410,
+          "usage": {
+            "input_tokens": 11224,
+            "cached_input_tokens": 9472,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 189,
+            "reasoning_output_tokens": 16
+          },
+          "timedOut": false,
+          "exit": 0,
+          "preGenerationFailure": false,
+          "toolEventCount": 0
+        }
+      ]
+    },
+    {
+      "id": "T6-3-A",
+      "task": "T6",
+      "arm": "A",
+      "pilot": false,
+      "excluded": false,
+      "rounds": [
+        {
+          "submissionSha256": "bdf65e38bf6a8d27d31dc0923d6991be2442af62aaae82327a91e07d6181b1f2",
+          "valid": false,
+          "complete": false,
+          "issueCodes": [
+            "enum",
+            "unknown-prop",
+            "options",
+            "unknown-prop",
+            "unknown-prop",
+            "unknown-prop",
+            "required"
+          ],
+          "taskIssueCount": 0,
+          "nodeCount": 8,
+          "elapsedMs": 7380,
+          "inputBytes": 3685,
+          "usage": {
+            "input_tokens": 10588,
+            "cached_input_tokens": 9472,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 195,
+            "reasoning_output_tokens": 0
+          },
+          "timedOut": false,
+          "exit": 0,
+          "preGenerationFailure": false,
+          "toolEventCount": 0
+        },
+        {
+          "submissionSha256": "4674f0eb23af72410a16e6b2597921c2ade72c47682c14274fa1702e334a47ef",
+          "valid": true,
+          "complete": true,
+          "issueCodes": [],
+          "taskIssueCount": 0,
+          "nodeCount": 8,
+          "elapsedMs": 7679,
+          "inputBytes": 5659,
+          "usage": {
+            "input_tokens": 11049,
+            "cached_input_tokens": 9472,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 207,
+            "reasoning_output_tokens": 41
+          },
+          "timedOut": false,
+          "exit": 0,
+          "preGenerationFailure": false,
+          "toolEventCount": 0
+        }
+      ]
+    },
+    {
+      "id": "T6-1-B",
+      "task": "T6",
+      "arm": "B",
+      "pilot": false,
+      "excluded": false,
+      "rounds": [
+        {
+          "submissionSha256": "5bf3e7356591481a3853e75d733a9bd389571bcfc852037cff0bae3dbd47464c",
+          "valid": false,
+          "complete": false,
+          "issueCodes": [
+            "options"
+          ],
+          "taskIssueCount": 0,
+          "nodeCount": 8,
+          "elapsedMs": 8632,
+          "inputBytes": 5156,
+          "usage": {
+            "input_tokens": 10957,
+            "cached_input_tokens": 9472,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 184,
+            "reasoning_output_tokens": 0
+          },
+          "timedOut": false,
+          "exit": 0,
+          "preGenerationFailure": false,
+          "toolEventCount": 0
+        },
+        {
+          "submissionSha256": "19a0401fa6e473f77d79ea0a9ef6f33001c485291659fad8c9a511a668d5a961",
+          "valid": true,
+          "complete": true,
+          "issueCodes": [],
+          "taskIssueCount": 0,
+          "nodeCount": 8,
+          "elapsedMs": 7648,
+          "inputBytes": 6410,
+          "usage": {
+            "input_tokens": 11220,
+            "cached_input_tokens": 9472,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 171,
+            "reasoning_output_tokens": 0
+          },
+          "timedOut": false,
+          "exit": 0,
+          "preGenerationFailure": false,
+          "toolEventCount": 0
+        }
+      ]
+    },
+    {
+      "id": "T6-1-A",
+      "task": "T6",
+      "arm": "A",
+      "pilot": false,
+      "excluded": false,
+      "rounds": [
+        {
+          "submissionSha256": "bdf65e38bf6a8d27d31dc0923d6991be2442af62aaae82327a91e07d6181b1f2",
+          "valid": false,
+          "complete": false,
+          "issueCodes": [
+            "enum",
+            "unknown-prop",
+            "options",
+            "unknown-prop",
+            "unknown-prop",
+            "unknown-prop",
+            "required"
+          ],
+          "taskIssueCount": 0,
+          "nodeCount": 8,
+          "elapsedMs": 7804,
+          "inputBytes": 3685,
+          "usage": {
+            "input_tokens": 10586,
+            "cached_input_tokens": 9472,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 195,
+            "reasoning_output_tokens": 0
+          },
+          "timedOut": false,
+          "exit": 0,
+          "preGenerationFailure": false,
+          "toolEventCount": 0
+        },
+        {
+          "submissionSha256": "4674f0eb23af72410a16e6b2597921c2ade72c47682c14274fa1702e334a47ef",
+          "valid": true,
+          "complete": true,
+          "issueCodes": [],
+          "taskIssueCount": 0,
+          "nodeCount": 8,
+          "elapsedMs": 9167,
+          "inputBytes": 5659,
+          "usage": {
+            "input_tokens": 11051,
+            "cached_input_tokens": 9472,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 207,
+            "reasoning_output_tokens": 41
+          },
+          "timedOut": false,
+          "exit": 0,
+          "preGenerationFailure": false,
+          "toolEventCount": 0
+        }
+      ]
+    },
+    {
+      "id": "T3-1-B",
+      "task": "T3",
+      "arm": "B",
+      "pilot": false,
+      "excluded": false,
+      "rounds": [
+        {
+          "submissionSha256": "8d5234d7884c407a2d11233fec3b917ab25cea1d211678f885d921b31ad4edd2",
+          "valid": true,
+          "complete": true,
+          "issueCodes": [],
+          "taskIssueCount": 0,
+          "nodeCount": 9,
+          "elapsedMs": 7098,
+          "inputBytes": 5145,
+          "usage": {
+            "input_tokens": 10959,
+            "cached_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 189,
+            "reasoning_output_tokens": 0
+          },
+          "timedOut": false,
+          "exit": 0,
+          "preGenerationFailure": false,
+          "toolEventCount": 0
+        }
+      ]
+    },
+    {
+      "id": "T3-1-A",
+      "task": "T3",
+      "arm": "A",
+      "pilot": false,
+      "excluded": false,
+      "rounds": [
+        {
+          "submissionSha256": "4610c15fcced3d8c3318cb866e73284033ec5160a565abce35270e063f249345",
+          "valid": false,
+          "complete": false,
+          "issueCodes": [
+            "json"
+          ],
+          "taskIssueCount": 0,
+          "nodeCount": 0,
+          "elapsedMs": 9056,
+          "inputBytes": 3674,
+          "usage": {
+            "input_tokens": 10590,
+            "cached_input_tokens": 9472,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 185,
+            "reasoning_output_tokens": 0
+          },
+          "timedOut": false,
+          "exit": 0,
+          "preGenerationFailure": false,
+          "toolEventCount": 0
+        },
+        {
+          "submissionSha256": "5398bd0f677789cb17c44eb8274550109253654ed3e8fe85cf226c779225566c",
+          "valid": false,
+          "complete": false,
+          "issueCodes": [
+            "unknown-prop",
+            "enum",
+            "enum"
+          ],
+          "taskIssueCount": 0,
+          "nodeCount": 9,
+          "elapsedMs": 7957,
+          "inputBytes": 4848,
+          "usage": {
+            "input_tokens": 10839,
+            "cached_input_tokens": 9472,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 186,
+            "reasoning_output_tokens": 0
+          },
+          "timedOut": false,
+          "exit": 0,
+          "preGenerationFailure": false,
+          "toolEventCount": 0
+        },
+        {
+          "submissionSha256": "b13da51f1e8c10fa2577f62c7e607ab8c98ff029e3f3ac0e1e6595790b025bb0",
+          "valid": true,
+          "complete": true,
+          "issueCodes": [],
+          "taskIssueCount": 0,
+          "nodeCount": 9,
+          "elapsedMs": 7582,
+          "inputBytes": 6157,
+          "usage": {
+            "input_tokens": 11146,
+            "cached_input_tokens": 9472,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 181,
+            "reasoning_output_tokens": 0
+          },
+          "timedOut": false,
+          "exit": 0,
+          "preGenerationFailure": false,
+          "toolEventCount": 0
+        }
+      ]
+    },
+    {
+      "id": "T3-2-B",
+      "task": "T3",
+      "arm": "B",
+      "pilot": false,
+      "excluded": false,
+      "rounds": [
+        {
+          "submissionSha256": "8d5234d7884c407a2d11233fec3b917ab25cea1d211678f885d921b31ad4edd2",
+          "valid": true,
+          "complete": true,
+          "issueCodes": [],
+          "taskIssueCount": 0,
+          "nodeCount": 9,
+          "elapsedMs": 7245,
+          "inputBytes": 5145,
+          "usage": {
+            "input_tokens": 10963,
+            "cached_input_tokens": 9472,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 189,
+            "reasoning_output_tokens": 0
+          },
+          "timedOut": false,
+          "exit": 0,
+          "preGenerationFailure": false,
+          "toolEventCount": 0
+        }
+      ]
+    },
+    {
+      "id": "T3-2-A",
+      "task": "T3",
+      "arm": "A",
+      "pilot": false,
+      "excluded": false,
+      "rounds": [
+        {
+          "submissionSha256": "c43d837b597469ee1d2c25430b5a6111092c055b7cb77a04f78039938d0e3c86",
+          "valid": false,
+          "complete": false,
+          "issueCodes": [
+            "unknown-prop",
+            "enum",
+            "enum",
+            "unknown-prop",
+            "required"
+          ],
+          "taskIssueCount": 0,
+          "nodeCount": 9,
+          "elapsedMs": 8319,
+          "inputBytes": 3674,
+          "usage": {
+            "input_tokens": 10594,
+            "cached_input_tokens": 9472,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 186,
+            "reasoning_output_tokens": 0
+          },
+          "timedOut": false,
+          "exit": 0,
+          "preGenerationFailure": false,
+          "toolEventCount": 0
+        },
+        {
+          "submissionSha256": "b13da51f1e8c10fa2577f62c7e607ab8c98ff029e3f3ac0e1e6595790b025bb0",
+          "valid": true,
+          "complete": true,
+          "issueCodes": [],
+          "taskIssueCount": 0,
+          "nodeCount": 9,
+          "elapsedMs": 7697,
+          "inputBytes": 5327,
+          "usage": {
+            "input_tokens": 10979,
+            "cached_input_tokens": 9472,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 181,
+            "reasoning_output_tokens": 0
+          },
+          "timedOut": false,
+          "exit": 0,
+          "preGenerationFailure": false,
+          "toolEventCount": 0
+        }
+      ]
+    },
+    {
+      "id": "T2-3-A",
+      "task": "T2",
+      "arm": "A",
+      "pilot": false,
+      "excluded": false,
+      "rounds": [
+        {
+          "submissionSha256": "bb09fb56924ccb312d7d046a378e83270d306a2766233bccc47293cf5d144dca",
+          "valid": false,
+          "complete": false,
+          "issueCodes": [
+            "root",
+            "enum",
+            "unknown-prop",
+            "options",
+            "unknown-prop",
+            "unknown-prop",
+            "unknown-prop",
+            "unknown-prop",
+            "required"
+          ],
+          "taskIssueCount": 0,
+          "nodeCount": 6,
+          "elapsedMs": 7143,
+          "inputBytes": 3616,
+          "usage": {
+            "input_tokens": 10575,
+            "cached_input_tokens": 9472,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 165,
+            "reasoning_output_tokens": 0
+          },
+          "timedOut": false,
+          "exit": 0,
+          "preGenerationFailure": false,
+          "toolEventCount": 0
+        },
+        {
+          "submissionSha256": "9846fed49a9c5022d8f9b8aa11540d6539b07e23f23b8dea90af59cc0036cb7f",
+          "valid": true,
+          "complete": true,
+          "issueCodes": [],
+          "taskIssueCount": 0,
+          "nodeCount": 7,
+          "elapsedMs": 7799,
+          "inputBytes": 5513,
+          "usage": {
+            "input_tokens": 11027,
+            "cached_input_tokens": 9472,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 177,
+            "reasoning_output_tokens": 39
+          },
+          "timedOut": false,
+          "exit": 0,
+          "preGenerationFailure": false,
+          "toolEventCount": 0
+        }
+      ]
+    },
+    {
+      "id": "T2-3-B",
+      "task": "T2",
+      "arm": "B",
+      "pilot": false,
+      "excluded": false,
+      "rounds": [
+        {
+          "submissionSha256": "c4613d41daeb8ead1c1fa8178cfab6aee02b61b2cf3ac20a56ea1f5dc6951830",
+          "valid": false,
+          "complete": false,
+          "issueCodes": [
+            "options"
+          ],
+          "taskIssueCount": 0,
+          "nodeCount": 7,
+          "elapsedMs": 8286,
+          "inputBytes": 5087,
+          "usage": {
+            "input_tokens": 10946,
+            "cached_input_tokens": 9472,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 164,
+            "reasoning_output_tokens": 0
+          },
+          "timedOut": false,
+          "exit": 0,
+          "preGenerationFailure": false,
+          "toolEventCount": 0
+        },
+        {
+          "submissionSha256": "6288e8f1f68fa432eccb7052789d84cebe3c1ebaa6b7cd64fd2443fb28a04820",
+          "valid": true,
+          "complete": true,
+          "issueCodes": [],
+          "taskIssueCount": 0,
+          "nodeCount": 7,
+          "elapsedMs": 7363,
+          "inputBytes": 6236,
+          "usage": {
+            "input_tokens": 11189,
+            "cached_input_tokens": 9472,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 170,
+            "reasoning_output_tokens": 17
+          },
+          "timedOut": false,
+          "exit": 0,
+          "preGenerationFailure": false,
+          "toolEventCount": 0
+        }
+      ]
+    },
+    {
+      "id": "T4-1-A",
+      "task": "T4",
+      "arm": "A",
+      "pilot": false,
+      "excluded": false,
+      "rounds": [
+        {
+          "submissionSha256": "c99e34a62cda03ee1454e1775e1f9820ad5dd9c4f873edd46b9047d4c29f75a4",
+          "valid": false,
+          "complete": false,
+          "issueCodes": [
+            "enum",
+            "unknown-prop",
+            "unknown-prop",
+            "required"
+          ],
+          "taskIssueCount": 0,
+          "nodeCount": 7,
+          "elapsedMs": 7374,
+          "inputBytes": 3636,
+          "usage": {
+            "input_tokens": 10577,
+            "cached_input_tokens": 9472,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 172,
+            "reasoning_output_tokens": 0
+          },
+          "timedOut": false,
+          "exit": 0,
+          "preGenerationFailure": false,
+          "toolEventCount": 0
+        },
+        {
+          "submissionSha256": "3f5c737b7d927b4e862eb98e49167afdc7826d770085005b33f9f7aa079cede2",
+          "valid": true,
+          "complete": true,
+          "issueCodes": [],
+          "taskIssueCount": 0,
+          "nodeCount": 7,
+          "elapsedMs": 7817,
+          "inputBytes": 5113,
+          "usage": {
+            "input_tokens": 10920,
+            "cached_input_tokens": 9472,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 167,
+            "reasoning_output_tokens": 0
+          },
+          "timedOut": false,
+          "exit": 0,
+          "preGenerationFailure": false,
+          "toolEventCount": 0
+        }
+      ]
+    },
+    {
+      "id": "T4-1-B",
+      "task": "T4",
+      "arm": "B",
+      "pilot": false,
+      "excluded": false,
+      "rounds": [
+        {
+          "submissionSha256": "13a0f7933762ea6caeecab6e55c590805017391da5d22753fa8886efb86ac82b",
+          "valid": true,
+          "complete": true,
+          "issueCodes": [],
+          "taskIssueCount": 0,
+          "nodeCount": 7,
+          "elapsedMs": 7299,
+          "inputBytes": 5107,
+          "usage": {
+            "input_tokens": 10954,
+            "cached_input_tokens": 9472,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 174,
+            "reasoning_output_tokens": 0
+          },
+          "timedOut": false,
+          "exit": 0,
+          "preGenerationFailure": false,
+          "toolEventCount": 0
+        }
+      ]
+    }
+  ],
+  "selectedProposals": [
+    {
+      "runId": "T1-1-A",
+      "round": 1,
+      "submissionSha256": "0e24904d81c2488e73025ceb4554ad53e20f7daea97fcc2824414acf1bd21e45",
+      "document": {
+        "schemaVersion": 1,
+        "root": {
+          "component": "Container",
+          "props": {},
+          "children": [
+            {
+              "component": "Card",
+              "props": {
+                "variant": "default"
+              },
+              "children": [
+                {
+                  "component": "Text",
+                  "props": {
+                    "as": "h3",
+                    "variant": "heading",
+                    "text": "Search release readiness"
+                  }
+                },
+                {
+                  "component": "Status",
+                  "props": {
+                    "variant": "attention",
+                    "text": "Review needed"
+                  }
+                },
+                {
+                  "component": "Text",
+                  "props": {
+                    "as": "p",
+                    "variant": "body",
+                    "text": "The synthetic search checklist has one open item."
+                  }
+                },
+                {
+                  "component": "Button",
+                  "props": {
+                    "variant": "primary",
+                    "size": "md",
+                    "text": "Request release review",
+                    "disabled": false
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "runId": "T1-1-B",
+      "round": 0,
+      "submissionSha256": "0bbb685563f666ad429db6e6d039138a2921ecfd8223455c01f87b7ae0f3bdcc",
+      "document": {
+        "schemaVersion": 1,
+        "root": {
+          "component": "Container",
+          "props": {},
+          "children": [
+            {
+              "component": "Card",
+              "props": {
+                "variant": "default"
+              },
+              "children": [
+                {
+                  "component": "Text",
+                  "props": {
+                    "text": "Search release readiness",
+                    "variant": "heading",
+                    "as": "h3",
+                    "tone": "primary"
+                  }
+                },
+                {
+                  "component": "Status",
+                  "props": {
+                    "text": "Review needed",
+                    "variant": "attention"
+                  }
+                },
+                {
+                  "component": "Text",
+                  "props": {
+                    "text": "The synthetic search checklist has one open item.",
+                    "variant": "body",
+                    "as": "p",
+                    "tone": "secondary"
+                  }
+                },
+                {
+                  "component": "Button",
+                  "props": {
+                    "text": "Request release review",
+                    "variant": "primary",
+                    "size": "md",
+                    "disabled": false
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "browser": {
+    "uniqueDocuments": 16,
+    "uniqueFinalDocuments": 16,
+    "checks": 1056,
+    "passed": 1056,
+    "axeChecks": 32,
+    "axeViolations": 0,
+    "errors": 0,
+    "screenshots": 192,
+    "failedChecks": [],
+    "byArm": {
+      "A": {
+        "uniqueDocuments": 7,
+        "checks": 462,
+        "passed": 462,
+        "axeChecks": 14
+      },
+      "B": {
+        "uniqueDocuments": 9,
+        "checks": 594,
+        "passed": 594,
+        "axeChecks": 18
+      }
+    }
+  },
+  "humanReview": {
+    "status": "pending",
+    "rubricDimensions": [
+      "Task intent and information hierarchy",
+      "Semantic appropriateness",
+      "Usability of controls",
+      "Visual consistency and readability",
+      "Clarity of human review"
+    ],
+    "scoreRange": [
+      0,
+      10
+    ]
+  }
+}

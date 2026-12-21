@@ -134,3 +134,18 @@ pnpm ds:figma:check
 ```
 
 See [Phase 3D interoperability](docs/design-system/phase3d.md) for the Figma mapping, reproducible export, validation evidence and limitations.
+
+The [approved Phase 4 plan](docs/design-system/phase4-plan.md) covers the NextStage personal-project case study, controlled AI agent evaluation, and verification criteria. See the [evidence ledger](docs/design-system/phase4/evidence-ledger.md) and frozen [task protocol](docs/design-system/phase4/protocol.json). The implementation is currently under local review.
+
+### Phase 4 evaluation evidence
+
+The local NextStage case study is available at `/case-studies/nextstage`. The controlled study used 36 counted sessions (18 matched pairs) and a separate four-session pilot. The [sanitized report](public/nextstage/evidence/phase4-evaluation.json) contains observed counts, task-level outcomes, timing, usage and browser verification. Blind human quality scoring is pending.
+
+The original experimental traces are kept in ignored `test-results/nextstage-phase4/`. With those local records available, run:
+
+```sh
+pnpm ds:evaluate:report
+node scripts/phase4-report.mjs --check
+```
+
+Both commands read existing results and perform no new model inference. See the [evidence ledger](docs/design-system/phase4/evidence-ledger.md) for the interpretation, reproducibility and reviewer workflow.

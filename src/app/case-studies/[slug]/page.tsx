@@ -4,19 +4,28 @@ import { notFound } from "next/navigation";
 import { CaseStudyTechnicalDepth, CaseStudyEvidenceScope, ProductivityComparison, PartnershipIllustration } from "@/components/CaseStudyDepth";
 import { ConfidentialityNote } from "@/components/ConfidentialityNote";
 import { ContactPanel } from "@/components/ContactPanel";
+import { NextStageEvidence } from "@/components/NextStageEvidence";
 import { Section } from "@/components/Section";
-import { caseStudies, getCaseStudy } from "@/content/case-studies";
+import { allCaseStudies, getCaseStudy } from "@/content/case-studies";
 
 type PageProps = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
-  return caseStudies.map((study) => ({ slug: study.slug }));
+  return allCaseStudies.map((study) => ({ slug: study.slug }));
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const study = getCaseStudy(slug);
-  return study ? { title: study.title, description: study.summary } : { title: "Case Study" };
+  if (!study) return { title: "Case Study" };
+  return {
+    title: study.title,
+    description: study.summary,
+    ...(study.slug === "nextstage" ? {
+      alternates: { canonical: "/case-studies/nextstage" },
+      openGraph: { title: study.title, description: study.summary, url: "/case-studies/nextstage", type: "article" },
+    } : {}),
+  };
 }
 
 export default async function CaseStudyPage({ params }: PageProps) {
@@ -35,6 +44,10 @@ export default async function CaseStudyPage({ params }: PageProps) {
             <p className="mt-10 text-xs font-semibold uppercase tracking-[0.22em] text-accent">{study.context}</p>
             <h1 className="mt-5 max-w-5xl text-[clamp(2.25rem,12vw,3rem)] font-semibold leading-[1] tracking-[-0.04em] text-foreground [overflow-wrap:anywhere] sm:text-7xl">{study.title}</h1>
             <p className="mt-7 max-w-3xl text-xl leading-9 text-muted">{study.summary}</p>
+            {study.slug === "nextstage" && <div className="mt-6 flex flex-wrap gap-3">
+              <Link href="#nextstage-evaluation" variant="primary">View controlled study</Link>
+              <Link href="/design-system/lab" variant="secondary">Open AI Lab</Link>
+            </div>}
             <dl className="mt-12 grid gap-5 border-t border-border pt-6 text-sm sm:grid-cols-2">
               <div><dt className="text-muted">Organization</dt><dd className="mt-1 font-semibold text-foreground">{study.organization}</dd></div>
               <div><dt className="text-muted">Period</dt><dd className="mt-1 font-semibold text-foreground">{study.period}</dd></div>
@@ -42,7 +55,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
           </div>
         </header>
 
-        <Section eyebrow="My contribution" title="Ownership across system design and adoption">
+        <Section eyebrow="My contribution" title={study.slug === "nextstage" ? "Platform direction and implementation" : "Ownership across system design and adoption"}>
           <p className="max-w-4xl text-xl leading-9 text-foreground">{study.contribution}</p>
         </Section>
 
@@ -61,7 +74,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
           </div>
         </Section>
 
-        <CaseStudyTechnicalDepth slug={study.slug} />
+        {study.slug === "nextstage" ? <NextStageEvidence /> : <CaseStudyTechnicalDepth slug={study.slug} />}
 
         <Section eyebrow="Evidence" title="Reported outcomes and evidence" className="border-y border-border bg-surface">
           <div className="grid grid-cols-1 gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">

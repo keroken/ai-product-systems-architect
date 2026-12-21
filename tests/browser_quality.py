@@ -17,8 +17,8 @@ baseline=Path(args.baseline)
 axe_files=sorted(Path("node_modules/.pnpm").glob("axe-core@*/node_modules/axe-core/axe.min.js"))
 assert axe_files,"axe-core not found in the locked dependency tree"
 results={"checks":[],"violations":[],"screenshots":[],"visualComparisons":[],"overflowDiagnostics":[],"errors":[]}
-routes=["/","/design-system","/design-system/foundations","/design-system/components","/design-system/patterns","/design-system/quality","/design-system/lab","/design-system/figma","/workflow","/case-studies/company-wide-ui-platform","/case-studies/measuring-design-system-impact","/case-studies/ai-platform-observability","/case-studies/themeable-component-architecture","/case-studies","/thinking","/about"]
-visual_routes={"/","/design-system/components","/design-system/patterns","/design-system/lab","/design-system/figma"}
+routes=["/","/design-system","/design-system/foundations","/design-system/components","/design-system/patterns","/design-system/quality","/design-system/lab","/design-system/figma","/workflow","/case-studies/company-wide-ui-platform","/case-studies/measuring-design-system-impact","/case-studies/ai-platform-observability","/case-studies/themeable-component-architecture","/case-studies/nextstage","/case-studies","/thinking","/about"]
+visual_routes={"/","/design-system/components","/design-system/patterns","/design-system/lab","/design-system/figma","/case-studies/nextstage"}
 lab_route="/design-system/lab"
 def record(name,condition):
     results["checks"].append({"name":name,"pass":bool(condition)})
@@ -152,6 +152,23 @@ try:
                             page.screenshot(path=str(path),full_page=True,animations="disabled")
                             results["screenshots"].append(name)
                             compare(path)
+                        if route == "/case-studies/nextstage":
+                            record(tag+" personal context",page.get_by_text("NextStage (personal project)",exact=True).is_visible())
+                            record(tag+" canonical",page.locator('link[rel="canonical"]').get_attribute("href")=="https://kenichishinagawa.com/case-studies/nextstage")
+                            record(tag+" lab link",page.get_by_role("link",name="Explore AI Lab",exact=True).get_attribute("href")==lab_route)
+                            record(tag+" heading structure",page.evaluate("""() => {
+                                const headings=Array.from(document.querySelectorAll('main h1,main h2,main h3,main h4,main h5,main h6')).map(h=>Number(h.tagName[1]));
+                                return headings.filter(h=>h===1).length===1 && headings.every((h,i)=>i===0?h===1:h<=headings[i-1]+1);
+                            }"""))
+                            record(tag+" table headers fit",page.locator("#nextstage-evaluation thead th").evaluate_all("els=>els.every(el=>el.scrollWidth<=el.clientWidth+1)"))
+                            record(tag+" page metadata",page.title().startswith("NextStage — Designing") and page.locator('meta[property="og:url"]').get_attribute("content")=="https://kenichishinagawa.com/case-studies/nextstage")
+                            record(tag+" evidence download",page.get_by_role("link",name="Download evaluation evidence (JSON)",exact=True).get_attribute("href")=="/nextstage/evidence/phase4-evaluation.json")
+                            jump=page.get_by_role("link",name="View controlled study",exact=True)
+                            jump.focus()
+                            page.keyboard.press("Enter")
+                            record(tag+" keyboard jump to evaluation",page.url.endswith("#nextstage-evaluation") and page.locator("#nextstage-evaluation").is_visible())
+                        if route in ("/","/case-studies","/design-system"):
+                            record(tag+" nextstage case study link",page.get_by_role("link",name="Read NextStage case study",exact=True).get_attribute("href")=="/case-studies/nextstage")
                         if route == lab_route:
                             check_lab(page,tag)
                         if route == "/design-system/figma":
