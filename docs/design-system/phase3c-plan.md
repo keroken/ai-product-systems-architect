@@ -1,7 +1,7 @@
 # NextStage Phase 3C — reconciliation and completion plan
 
 - **Reconciled:** 2026-12-21 (JST)
-- **Status:** Phase 3C merged and deployed; all 48 visual baselines approved and prepared on `chore/nextstage-phase3c-visual-baselines`. Follow-up CI and merge pending.
+- **Status:** Phase 3C merged and deployed; all 48 visual baselines approved, verified and merged. Phase 3D is approved.
 - **Application baseline:** `59cb71510c3c1bb6c4d28bc01b4b589e1c7faaf6` (`main` on GitHub)
 
 The imported [development handoff](../NEXTSTAGE_DEVELOPMENT_HANDOFF.md) records the approved direction. This document records the inspected repository state and the proposed sequence for completing Phase 3C. Section 1 preserves the pre-implementation reconciliation. Sections 2–4 track the approved milestone and review gates.
@@ -75,7 +75,7 @@ The immediate goal is a bounded, inspectable composition workflow with a real lo
 - [x] Run the production browser suite locally, inspect generated screenshots and record keyboard/focus and accessibility observations. Final report in `test-results/nextstage-phase3c-final/report.json`: 1,088 passed checks, 0 errors, 0 axe violations, 0 overflow diagnostics, 48 screenshots. See [Phase 3C verification](phase3c.md) for actual scope and environment.
 - [x] Run the pinned GitHub CI workflow for the reviewed PR and merged main. Both passed 1,088 checks with 48 screenshots and zero axe violations, JavaScript errors or overflow diagnostics.
 - [x] Review matching CI screenshots and obtain explicit owner approval. Copy the 48 original PR PNGs into `tests/visual-baselines/`. The merged-main artifact matches all 48 exactly using the existing pixel comparator.
-- [ ] Run the baseline follow-up branch CI and review its per-file comparison results before merging it.
+- [x] The baseline follow-up [PR #6 CI](https://github.com/keroken/ai-product-systems-architect/actions/runs/50723673264) passed 1,136 checks, including all 48 byte-identical comparisons. Owner merged PR #6 at `a86f045`; [main CI](https://github.com/keroken/ai-product-systems-architect/actions/runs/50724275742) passed.
 
 ### Stage D — read-only MCP and genuine client evidence
 
@@ -89,7 +89,7 @@ The immediate goal is a bounded, inspectable composition workflow with a real lo
 - [x] Update README, the implemented Phase 3C decisions document (`docs/design-system/phase3c.md`), and this status checklist with verified capabilities and remaining limits. Explicitly distinguish generated contracts, seeded traces, a real local MCP client run and any future public AI implementation.
 - [x] Prepare the local branch, exact test results, screenshot paths, baseline disposition, MCP/agent evidence, remaining risks, and release checklist for owner review. No push, baseline approval, merge or deployment without the owner's instruction.
 - [x] Owner merged the Phase 3C PR. Verified successful Vercel deployment and matching production manifest/accepted Codex JSON for the merged commit. See [Phase 3C release evidence](phase3c.md).
-- [ ] Finish the baseline follow-up branch and record its CI result. Full screen-reader testing remains an open accessibility limitation.
+- [x] Baseline follow-up merged and CI verified. Full screen-reader testing remains an open accessibility limitation.
 
 ## 3. Phase 3D entry gate
 

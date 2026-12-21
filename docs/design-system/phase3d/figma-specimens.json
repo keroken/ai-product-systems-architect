@@ -1,0 +1,314 @@
+{
+  "fileKey": "ibTBhMXWENrNIUZtypXthQ",
+  "page": "0:1",
+  "board": "3:4",
+  "primitiveBoard": "3:2",
+  "componentSource": "src/design-system/components.tsx",
+  "codeConnect": "Unavailable: Figma returned that an Organization or Enterprise plan with Dev or Full seat is required.",
+  "specimens": [
+    {
+      "theme": "vancouver",
+      "mode": "light",
+      "card": "3:15",
+      "button": "3:9",
+      "status": "3:11",
+      "specimen": "3:13",
+      "cardSize": {
+        "width": 320,
+        "height": 239
+      },
+      "padding": 24,
+      "gap": 12,
+      "cardFill": "VariableID:1:66",
+      "cardBorder": "VariableID:1:74",
+      "buttonFill": "VariableID:1:69",
+      "statusFill": "VariableID:1:81",
+      "children": [
+        {
+          "type": "INSTANCE",
+          "id": "3:16",
+          "main": "3:11",
+          "text": [
+            "Needs review"
+          ]
+        },
+        {
+          "type": "TEXT",
+          "id": "3:18",
+          "text": "Release readiness",
+          "fontSize": 24,
+          "fill": "VariableID:1:67"
+        },
+        {
+          "type": "TEXT",
+          "id": "3:19",
+          "text": "One synthetic checklist item still needs human review.",
+          "fontSize": 16,
+          "fill": "VariableID:1:68"
+        },
+        {
+          "type": "INSTANCE",
+          "id": "3:20",
+          "main": "3:9",
+          "text": [
+            "Request review"
+          ]
+        }
+      ]
+    },
+    {
+      "theme": "vancouver",
+      "mode": "dark",
+      "card": "3:28",
+      "button": "3:22",
+      "status": "3:24",
+      "specimen": "3:26",
+      "cardSize": {
+        "width": 320,
+        "height": 239
+      },
+      "padding": 24,
+      "gap": 12,
+      "cardFill": "VariableID:1:85",
+      "cardBorder": "VariableID:1:93",
+      "buttonFill": "VariableID:1:88",
+      "statusFill": "VariableID:1:100",
+      "children": [
+        {
+          "type": "INSTANCE",
+          "id": "3:29",
+          "main": "3:24",
+          "text": [
+            "Needs review"
+          ]
+        },
+        {
+          "type": "TEXT",
+          "id": "3:31",
+          "text": "Release readiness",
+          "fontSize": 24,
+          "fill": "VariableID:1:86"
+        },
+        {
+          "type": "TEXT",
+          "id": "3:32",
+          "text": "One synthetic checklist item still needs human review.",
+          "fontSize": 16,
+          "fill": "VariableID:1:87"
+        },
+        {
+          "type": "INSTANCE",
+          "id": "3:33",
+          "main": "3:22",
+          "text": [
+            "Request review"
+          ]
+        }
+      ]
+    },
+    {
+      "theme": "editorial",
+      "mode": "light",
+      "card": "3:43",
+      "button": "3:37",
+      "status": "3:39",
+      "specimen": "3:41",
+      "cardSize": {
+        "width": 320,
+        "height": 239
+      },
+      "padding": 24,
+      "gap": 12,
+      "cardFill": "VariableID:1:104",
+      "cardBorder": "VariableID:1:112",
+      "buttonFill": "VariableID:1:107",
+      "statusFill": "VariableID:1:119",
+      "children": [
+        {
+          "type": "INSTANCE",
+          "id": "3:44",
+          "main": "3:39",
+          "text": [
+            "Needs review"
+          ]
+        },
+        {
+          "type": "TEXT",
+          "id": "3:46",
+          "text": "Release readiness",
+          "fontSize": 24,
+          "fill": "VariableID:1:105"
+        },
+        {
+          "type": "TEXT",
+          "id": "3:47",
+          "text": "One synthetic checklist item still needs human review.",
+          "fontSize": 16,
+          "fill": "VariableID:1:106"
+        },
+        {
+          "type": "INSTANCE",
+          "id": "3:48",
+          "main": "3:37",
+          "text": [
+            "Request review"
+          ]
+        }
+      ]
+    },
+    {
+      "theme": "editorial",
+      "mode": "dark",
+      "card": "3:56",
+      "button": "3:50",
+      "status": "3:52",
+      "specimen": "3:54",
+      "cardSize": {
+        "width": 320,
+        "height": 239
+      },
+      "padding": 24,
+      "gap": 12,
+      "cardFill": "VariableID:1:123",
+      "cardBorder": "VariableID:1:131",
+      "buttonFill": "VariableID:1:126",
+      "statusFill": "VariableID:1:138",
+      "children": [
+        {
+          "type": "INSTANCE",
+          "id": "3:57",
+          "main": "3:52",
+          "text": [
+            "Needs review"
+          ]
+        },
+        {
+          "type": "TEXT",
+          "id": "3:59",
+          "text": "Release readiness",
+          "fontSize": 24,
+          "fill": "VariableID:1:124"
+        },
+        {
+          "type": "TEXT",
+          "id": "3:60",
+          "text": "One synthetic checklist item still needs human review.",
+          "fontSize": 16,
+          "fill": "VariableID:1:125"
+        },
+        {
+          "type": "INSTANCE",
+          "id": "3:61",
+          "main": "3:50",
+          "text": [
+            "Request review"
+          ]
+        }
+      ]
+    },
+    {
+      "theme": "tokyo",
+      "mode": "light",
+      "card": "3:71",
+      "button": "3:65",
+      "status": "3:67",
+      "specimen": "3:69",
+      "cardSize": {
+        "width": 320,
+        "height": 239
+      },
+      "padding": 24,
+      "gap": 12,
+      "cardFill": "VariableID:1:142",
+      "cardBorder": "VariableID:1:150",
+      "buttonFill": "VariableID:1:145",
+      "statusFill": "VariableID:1:157",
+      "children": [
+        {
+          "type": "INSTANCE",
+          "id": "3:72",
+          "main": "3:67",
+          "text": [
+            "Needs review"
+          ]
+        },
+        {
+          "type": "TEXT",
+          "id": "3:74",
+          "text": "Release readiness",
+          "fontSize": 24,
+          "fill": "VariableID:1:143"
+        },
+        {
+          "type": "TEXT",
+          "id": "3:75",
+          "text": "One synthetic checklist item still needs human review.",
+          "fontSize": 16,
+          "fill": "VariableID:1:144"
+        },
+        {
+          "type": "INSTANCE",
+          "id": "3:76",
+          "main": "3:65",
+          "text": [
+            "Request review"
+          ]
+        }
+      ]
+    },
+    {
+      "theme": "tokyo",
+      "mode": "dark",
+      "card": "3:84",
+      "button": "3:78",
+      "status": "3:80",
+      "specimen": "3:82",
+      "cardSize": {
+        "width": 320,
+        "height": 239
+      },
+      "padding": 24,
+      "gap": 12,
+      "cardFill": "VariableID:1:161",
+      "cardBorder": "VariableID:1:169",
+      "buttonFill": "VariableID:1:164",
+      "statusFill": "VariableID:1:176",
+      "children": [
+        {
+          "type": "INSTANCE",
+          "id": "3:85",
+          "main": "3:80",
+          "text": [
+            "Needs review"
+          ]
+        },
+        {
+          "type": "TEXT",
+          "id": "3:87",
+          "text": "Release readiness",
+          "fontSize": 24,
+          "fill": "VariableID:1:162"
+        },
+        {
+          "type": "TEXT",
+          "id": "3:88",
+          "text": "One synthetic checklist item still needs human review.",
+          "fontSize": 16,
+          "fill": "VariableID:1:163"
+        },
+        {
+          "type": "INSTANCE",
+          "id": "3:89",
+          "main": "3:78",
+          "text": [
+            "Request review"
+          ]
+        }
+      ]
+    }
+  ],
+  "designContext": {
+    "nodeId": "3:15",
+    "code": "function ButtonPrimaryMdVancouverLight({ className }: { className?: string }) {\n  return (\n    <div className={className || \"bg-[var(--ns-action-primary-background,#38705c)] content-stretch flex gap-[var(--ns-space-2,8px)] h-[var(--ns-size-control-md,44px)] items-center justify-center px-[var(--ns-space-4,16px)] relative rounded-[var(--ns-radius-md,8px)]\"} data-node-id=\"3:9\" data-name=\"Button / primary / md / vancouver / light\">\n      <p className=\"[word-break:break-word] font-['Inter:Semi_Bold'] font-semibold leading-[1.15] not-italic relative shrink-0 text-[color:var(--ns-action-primary-foreground,white)] text-[length:var(--ns-type-label,14px)] whitespace-nowrap\" data-node-id=\"3:10\">\n        Request review\n      </p>\n    </div>\n  );\n}\n\nfunction StatusAttentionVancouverLight({ className }: { className?: string }) {\n  return (\n    <div className={className || \"bg-[var(--ns-status-attention-background,#c48a54)] content-stretch flex gap-[var(--ns-space-1,4px)] items-start px-[var(--ns-space-2,8px)] py-[var(--ns-space-1,4px)] relative rounded-[var(--ns-radius-sm,6px)]\"} data-node-id=\"3:11\" data-name=\"Status / attention / vancouver / light\">\n      <p className=\"[word-break:break-word] font-['Inter:Semi_Bold'] font-semibold leading-[1.5] not-italic relative shrink-0 text-[color:var(--ns-status-attention-foreground,#102923)] text-[length:var(--ns-type-label,14px)] whitespace-nowrap\" data-node-id=\"3:12\">\n        Needs review\n      </p>\n    </div>\n  );\n}\n\nexport default function CardDefaultVancouverLight({ className }: { className?: string }) {\n  return (\n    <div className={className || \"bg-[var(--ns-surface-panel,white)] border-[length:var(--ns-border-width,1px)] border-[var(--ns-border-subtle,#d5d6cc)] border-solid content-stretch flex flex-col gap-[var(--ns-space-3,12px)] items-start p-[var(--ns-space-6,24px)] relative rounded-[var(--ns-radius-lg,12px)] w-[320px]\"} data-node-id=\"3:15\" data-name=\"Card / default / vancouver / light\">\n      <StatusAttentionVancouverLight className=\"bg-[var(--ns-status-attention-background,#c48a54)] content-stretch flex gap-[var(--ns-space-1,4px)] items-start px-[var(--ns-space-2,8px)] py-[var(--ns-space-1,4px)] relative rounded-[var(--ns-radius-sm,6px)] shrink-0\" />\n      <p className=\"[word-break:break-word] font-['Inter:Semi_Bold'] font-semibold leading-[1.15] min-w-full not-italic relative shrink-0 text-[color:var(--ns-text-primary,#163c35)] text-[length:var(--ns-type-heading,24px)] w-[min-content]\" data-node-id=\"3:18\">\n        Release readiness\n      </p>\n      <p className=\"[word-break:break-word] font-['Inter:Regular'] font-normal leading-[1.65] min-w-full not-italic relative shrink-0 text-[color:var(--ns-text-secondary,#405e77)] text-[length:var(--ns-type-body,16px)] w-[min-content]\" data-node-id=\"3:19\">\n        One synthetic checklist item still needs human review.\n      </p>\n      <ButtonPrimaryMdVancouverLight className=\"bg-[var(--ns-action-primary-background,#38705c)] content-stretch flex gap-[var(--ns-space-2,8px)] h-[44px] items-center justify-center px-[var(--ns-space-4,16px)] relative rounded-[var(--ns-radius-md,8px)] shrink-0\" />\n    </div>\n  );\n}"
+  }
+}

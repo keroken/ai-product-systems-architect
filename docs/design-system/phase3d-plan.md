@@ -1,6 +1,6 @@
 # NextStage Phase 3D — Figma interoperability
 
-**Status:** Proposed, pending Phase 3C baseline verification and owner review.
+**Status:** Approved and implemented locally on `feature/portfolio-phase3d-figma-interoperability`; owner review pending. The merged Phase 3C baseline is `a86f045` and its [main CI run](https://github.com/keroken/ai-product-systems-architect/actions/runs/50724275742) passed.
 
 ## Proposed scope
 
@@ -11,10 +11,11 @@
 5. Build a small component specimen using the actual shared registry contracts. Link eligible Figma components to their corresponding code and demonstrate one representative design-to-code composition in the portfolio preview.
 6. Record the actual workflow, mapping fidelity, generated composition validation, visual comparison, limitations and reproducible instructions. Run the existing design system, lint, build and browser quality checks on any changed application code.
 
-## Review decisions
+## Approved decisions and implementation
 
-- Approve the proposed repository-to-Figma authority direction and reviewed change policy.
-- Confirm which Figma file or workspace should contain NextStage and whether the owner authorizes creating a new design file.
-- Agree on the initial specimen and success criteria for the design-to-code demonstration.
+- The owner approved the repository as the source of truth, reviewed change policy, and a dedicated NextStage Figma file in UI Workshop.
+- Created [NextStage — Design System](https://www.figma.com/design/ibTBhMXWENrNIUZtypXthQ) with all canonical variables and six synthetic release review specimens.
+- The representative Card/Status/Text/Button design context was translated into validated JSON and rendered through the existing registry in `/design-system/figma`. Figma Code Connect returned a supported-plan requirement. Local node-to-registry evidence preserves the mapping.
+- See [implementation and verification](phase3d.md) for readback, reproduction and release review details.
 
 No automatic bidirectional synchronization is included in the proposed scope. Any roundtrip claim requires a measured roundtrip. Phase 4 evidence and portfolio case study work follows Phase 3D review.

@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "root": {
+    "component": "Container",
+    "props": {},
+    "children": [
+      {
+        "component": "Card",
+        "props": {
+          "variant": "default"
+        },
+        "children": [
+          {
+            "component": "Status",
+            "props": {
+              "variant": "attention",
+              "text": "Needs review"
+            }
+          },
+          {
+            "component": "Text",
+            "props": {
+              "variant": "heading",
+              "as": "h3",
+              "text": "Release readiness"
+            }
+          },
+          {
+            "component": "Text",
+            "props": {
+              "variant": "body",
+              "tone": "secondary",
+              "text": "One synthetic checklist item still needs human review."
+            }
+          },
+          {
+            "component": "Button",
+            "props": {
+              "variant": "primary",
+              "size": "md",
+              "text": "Request review"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

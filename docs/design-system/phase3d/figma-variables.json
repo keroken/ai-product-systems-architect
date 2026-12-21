@@ -1,0 +1,1562 @@
+{
+  "fileKey": "ibTBhMXWENrNIUZtypXthQ",
+  "passed": true,
+  "collections": [
+    {
+      "id": "VariableCollectionId:1:2",
+      "name": "NextStage / Palette",
+      "mode": "Value",
+      "variables": [
+        {
+          "id": "VariableID:1:3",
+          "name": "palette/forest",
+          "type": "COLOR",
+          "css": "var(--ns-palette-forest)",
+          "value": "#163C35"
+        },
+        {
+          "id": "VariableID:1:4",
+          "name": "palette/cedar",
+          "type": "COLOR",
+          "css": "var(--ns-palette-cedar)",
+          "value": "#38705C"
+        },
+        {
+          "id": "VariableID:1:5",
+          "name": "palette/moss",
+          "type": "COLOR",
+          "css": "var(--ns-palette-moss)",
+          "value": "#92AF99"
+        },
+        {
+          "id": "VariableID:1:6",
+          "name": "palette/coastal-mist",
+          "type": "COLOR",
+          "css": "var(--ns-palette-coastal-mist)",
+          "value": "#78AFBF"
+        },
+        {
+          "id": "VariableID:1:7",
+          "name": "palette/mountain-slate",
+          "type": "COLOR",
+          "css": "var(--ns-palette-mountain-slate)",
+          "value": "#405E77"
+        },
+        {
+          "id": "VariableID:1:8",
+          "name": "palette/stone",
+          "type": "COLOR",
+          "css": "var(--ns-palette-stone)",
+          "value": "#D5D6CC"
+        },
+        {
+          "id": "VariableID:1:9",
+          "name": "palette/copper",
+          "type": "COLOR",
+          "css": "var(--ns-palette-copper)",
+          "value": "#C48A54"
+        },
+        {
+          "id": "VariableID:1:10",
+          "name": "palette/fog-paper",
+          "type": "COLOR",
+          "css": "var(--ns-palette-fog-paper)",
+          "value": "#F6F7F3"
+        },
+        {
+          "id": "VariableID:1:11",
+          "name": "palette/white",
+          "type": "COLOR",
+          "css": "var(--ns-palette-white)",
+          "value": "#FFFFFF"
+        },
+        {
+          "id": "VariableID:1:12",
+          "name": "palette/deep-forest",
+          "type": "COLOR",
+          "css": "var(--ns-palette-deep-forest)",
+          "value": "#102923"
+        },
+        {
+          "id": "VariableID:1:13",
+          "name": "palette/editorial-paper",
+          "type": "COLOR",
+          "css": "var(--ns-palette-editorial-paper)",
+          "value": "#F7F5F0"
+        },
+        {
+          "id": "VariableID:1:14",
+          "name": "palette/editorial-panel",
+          "type": "COLOR",
+          "css": "var(--ns-palette-editorial-panel)",
+          "value": "#FFFDF8"
+        },
+        {
+          "id": "VariableID:1:15",
+          "name": "palette/editorial-ink",
+          "type": "COLOR",
+          "css": "var(--ns-palette-editorial-ink)",
+          "value": "#171511"
+        },
+        {
+          "id": "VariableID:1:16",
+          "name": "palette/editorial-muted",
+          "type": "COLOR",
+          "css": "var(--ns-palette-editorial-muted)",
+          "value": "#665F55"
+        },
+        {
+          "id": "VariableID:1:17",
+          "name": "palette/editorial-clay",
+          "type": "COLOR",
+          "css": "var(--ns-palette-editorial-clay)",
+          "value": "#9D3F2F"
+        },
+        {
+          "id": "VariableID:1:18",
+          "name": "palette/editorial-dark",
+          "type": "COLOR",
+          "css": "var(--ns-palette-editorial-dark)",
+          "value": "#11100E"
+        },
+        {
+          "id": "VariableID:1:19",
+          "name": "palette/editorial-dark-panel",
+          "type": "COLOR",
+          "css": "var(--ns-palette-editorial-dark-panel)",
+          "value": "#191713"
+        },
+        {
+          "id": "VariableID:1:20",
+          "name": "palette/editorial-light-text",
+          "type": "COLOR",
+          "css": "var(--ns-palette-editorial-light-text)",
+          "value": "#F2EEE7"
+        },
+        {
+          "id": "VariableID:1:21",
+          "name": "palette/editorial-dark-muted",
+          "type": "COLOR",
+          "css": "var(--ns-palette-editorial-dark-muted)",
+          "value": "#B8AFA2"
+        },
+        {
+          "id": "VariableID:1:22",
+          "name": "palette/editorial-copper",
+          "type": "COLOR",
+          "css": "var(--ns-palette-editorial-copper)",
+          "value": "#E09368"
+        },
+        {
+          "id": "VariableID:1:23",
+          "name": "palette/editorial-border",
+          "type": "COLOR",
+          "css": "var(--ns-palette-editorial-border)",
+          "value": "#D8D0C5"
+        },
+        {
+          "id": "VariableID:1:24",
+          "name": "palette/tokyo-ai-indigo",
+          "type": "COLOR",
+          "css": "var(--ns-palette-tokyo-ai-indigo)",
+          "value": "#243A6B"
+        },
+        {
+          "id": "VariableID:1:25",
+          "name": "palette/tokyo-shu-vermilion",
+          "type": "COLOR",
+          "css": "var(--ns-palette-tokyo-shu-vermilion)",
+          "value": "#D94C3F"
+        },
+        {
+          "id": "VariableID:1:26",
+          "name": "palette/tokyo-sakura",
+          "type": "COLOR",
+          "css": "var(--ns-palette-tokyo-sakura)",
+          "value": "#E8A6B1"
+        },
+        {
+          "id": "VariableID:1:27",
+          "name": "palette/tokyo-washi",
+          "type": "COLOR",
+          "css": "var(--ns-palette-tokyo-washi)",
+          "value": "#F2E7D4"
+        },
+        {
+          "id": "VariableID:1:28",
+          "name": "palette/tokyo-matcha",
+          "type": "COLOR",
+          "css": "var(--ns-palette-tokyo-matcha)",
+          "value": "#73865B"
+        },
+        {
+          "id": "VariableID:1:29",
+          "name": "palette/tokyo-asagi",
+          "type": "COLOR",
+          "css": "var(--ns-palette-tokyo-asagi)",
+          "value": "#3AAAB6"
+        },
+        {
+          "id": "VariableID:1:30",
+          "name": "palette/tokyo-sumi",
+          "type": "COLOR",
+          "css": "var(--ns-palette-tokyo-sumi)",
+          "value": "#292B33"
+        },
+        {
+          "id": "VariableID:1:31",
+          "name": "palette/tokyo-deep-vermilion",
+          "type": "COLOR",
+          "css": "var(--ns-palette-tokyo-deep-vermilion)",
+          "value": "#A52F27"
+        },
+        {
+          "id": "VariableID:1:32",
+          "name": "palette/tokyo-midnight",
+          "type": "COLOR",
+          "css": "var(--ns-palette-tokyo-midnight)",
+          "value": "#171E32"
+        },
+        {
+          "id": "VariableID:1:33",
+          "name": "palette/tokyo-washi-shadow",
+          "type": "COLOR",
+          "css": "var(--ns-palette-tokyo-washi-shadow)",
+          "value": "#CFC0A7"
+        }
+      ]
+    },
+    {
+      "id": "VariableCollectionId:1:34",
+      "name": "NextStage / Scales",
+      "mode": "Value",
+      "variables": [
+        {
+          "id": "VariableID:1:35",
+          "name": "space/1",
+          "type": "FLOAT",
+          "css": "var(--ns-space-1)",
+          "value": 4
+        },
+        {
+          "id": "VariableID:1:36",
+          "name": "space/2",
+          "type": "FLOAT",
+          "css": "var(--ns-space-2)",
+          "value": 8
+        },
+        {
+          "id": "VariableID:1:37",
+          "name": "space/3",
+          "type": "FLOAT",
+          "css": "var(--ns-space-3)",
+          "value": 12
+        },
+        {
+          "id": "VariableID:1:38",
+          "name": "space/4",
+          "type": "FLOAT",
+          "css": "var(--ns-space-4)",
+          "value": 16
+        },
+        {
+          "id": "VariableID:1:39",
+          "name": "space/6",
+          "type": "FLOAT",
+          "css": "var(--ns-space-6)",
+          "value": 24
+        },
+        {
+          "id": "VariableID:1:40",
+          "name": "space/8",
+          "type": "FLOAT",
+          "css": "var(--ns-space-8)",
+          "value": 32
+        },
+        {
+          "id": "VariableID:1:41",
+          "name": "space/12",
+          "type": "FLOAT",
+          "css": "var(--ns-space-12)",
+          "value": 48
+        },
+        {
+          "id": "VariableID:1:42",
+          "name": "space/16",
+          "type": "FLOAT",
+          "css": "var(--ns-space-16)",
+          "value": 64
+        },
+        {
+          "id": "VariableID:1:43",
+          "name": "radius/sm",
+          "type": "FLOAT",
+          "css": "var(--ns-radius-sm)",
+          "value": 6
+        },
+        {
+          "id": "VariableID:1:44",
+          "name": "radius/md",
+          "type": "FLOAT",
+          "css": "var(--ns-radius-md)",
+          "value": 8
+        },
+        {
+          "id": "VariableID:1:45",
+          "name": "radius/lg",
+          "type": "FLOAT",
+          "css": "var(--ns-radius-lg)",
+          "value": 12
+        },
+        {
+          "id": "VariableID:1:46",
+          "name": "radius/pill",
+          "type": "FLOAT",
+          "css": "var(--ns-radius-pill)",
+          "value": 999
+        },
+        {
+          "id": "VariableID:1:47",
+          "name": "font/sans",
+          "type": "STRING",
+          "css": "var(--ns-font-sans)",
+          "value": "Inter, system-ui, sans-serif"
+        },
+        {
+          "id": "VariableID:1:48",
+          "name": "font/mono",
+          "type": "STRING",
+          "css": "var(--ns-font-mono)",
+          "value": "SFMono-Regular, Consolas, monospace"
+        },
+        {
+          "id": "VariableID:1:49",
+          "name": "type/label",
+          "type": "FLOAT",
+          "css": "var(--ns-type-label)",
+          "value": 14
+        },
+        {
+          "id": "VariableID:1:50",
+          "name": "type/body",
+          "type": "FLOAT",
+          "css": "var(--ns-type-body)",
+          "value": 16
+        },
+        {
+          "id": "VariableID:1:51",
+          "name": "type/heading",
+          "type": "FLOAT",
+          "css": "var(--ns-type-heading)",
+          "value": 24
+        },
+        {
+          "id": "VariableID:1:52",
+          "name": "type/display",
+          "type": "FLOAT",
+          "css": "var(--ns-type-display)",
+          "value": 48
+        },
+        {
+          "id": "VariableID:1:53",
+          "name": "weight/normal",
+          "type": "FLOAT",
+          "css": "var(--ns-weight-normal)",
+          "value": 400
+        },
+        {
+          "id": "VariableID:1:54",
+          "name": "weight/strong",
+          "type": "FLOAT",
+          "css": "var(--ns-weight-strong)",
+          "value": 600
+        },
+        {
+          "id": "VariableID:1:55",
+          "name": "line/body",
+          "type": "FLOAT",
+          "css": "var(--ns-line-body)",
+          "value": 1.649999976158142
+        },
+        {
+          "id": "VariableID:1:56",
+          "name": "line/heading",
+          "type": "FLOAT",
+          "css": "var(--ns-line-heading)",
+          "value": 1.149999976158142
+        },
+        {
+          "id": "VariableID:1:57",
+          "name": "motion/fast",
+          "type": "FLOAT",
+          "css": "var(--ns-motion-fast)",
+          "value": 150
+        },
+        {
+          "id": "VariableID:1:58",
+          "name": "border/width",
+          "type": "FLOAT",
+          "css": "var(--ns-border-width)",
+          "value": 1
+        },
+        {
+          "id": "VariableID:1:59",
+          "name": "border/focus-width",
+          "type": "FLOAT",
+          "css": "var(--ns-border-focus-width)",
+          "value": 2
+        },
+        {
+          "id": "VariableID:1:60",
+          "name": "size/control-sm",
+          "type": "FLOAT",
+          "css": "var(--ns-size-control-sm)",
+          "value": 36
+        },
+        {
+          "id": "VariableID:1:61",
+          "name": "size/control-md",
+          "type": "FLOAT",
+          "css": "var(--ns-size-control-md)",
+          "value": 44
+        },
+        {
+          "id": "VariableID:1:62",
+          "name": "size/control-lg",
+          "type": "FLOAT",
+          "css": "var(--ns-size-control-lg)",
+          "value": 48
+        },
+        {
+          "id": "VariableID:1:63",
+          "name": "size/container",
+          "type": "FLOAT",
+          "css": "var(--ns-size-container)",
+          "value": 1280
+        }
+      ]
+    },
+    {
+      "id": "VariableCollectionId:1:64",
+      "name": "NextStage / vancouver / light",
+      "mode": "Value",
+      "variables": [
+        {
+          "id": "VariableID:1:65",
+          "name": "surface/canvas",
+          "type": "COLOR",
+          "css": "var(--ns-surface-canvas)",
+          "alias": {
+            "collection": "NextStage / Palette",
+            "name": "palette/fog-paper"
+          }
+        },
+        {
+          "id": "VariableID:1:66",
+          "name": "surface/panel",
+          "type": "COLOR",
+          "css": "var(--ns-surface-panel)",
+          "alias": {
+            "collection": "NextStage / Palette",
+            "name": "palette/white"
+          }
+        },
+        {
+          "id": "VariableID:1:67",
+          "name": "text/primary",
+          "type": "COLOR",
+          "css": "var(--ns-text-primary)",
+          "alias": {
+            "collection": "NextStage / Palette",
+            "name": "palette/forest"
+          }
+        },
+        {
+          "id": "VariableID:1:68",
+          "name": "text/secondary",
+          "type": "COLOR",
+          "css": "var(--ns-text-secondary)",
+          "alias": {
+            "collection": "NextStage / Palette",
+            "name": "palette/mountain-slate"
+          }
+        },
+        {
+          "id": "VariableID:1:69",
+          "name": "action/primary/background",
+          "type": "COLOR",
+          "css": "var(--ns-action-primary-background)",
+          "alias": {
+            "collection": "NextStage / Palette",
+            "name": "palette/cedar"
+          }
+        },
+        {
+          "id": "VariableID:1:70",
+          "name": "action/primary/foreground",
+          "type": "COLOR",
+          "css": "var(--ns-action-primary-foreground)",
+          "alias": {
+            "collection": "NextStage / Palette",
+            "name": "palette/white"
+          }
+        },
+        {
+          "id": "VariableID:1:71",
+          "name": "action/primary/hover",
+          "type": "COLOR",
+          "css": "var(--ns-action-primary-hover)",
+          "alias": {
+            "collection": "NextStage / Palette",
+            "name": "palette/forest"
+          }
+        },
+        {
+          "id": "VariableID:1:72",
+          "name": "action/secondary/foreground",
+          "type": "COLOR",
+          "css": "var(--ns-action-secondary-foreground)",
+          "alias": {
+            "collection": "NextStage / Palette",
+            "name": "palette/mountain-slate"
+          }
+        },
+        {
+          "id": "VariableID:1:73",
+          "name": "focus/ring",
+          "type": "COLOR",
+          "css": "var(--ns-focus-ring)",
+          "alias": {
+            "collection": "NextStage / Palette",
+            "name": "palette/mountain-slate"
+          }
+        },
+        {
+          "id": "VariableID:1:74",
+          "name": "border/subtle",
+          "type": "COLOR",
+          "css": "var(--ns-border-subtle)",
+          "alias": {
+            "collection": "NextStage / Palette",
+            "name": "palette/stone"
+          }
+        },
+        {
+          "id": "VariableID:1:75",
+          "name": "border/control",
+          "type": "COLOR",
+          "css": "var(--ns-border-control)",
+          "alias": {
+            "collection": "NextStage / Palette",
+            "name": "palette/cedar"
+          }
+        },
+        {
+          "id": "VariableID:1:76",
+          "name": "accent/warm",
+          "type": "COLOR",
+          "css": "var(--ns-accent-warm)",
+          "alias": {
+            "collection": "NextStage / Palette",
+            "name": "palette/copper"
+          }
+        },
+        {
+          "id": "VariableID:1:77",
+          "name": "status/neutral/background",
+          "type": "COLOR",
+          "css": "var(--ns-status-neutral-background)",
+          "alias": {
+            "collection": "NextStage / Palette",
+            "name": "palette/stone"
+          }
+        },
+        {
+          "id": "VariableID:1:78",
+          "name": "status/neutral/foreground",
+          "type": "COLOR",
+          "css": "var(--ns-status-neutral-foreground)",
+          "alias": {
+            "collection": "NextStage / Palette",
+            "name": "palette/deep-forest"
+          }
+        },
+        {
+          "id": "VariableID:1:79",
+          "name": "status/positive/background",
+          "type": "COLOR",
+          "css": "var(--ns-status-positive-background)",
+          "alias": {
+            "collection": "NextStage / Palette",
+            "name": "palette/moss"
+          }
+        },
+        {
+          "id": "VariableID:1:80",
+          "name": "status/positive/foreground",
+          "type": "COLOR",
+          "css": "var(--ns-status-positive-foreground)",
+          "alias": {
+            "collection": "NextStage / Palette",
+            "name": "palette/deep-forest"
+          }
+        },
+        {
+          "id": "VariableID:1:81",
+          "name": "status/attention/background",
+          "type": "COLOR",
+          "css": "var(--ns-status-attention-background)",
+          "alias": {
+            "collection": "NextStage / Palette",
+            "name": "palette/copper"
+          }
+        },
+        {
+          "id": "VariableID:1:82",
+          "name": "status/attention/foreground",
+          "type": "COLOR",
+          "css": "var(--ns-status-attention-foreground)",
+          "alias": {
+            "collection": "NextStage / Palette",
+            "name": "palette/deep-forest"
+          }
+        }
+      ]
+    },
+    {
+      "id": "VariableCollectionId:1:83",
+      "name": "NextStage / vancouver / dark",
+      "mode": "Value",
+      "variables": [
+        {
+          "id": "VariableID:1:84",
+          "name": "surface/canvas",
+          "type": "COLOR",
+          "css": "var(--ns-surface-canvas)",
+          "alias": {
+            "collection": "NextStage / Palette",
+            "name": "palette/deep-forest"
+          }
+        },
+        {
+          "id": "VariableID:1:85",
+          "name": "surface/panel",
+          "type": "COLOR",
+          "css": "var(--ns-surface-panel)",
+          "alias": {
+            "collection": "NextStage / Palette",
+            "name": "palette/forest"
+          }
+        },
+        {
+          "id": "VariableID:1:86",
+          "name": "text/primary",
+          "type": "COLOR",
+          "css": "var(--ns-text-primary)",
+          "alias": {
+            "collection": "NextStage / Palette",
+            "name": "palette/fog-paper"
+          }
+        },
+        {
+          "id": "VariableID:1:87",
+          "name": "text/secondary",
+          "type": "COLOR",
+          "css": "var(--ns-text-secondary)",
+          "alias": {
+            "collection": "NextStage / Palette",
+            "name": "palette/stone"
+          }
+        },
+        {
+          "id": "VariableID:1:88",
+          "name": "action/primary/background",
+          "type": "COLOR",
+          "css": "var(--ns-action-primary-background)",
+          "alias": {
+            "collection": "NextStage / Palette",
+            "name": "palette/moss"
+          }
+        },
+        {
+          "id": "VariableID:1:89",
+          "name": "action/primary/foreground",
+          "type": "COLOR",
+          "css": "var(--ns-action-primary-foreground)",
+          "alias": {
+            "collection": "NextStage / Palette",
+            "name": "palette/deep-forest"
+          }
+        },
+        {
+          "id": "VariableID:1:90",
+          "name": "action/primary/hover",
+          "type": "COLOR",
+          "css": "var(--ns-action-primary-hover)",
+          "alias": {
+            "collection": "NextStage / Palette",
+            "name": "palette/coastal-mist"
+          }
+        },
+        {
+          "id": "VariableID:1:91",
+          "name": "action/secondary/foreground",
+          "type": "COLOR",
+          "css": "var(--ns-action-secondary-foreground)",
+          "alias": {
+            "collection": "NextStage / Palette",
+            "name": "palette/coastal-mist"
+          }
+        },
+        {
+          "id": "VariableID:1:92",
+          "name": "focus/ring",
+          "type": "COLOR",
+          "css": "var(--ns-focus-ring)",
+          "alias": {
+            "collection": "NextStage / Palette",
+            "name": "palette/coastal-mist"
+          }
+        },
+        {
+          "id": "VariableID:1:93",
+          "name": "border/subtle",
+          "type": "COLOR",
+          "css": "var(--ns-border-subtle)",
+          "alias": {
+            "collection": "NextStage / Palette",
+            "name": "palette/cedar"
+          }
+        },
+        {
+          "id": "VariableID:1:94",
+          "name": "border/control",
+          "type": "COLOR",
+          "css": "var(--ns-border-control)",
+          "alias": {
+            "collection": "NextStage / Palette",
+            "name": "palette/moss"
+          }
+        },
+        {
+          "id": "VariableID:1:95",
+          "name": "accent/warm",
+          "type": "COLOR",
+          "css": "var(--ns-accent-warm)",
+          "alias": {
+            "collection": "NextStage / Palette",
+            "name": "palette/copper"
+          }
+        },
+        {
+          "id": "VariableID:1:96",
+          "name": "status/neutral/background",
+          "type": "COLOR",
+          "css": "var(--ns-status-neutral-background)",
+          "alias": {
+            "collection": "NextStage / Palette",
+            "name": "palette/stone"
+          }
+        },
+        {
+          "id": "VariableID:1:97",
+          "name": "status/neutral/foreground",
+          "type": "COLOR",
+          "css": "var(--ns-status-neutral-foreground)",
+          "alias": {
+            "collection": "NextStage / Palette",
+            "name": "palette/deep-forest"
+          }
+        },
+        {
+          "id": "VariableID:1:98",
+          "name": "status/positive/background",
+          "type": "COLOR",
+          "css": "var(--ns-status-positive-background)",
+          "alias": {
+            "collection": "NextStage / Palette",
+            "name": "palette/moss"
+          }
+        },
+        {
+          "id": "VariableID:1:99",
+          "name": "status/positive/foreground",
+          "type": "COLOR",
+          "css": "var(--ns-status-positive-foreground)",
+          "alias": {
+            "collection": "NextStage / Palette",
+            "name": "palette/deep-forest"
+          }
+        },
+        {
+          "id": "VariableID:1:100",
+          "name": "status/attention/background",
+          "type": "COLOR",
+          "css": "var(--ns-status-attention-background)",
+          "alias": {
+            "collection": "NextStage / Palette",
+            "name": "palette/copper"
+          }
+        },
+        {
+          "id": "VariableID:1:101",
+          "name": "status/attention/foreground",
+          "type": "COLOR",
+          "css": "var(--ns-status-attention-foreground)",
+          "alias": {
+            "collection": "NextStage / Palette",
+            "name": "palette/deep-forest"
+          }
+        }
+      ]
+    },
+    {
+      "id": "VariableCollectionId:1:102",
+      "name": "NextStage / editorial / light",
+      "mode": "Value",
+      "variables": [
+        {
+          "id": "VariableID:1:103",
+          "name": "surface/canvas",
+          "type": "COLOR",
+          "css": "var(--ns-surface-canvas)",
+          "alias": {
+            "collection": "NextStage / Palette",
+            "name": "palette/editorial-paper"
+          }
+        },
+        {
+          "id": "VariableID:1:104",
+          "name": "surface/panel",
+          "type": "COLOR",
+          "css": "var(--ns-surface-panel)",
+          "alias": {
+            "collection": "NextStage / Palette",
+            "name": "palette/editorial-panel"
+          }
+        },
+        {
+          "id": "VariableID:1:105",
+          "name": "text/primary",
+          "type": "COLOR",
+          "css": "var(--ns-text-primary)",
+          "alias": {
+            "collection": "NextStage / Palette",
+            "name": "palette/editorial-ink"
+          }
+        },
+        {
+          "id": "VariableID:1:106",
+          "name": "text/secondary",
+          "type": "COLOR",
+          "css": "var(--ns-text-secondary)",
+          "alias": {
+            "collection": "NextStage / Palette",
+            "name": "palette/editorial-muted"
+          }
+        },
+        {
+          "id": "VariableID:1:107",
+          "name": "action/primary/background",
+          "type": "COLOR",
+          "css": "var(--ns-action-primary-background)",
+          "alias": {
+            "collection": "NextStage / Palette",
+            "name": "palette/editorial-clay"
+          }
+        },
+        {
+          "id": "VariableID:1:108",
+          "name": "action/primary/foreground",
+          "type": "COLOR",
+          "css": "var(--ns-action-primary-foreground)",
+          "alias": {
+            "collection": "NextStage / Palette",
+            "name": "palette/white"
+          }
+        },
+        {
+          "id": "VariableID:1:109",
+          "name": "action/primary/hover",
+          "type": "COLOR",
+          "css": "var(--ns-action-primary-hover)",
+          "alias": {
+            "collection": "NextStage / Palette",
+            "name": "palette/editorial-ink"
+          }
+        },
+        {
+          "id": "VariableID:1:110",
+          "name": "action/secondary/foreground",
+          "type": "COLOR",
+          "css": "var(--ns-action-secondary-foreground)",
+          "alias": {
+            "collection": "NextStage / Palette",
+            "name": "palette/editorial-clay"
+          }
+        },
+        {
+          "id": "VariableID:1:111",
+          "name": "focus/ring",
+          "type": "COLOR",
+          "css": "var(--ns-focus-ring)",
+          "alias": {
+            "collection": "NextStage / Palette",
+            "name": "palette/editorial-clay"
+          }
+        },
+        {
+          "id": "VariableID:1:112",
+          "name": "border/subtle",
+          "type": "COLOR",
+          "css": "var(--ns-border-subtle)",
+          "alias": {
+            "collection": "NextStage / Palette",
+            "name": "palette/editorial-border"
+          }
+        },
+        {
+          "id": "VariableID:1:113",
+          "name": "border/control",
+          "type": "COLOR",
+          "css": "var(--ns-border-control)",
+          "alias": {
+            "collection": "NextStage / Palette",
+            "name": "palette/editorial-muted"
+          }
+        },
+        {
+          "id": "VariableID:1:114",
+          "name": "accent/warm",
+          "type": "COLOR",
+          "css": "var(--ns-accent-warm)",
+          "alias": {
+            "collection": "NextStage / Palette",
+            "name": "palette/editorial-copper"
+          }
+        },
+        {
+          "id": "VariableID:1:115",
+          "name": "status/neutral/background",
+          "type": "COLOR",
+          "css": "var(--ns-status-neutral-background)",
+          "alias": {
+            "collection": "NextStage / Palette",
+            "name": "palette/stone"
+          }
+        },
+        {
+          "id": "VariableID:1:116",
+          "name": "status/neutral/foreground",
+          "type": "COLOR",
+          "css": "var(--ns-status-neutral-foreground)",
+          "alias": {
+            "collection": "NextStage / Palette",
+            "name": "palette/deep-forest"
+          }
+        },
+        {
+          "id": "VariableID:1:117",
+          "name": "status/positive/background",
+          "type": "COLOR",
+          "css": "var(--ns-status-positive-background)",
+          "alias": {
+            "collection": "NextStage / Palette",
+            "name": "palette/moss"
+          }
+        },
+        {
+          "id": "VariableID:1:118",
+          "name": "status/positive/foreground",
+          "type": "COLOR",
+          "css": "var(--ns-status-positive-foreground)",
+          "alias": {
+            "collection": "NextStage / Palette",
+            "name": "palette/deep-forest"
+          }
+        },
+        {
+          "id": "VariableID:1:119",
+          "name": "status/attention/background",
+          "type": "COLOR",
+          "css": "var(--ns-status-attention-background)",
+          "alias": {
+            "collection": "NextStage / Palette",
+            "name": "palette/copper"
+          }
+        },
+        {
+          "id": "VariableID:1:120",
+          "name": "status/attention/foreground",
+          "type": "COLOR",
+          "css": "var(--ns-status-attention-foreground)",
+          "alias": {
+            "collection": "NextStage / Palette",
+            "name": "palette/deep-forest"
+          }
+        }
+      ]
+    },
+    {
+      "id": "VariableCollectionId:1:121",
+      "name": "NextStage / editorial / dark",
+      "mode": "Value",
+      "variables": [
+        {
+          "id": "VariableID:1:122",
+          "name": "surface/canvas",
+          "type": "COLOR",
+          "css": "var(--ns-surface-canvas)",
+          "alias": {
+            "collection": "NextStage / Palette",
+            "name": "palette/editorial-dark"
+          }
+        },
+        {
+          "id": "VariableID:1:123",
+          "name": "surface/panel",
+          "type": "COLOR",
+          "css": "var(--ns-surface-panel)",
+          "alias": {
+            "collection": "NextStage / Palette",
+            "name": "palette/editorial-dark-panel"
+          }
+        },
+        {
+          "id": "VariableID:1:124",
+          "name": "text/primary",
+          "type": "COLOR",
+          "css": "var(--ns-text-primary)",
+          "alias": {
+            "collection": "NextStage / Palette",
+            "name": "palette/editorial-light-text"
+          }
+        },
+        {
+          "id": "VariableID:1:125",
+          "name": "text/secondary",
+          "type": "COLOR",
+          "css": "var(--ns-text-secondary)",
+          "alias": {
+            "collection": "NextStage / Palette",
+            "name": "palette/editorial-dark-muted"
+          }
+        },
+        {
+          "id": "VariableID:1:126",
+          "name": "action/primary/background",
+          "type": "COLOR",
+          "css": "var(--ns-action-primary-background)",
+          "alias": {
+            "collection": "NextStage / Palette",
+            "name": "palette/editorial-copper"
+          }
+        },
+        {
+          "id": "VariableID:1:127",
+          "name": "action/primary/foreground",
+          "type": "COLOR",
+          "css": "var(--ns-action-primary-foreground)",
+          "alias": {
+            "collection": "NextStage / Palette",
+            "name": "palette/editorial-dark"
+          }
+        },
+        {
+          "id": "VariableID:1:128",
+          "name": "action/primary/hover",
+          "type": "COLOR",
+          "css": "var(--ns-action-primary-hover)",
+          "alias": {
+            "collection": "NextStage / Palette",
+            "name": "palette/editorial-light-text"
+          }
+        },
+        {
+          "id": "VariableID:1:129",
+          "name": "action/secondary/foreground",
+          "type": "COLOR",
+          "css": "var(--ns-action-secondary-foreground)",
+          "alias": {
+            "collection": "NextStage / Palette",
+            "name": "palette/editorial-copper"
+          }
+        },
+        {
+          "id": "VariableID:1:130",
+          "name": "focus/ring",
+          "type": "COLOR",
+          "css": "var(--ns-focus-ring)",
+          "alias": {
+            "collection": "NextStage / Palette",
+            "name": "palette/editorial-copper"
+          }
+        },
+        {
+          "id": "VariableID:1:131",
+          "name": "border/subtle",
+          "type": "COLOR",
+          "css": "var(--ns-border-subtle)",
+          "alias": {
+            "collection": "NextStage / Palette",
+            "name": "palette/editorial-muted"
+          }
+        },
+        {
+          "id": "VariableID:1:132",
+          "name": "border/control",
+          "type": "COLOR",
+          "css": "var(--ns-border-control)",
+          "alias": {
+            "collection": "NextStage / Palette",
+            "name": "palette/editorial-dark-muted"
+          }
+        },
+        {
+          "id": "VariableID:1:133",
+          "name": "accent/warm",
+          "type": "COLOR",
+          "css": "var(--ns-accent-warm)",
+          "alias": {
+            "collection": "NextStage / Palette",
+            "name": "palette/editorial-copper"
+          }
+        },
+        {
+          "id": "VariableID:1:134",
+          "name": "status/neutral/background",
+          "type": "COLOR",
+          "css": "var(--ns-status-neutral-background)",
+          "alias": {
+            "collection": "NextStage / Palette",
+            "name": "palette/stone"
+          }
+        },
+        {
+          "id": "VariableID:1:135",
+          "name": "status/neutral/foreground",
+          "type": "COLOR",
+          "css": "var(--ns-status-neutral-foreground)",
+          "alias": {
+            "collection": "NextStage / Palette",
+            "name": "palette/deep-forest"
+          }
+        },
+        {
+          "id": "VariableID:1:136",
+          "name": "status/positive/background",
+          "type": "COLOR",
+          "css": "var(--ns-status-positive-background)",
+          "alias": {
+            "collection": "NextStage / Palette",
+            "name": "palette/moss"
+          }
+        },
+        {
+          "id": "VariableID:1:137",
+          "name": "status/positive/foreground",
+          "type": "COLOR",
+          "css": "var(--ns-status-positive-foreground)",
+          "alias": {
+            "collection": "NextStage / Palette",
+            "name": "palette/deep-forest"
+          }
+        },
+        {
+          "id": "VariableID:1:138",
+          "name": "status/attention/background",
+          "type": "COLOR",
+          "css": "var(--ns-status-attention-background)",
+          "alias": {
+            "collection": "NextStage / Palette",
+            "name": "palette/copper"
+          }
+        },
+        {
+          "id": "VariableID:1:139",
+          "name": "status/attention/foreground",
+          "type": "COLOR",
+          "css": "var(--ns-status-attention-foreground)",
+          "alias": {
+            "collection": "NextStage / Palette",
+            "name": "palette/deep-forest"
+          }
+        }
+      ]
+    },
+    {
+      "id": "VariableCollectionId:1:140",
+      "name": "NextStage / tokyo / light",
+      "mode": "Value",
+      "variables": [
+        {
+          "id": "VariableID:1:141",
+          "name": "surface/canvas",
+          "type": "COLOR",
+          "css": "var(--ns-surface-canvas)",
+          "alias": {
+            "collection": "NextStage / Palette",
+            "name": "palette/tokyo-washi"
+          }
+        },
+        {
+          "id": "VariableID:1:142",
+          "name": "surface/panel",
+          "type": "COLOR",
+          "css": "var(--ns-surface-panel)",
+          "alias": {
+            "collection": "NextStage / Palette",
+            "name": "palette/white"
+          }
+        },
+        {
+          "id": "VariableID:1:143",
+          "name": "text/primary",
+          "type": "COLOR",
+          "css": "var(--ns-text-primary)",
+          "alias": {
+            "collection": "NextStage / Palette",
+            "name": "palette/tokyo-sumi"
+          }
+        },
+        {
+          "id": "VariableID:1:144",
+          "name": "text/secondary",
+          "type": "COLOR",
+          "css": "var(--ns-text-secondary)",
+          "alias": {
+            "collection": "NextStage / Palette",
+            "name": "palette/tokyo-ai-indigo"
+          }
+        },
+        {
+          "id": "VariableID:1:145",
+          "name": "action/primary/background",
+          "type": "COLOR",
+          "css": "var(--ns-action-primary-background)",
+          "alias": {
+            "collection": "NextStage / Palette",
+            "name": "palette/tokyo-deep-vermilion"
+          }
+        },
+        {
+          "id": "VariableID:1:146",
+          "name": "action/primary/foreground",
+          "type": "COLOR",
+          "css": "var(--ns-action-primary-foreground)",
+          "alias": {
+            "collection": "NextStage / Palette",
+            "name": "palette/white"
+          }
+        },
+        {
+          "id": "VariableID:1:147",
+          "name": "action/primary/hover",
+          "type": "COLOR",
+          "css": "var(--ns-action-primary-hover)",
+          "alias": {
+            "collection": "NextStage / Palette",
+            "name": "palette/tokyo-ai-indigo"
+          }
+        },
+        {
+          "id": "VariableID:1:148",
+          "name": "action/secondary/foreground",
+          "type": "COLOR",
+          "css": "var(--ns-action-secondary-foreground)",
+          "alias": {
+            "collection": "NextStage / Palette",
+            "name": "palette/tokyo-ai-indigo"
+          }
+        },
+        {
+          "id": "VariableID:1:149",
+          "name": "focus/ring",
+          "type": "COLOR",
+          "css": "var(--ns-focus-ring)",
+          "alias": {
+            "collection": "NextStage / Palette",
+            "name": "palette/tokyo-shu-vermilion"
+          }
+        },
+        {
+          "id": "VariableID:1:150",
+          "name": "border/subtle",
+          "type": "COLOR",
+          "css": "var(--ns-border-subtle)",
+          "alias": {
+            "collection": "NextStage / Palette",
+            "name": "palette/tokyo-washi-shadow"
+          }
+        },
+        {
+          "id": "VariableID:1:151",
+          "name": "border/control",
+          "type": "COLOR",
+          "css": "var(--ns-border-control)",
+          "alias": {
+            "collection": "NextStage / Palette",
+            "name": "palette/tokyo-matcha"
+          }
+        },
+        {
+          "id": "VariableID:1:152",
+          "name": "accent/warm",
+          "type": "COLOR",
+          "css": "var(--ns-accent-warm)",
+          "alias": {
+            "collection": "NextStage / Palette",
+            "name": "palette/tokyo-shu-vermilion"
+          }
+        },
+        {
+          "id": "VariableID:1:153",
+          "name": "status/neutral/background",
+          "type": "COLOR",
+          "css": "var(--ns-status-neutral-background)",
+          "alias": {
+            "collection": "NextStage / Palette",
+            "name": "palette/tokyo-washi-shadow"
+          }
+        },
+        {
+          "id": "VariableID:1:154",
+          "name": "status/neutral/foreground",
+          "type": "COLOR",
+          "css": "var(--ns-status-neutral-foreground)",
+          "alias": {
+            "collection": "NextStage / Palette",
+            "name": "palette/tokyo-sumi"
+          }
+        },
+        {
+          "id": "VariableID:1:155",
+          "name": "status/positive/background",
+          "type": "COLOR",
+          "css": "var(--ns-status-positive-background)",
+          "alias": {
+            "collection": "NextStage / Palette",
+            "name": "palette/tokyo-asagi"
+          }
+        },
+        {
+          "id": "VariableID:1:156",
+          "name": "status/positive/foreground",
+          "type": "COLOR",
+          "css": "var(--ns-status-positive-foreground)",
+          "alias": {
+            "collection": "NextStage / Palette",
+            "name": "palette/tokyo-sumi"
+          }
+        },
+        {
+          "id": "VariableID:1:157",
+          "name": "status/attention/background",
+          "type": "COLOR",
+          "css": "var(--ns-status-attention-background)",
+          "alias": {
+            "collection": "NextStage / Palette",
+            "name": "palette/tokyo-sakura"
+          }
+        },
+        {
+          "id": "VariableID:1:158",
+          "name": "status/attention/foreground",
+          "type": "COLOR",
+          "css": "var(--ns-status-attention-foreground)",
+          "alias": {
+            "collection": "NextStage / Palette",
+            "name": "palette/tokyo-sumi"
+          }
+        }
+      ]
+    },
+    {
+      "id": "VariableCollectionId:1:159",
+      "name": "NextStage / tokyo / dark",
+      "mode": "Value",
+      "variables": [
+        {
+          "id": "VariableID:1:160",
+          "name": "surface/canvas",
+          "type": "COLOR",
+          "css": "var(--ns-surface-canvas)",
+          "alias": {
+            "collection": "NextStage / Palette",
+            "name": "palette/tokyo-midnight"
+          }
+        },
+        {
+          "id": "VariableID:1:161",
+          "name": "surface/panel",
+          "type": "COLOR",
+          "css": "var(--ns-surface-panel)",
+          "alias": {
+            "collection": "NextStage / Palette",
+            "name": "palette/tokyo-sumi"
+          }
+        },
+        {
+          "id": "VariableID:1:162",
+          "name": "text/primary",
+          "type": "COLOR",
+          "css": "var(--ns-text-primary)",
+          "alias": {
+            "collection": "NextStage / Palette",
+            "name": "palette/tokyo-washi"
+          }
+        },
+        {
+          "id": "VariableID:1:163",
+          "name": "text/secondary",
+          "type": "COLOR",
+          "css": "var(--ns-text-secondary)",
+          "alias": {
+            "collection": "NextStage / Palette",
+            "name": "palette/tokyo-sakura"
+          }
+        },
+        {
+          "id": "VariableID:1:164",
+          "name": "action/primary/background",
+          "type": "COLOR",
+          "css": "var(--ns-action-primary-background)",
+          "alias": {
+            "collection": "NextStage / Palette",
+            "name": "palette/tokyo-sakura"
+          }
+        },
+        {
+          "id": "VariableID:1:165",
+          "name": "action/primary/foreground",
+          "type": "COLOR",
+          "css": "var(--ns-action-primary-foreground)",
+          "alias": {
+            "collection": "NextStage / Palette",
+            "name": "palette/tokyo-sumi"
+          }
+        },
+        {
+          "id": "VariableID:1:166",
+          "name": "action/primary/hover",
+          "type": "COLOR",
+          "css": "var(--ns-action-primary-hover)",
+          "alias": {
+            "collection": "NextStage / Palette",
+            "name": "palette/tokyo-asagi"
+          }
+        },
+        {
+          "id": "VariableID:1:167",
+          "name": "action/secondary/foreground",
+          "type": "COLOR",
+          "css": "var(--ns-action-secondary-foreground)",
+          "alias": {
+            "collection": "NextStage / Palette",
+            "name": "palette/tokyo-asagi"
+          }
+        },
+        {
+          "id": "VariableID:1:168",
+          "name": "focus/ring",
+          "type": "COLOR",
+          "css": "var(--ns-focus-ring)",
+          "alias": {
+            "collection": "NextStage / Palette",
+            "name": "palette/tokyo-asagi"
+          }
+        },
+        {
+          "id": "VariableID:1:169",
+          "name": "border/subtle",
+          "type": "COLOR",
+          "css": "var(--ns-border-subtle)",
+          "alias": {
+            "collection": "NextStage / Palette",
+            "name": "palette/tokyo-ai-indigo"
+          }
+        },
+        {
+          "id": "VariableID:1:170",
+          "name": "border/control",
+          "type": "COLOR",
+          "css": "var(--ns-border-control)",
+          "alias": {
+            "collection": "NextStage / Palette",
+            "name": "palette/tokyo-matcha"
+          }
+        },
+        {
+          "id": "VariableID:1:171",
+          "name": "accent/warm",
+          "type": "COLOR",
+          "css": "var(--ns-accent-warm)",
+          "alias": {
+            "collection": "NextStage / Palette",
+            "name": "palette/tokyo-shu-vermilion"
+          }
+        },
+        {
+          "id": "VariableID:1:172",
+          "name": "status/neutral/background",
+          "type": "COLOR",
+          "css": "var(--ns-status-neutral-background)",
+          "alias": {
+            "collection": "NextStage / Palette",
+            "name": "palette/tokyo-washi"
+          }
+        },
+        {
+          "id": "VariableID:1:173",
+          "name": "status/neutral/foreground",
+          "type": "COLOR",
+          "css": "var(--ns-status-neutral-foreground)",
+          "alias": {
+            "collection": "NextStage / Palette",
+            "name": "palette/tokyo-sumi"
+          }
+        },
+        {
+          "id": "VariableID:1:174",
+          "name": "status/positive/background",
+          "type": "COLOR",
+          "css": "var(--ns-status-positive-background)",
+          "alias": {
+            "collection": "NextStage / Palette",
+            "name": "palette/tokyo-asagi"
+          }
+        },
+        {
+          "id": "VariableID:1:175",
+          "name": "status/positive/foreground",
+          "type": "COLOR",
+          "css": "var(--ns-status-positive-foreground)",
+          "alias": {
+            "collection": "NextStage / Palette",
+            "name": "palette/tokyo-sumi"
+          }
+        },
+        {
+          "id": "VariableID:1:176",
+          "name": "status/attention/background",
+          "type": "COLOR",
+          "css": "var(--ns-status-attention-background)",
+          "alias": {
+            "collection": "NextStage / Palette",
+            "name": "palette/tokyo-sakura"
+          }
+        },
+        {
+          "id": "VariableID:1:177",
+          "name": "status/attention/foreground",
+          "type": "COLOR",
+          "css": "var(--ns-status-attention-foreground)",
+          "alias": {
+            "collection": "NextStage / Palette",
+            "name": "palette/tokyo-sumi"
+          }
+        }
+      ]
+    }
+  ]
+}
