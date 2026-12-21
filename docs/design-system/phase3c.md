@@ -55,4 +55,10 @@ Local environment: macOS 27.3 arm64, Node 26.13.0, pnpm 12.21.0, Python 3.12.12,
 - Reviewed representative portfolio, component, pattern and Lab screenshots across the six theme/mode combinations, including the final recorded evidence section, narrow layout and Tokyo dark validation/focus/local-action states. All 36 existing-page screenshots from the first 3C run and final run matched pixel-for-pixel on the same local browser. This local comparison does not establish an Ubuntu CI visual regression baseline.
 - Browser report and full screenshots are available locally in ignored `test-results/nextstage-phase3c-final/` (`report.json` and PNGs); its `review/` directory contains selected validation and proposal captures. The first local run is in `test-results/nextstage-phase3c/`. Review of the new Ubuntu CI screenshot artifact is pending owner authorization to push.
 
-Visual baseline approval, matching-runner CI results, screen-reader testing, and owner release review remain separate gates. Phase 3D Figma interoperability is a future milestone.
+## Release and approved visual baselines
+
+- Phase 3C was merged by the owner in [PR #5](https://github.com/keroken/ai-product-systems-architect/pull/5) at `5f9d3974a8cd4f342e3f436c02d36bd2feaf939d`. The [production deployment](https://vercel.com/kenichish/ai-product-systems-architect/G7SnruxpsGzjz3NLbeaZEnVzqmaa) succeeded, and the production manifest and accepted Codex JSON matched the checked-in files by SHA-256.
+- The [reviewed PR CI run](https://github.com/keroken/ai-product-systems-architect/actions/runs/50706093769) produced artifact `17398456873`. The owner explicitly approved all 48 screenshots as the initial baselines; the original PNGs are included in `tests/visual-baselines/`.
+- The [merged-main CI run](https://github.com/keroken/ai-product-systems-architect/actions/runs/50708098725) passed 1,088 checks, with zero errors or axe violations. An offline comparison using the existing pixel threshold compared its 48 PNGs against the approved PR images. All 48 matched pixel-for-pixel. The baseline follow-up branch still requires its own CI run to exercise the comparator within the workflow.
+
+Full screen-reader testing remains outstanding. Phase 3D Figma interoperability is the next milestone.
