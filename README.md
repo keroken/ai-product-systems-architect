@@ -44,7 +44,7 @@ The public narratives use approved aggregate evidence from Kenichi's career prof
 ## Development
 
 ```bash
-pnpm install
+pnpm install --frozen-lockfile
 pnpm dev
 ```
 
@@ -53,17 +53,21 @@ Open [http://localhost:3000](http://localhost:3000).
 Quality checks:
 
 ```bash
+pnpm ds:check
+pnpm ds:test
 pnpm lint
 pnpm build
 ```
 
+For ongoing development, see [repository instructions](AGENTS.md), the [NextStage development handoff](docs/NEXTSTAGE_DEVELOPMENT_HANDOFF.md), and the [Phase 3C reconciliation and completion plan](docs/design-system/phase3c-plan.md) for implementation, verification and release status.
+
 ## Release Checklist
 
 1. Review all public metrics against the content source ledger.
-2. Run lint and production build.
-3. Check desktop and mobile layouts, navigation, links, and the workflow interaction.
-4. Push the approved source to the existing GitHub repository.
-5. Verify the deployment at `https://kenichishinagawa.com`.
+2. Run design-system checks, lint, production build, and relevant phase-specific tests.
+3. Check desktop and mobile layouts, themes, navigation, links, and workflow interactions. Review matching CI screenshots before proposing visual baselines.
+4. With the owner's approval, push the review branch, open or update its pull request, and verify CI and the Vercel preview.
+5. Merge or deploy only after owner approval, then verify the deployed commit and site at `https://kenichishinagawa.com`.
 
 ## NextStage — Phase 3A
 
@@ -74,13 +78,17 @@ The portfolio now consumes an original token-driven foundation. Vancouver is the
 - `/design-system/components` — seven shared React primitives with contracts and examples
 - `/nextstage/manifest.json` — generated machine-readable design context
 
-Run `pnpm ds:build` after editing token or component contract JSON. Commit the generated CSS, TypeScript contract constants and static JSON together. `pnpm ds:check` validates references, example variants and sizes, selected contrast pairs and generated artifact freshness. Build runs this check through prebuild. Human review remains necessary for semantic behavior and accessibility.
+Run `pnpm ds:build` after editing token, component or composition contract JSON. Commit the relevant generated CSS, TypeScript contract constants and static JSON together. `pnpm ds:check` validates references, example variants and sizes, selected contrast pairs and generated artifact freshness. Build runs this check through prebuild. Human review remains necessary for semantic behavior and accessibility.
 
 See `docs/design-system/phase3a.md` for boundaries and migration notes.
 
 ## NextStage — Phase 3B
 
 Vancouver remains the default, with Editorial and Tokyo as alternate identities. The header Appearance menu persists theme and appearance mode separately; gallery previews have their own scoped controls. Patterns reuse live portfolio compositions. Quality exposes the generated manifest's contrast checks and their limitations.
+
+- `/design-system/components` — eight shared primitives, including Select, with theme/mode-specific interactive specimens
+- `/design-system/patterns` — existing portfolio compositions reused as patterns
+- `/design-system/quality` — deterministic contract and contrast evidence, including scope and limits
 
 ```bash
 pnpm ds:build
@@ -101,3 +109,17 @@ python tests/browser_quality.py
 ```
 
 CI uploads screenshots and a JSON report. Screenshot comparison is enabled per file only after a matching baseline has been approved and committed in `tests/visual-baselines`. Capturing a screenshot does not establish a visual regression pass.
+
+## NextStage — Phase 3C
+
+`/design-system/lab` provides an editable JSON composition, validation feedback and a preview using the production registry. It includes a deterministic local MCP protocol replay with a deliberately seeded failure and a corrected assistant-authored proposal, plus a separately recorded real Codex MCP session with two observed correction steps. All examples are synthetic, and the editor runs locally in the browser.
+
+The read-only local MCP adapter is launched with `node scripts/nextstage-mcp.mjs` (or the absolute path when configuring an MCP host). It exposes five tools for context, components, tokens and validation, without filesystem or write tools.
+
+```bash
+pnpm ds:test
+pnpm ds:validate public/nextstage/examples/ui-health-valid.json
+pnpm ds:evidence
+```
+
+The browser suite includes the AI Lab in its route, axe and screenshot matrix and exercises validation, edit/correction, keyboard actions, local controls, long content and appearance changes. See [Phase 3C decisions and verification](docs/design-system/phase3c.md) for the schema, adapter scope, evidence methodology and remaining review gates.

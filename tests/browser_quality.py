@@ -17,8 +17,9 @@ baseline=Path(args.baseline)
 axe_files=sorted(Path("node_modules/.pnpm").glob("axe-core@*/node_modules/axe-core/axe.min.js"))
 assert axe_files,"axe-core not found in the locked dependency tree"
 results={"checks":[],"violations":[],"screenshots":[],"visualComparisons":[],"overflowDiagnostics":[],"errors":[]}
-routes=["/","/design-system","/design-system/foundations","/design-system/components","/design-system/patterns","/design-system/quality","/workflow","/case-studies/company-wide-ui-platform","/case-studies/measuring-design-system-impact","/case-studies/ai-platform-observability","/case-studies/themeable-component-architecture","/case-studies","/thinking","/about"]
-visual_routes={"/","/design-system/components","/design-system/patterns"}
+routes=["/","/design-system","/design-system/foundations","/design-system/components","/design-system/patterns","/design-system/quality","/design-system/lab","/workflow","/case-studies/company-wide-ui-platform","/case-studies/measuring-design-system-impact","/case-studies/ai-platform-observability","/case-studies/themeable-component-architecture","/case-studies","/thinking","/about"]
+visual_routes={"/","/design-system/components","/design-system/patterns","/design-system/lab"}
+lab_route="/design-system/lab"
 def record(name,condition):
     results["checks"].append({"name":name,"pass":bool(condition)})
 def check_overflow(page,tag):
@@ -50,6 +51,66 @@ def compare(path):
     ratio=pixels/(a.width*a.height)
     results["visualComparisons"].append({"file":path.name,"changedPixelRatio":ratio,"status":"pass" if ratio<=.002 else "fail"})
     record("visual "+path.name,ratio<=.002)
+def check_axe(page,tag):
+    page.add_script_tag(path=str(axe_files[-1]))
+    violation=page.evaluate("async()=> (await axe.run({runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}})).violations.map(v=>({id:v.id,impact:v.impact,nodes:v.nodes.map(n=>n.target)}))")
+    results["violations"].extend({"scope":tag,**v} for v in violation)
+    record(tag+" axe",not violation)
+
+def check_lab(page,tag):
+    editor=page.get_by_label("Composition JSON")
+    fixture=page.get_by_label("Example",exact=True)
+    validate=page.get_by_role("button",name="Validate and preview")
+    preview=page.locator(".ns-preview")
+    record(tag+" initial accepted",page.get_by_role("status").filter(has_text="Accepted · 10 nodes").is_visible())
+    record(tag+" preview mode",preview.evaluate("el=>getComputedStyle(el).colorScheme")==page.evaluate("getComputedStyle(document.documentElement).colorScheme"))
+    fixture.select_option("invalid")
+    record(tag+" invalid composition withheld",page.get_by_text("Rejected · 4 reported issues").is_visible() and page.get_by_text("Preview withheld until the current document passes validation.").is_visible())
+    check_overflow(page,tag+" rejected no page overflow")
+    check_axe(page,tag+" rejected")
+    fixture.select_option("draft")
+    record(tag+" seeded failure withheld",page.get_by_role("status").filter(has_text="Rejected · 2 reported issues").is_visible())
+    corrected=Path("public/nextstage/evidence/agent-corrected.json").read_text()
+    editor.fill(corrected)
+    record(tag+" edited draft hides preview",page.get_by_text("Edited · validate to update").is_visible() and not preview.get_by_role("button").count())
+    validate.focus()
+    page.keyboard.press("Enter")
+    record(tag+" corrected composition renders",page.get_by_role("status").filter(has_text="Accepted · 7 nodes").is_visible() and preview.get_by_role("button",name="Request human review").is_visible())
+    action=preview.get_by_role("button",name="Request human review")
+    action.focus()
+    record(tag+" keyboard focus visible",action.evaluate("el=>getComputedStyle(el).outlineStyle")!="none")
+    page.keyboard.press("Enter")
+    record(tag+" review action is local",preview.get_by_role("status").filter(has_text="Local preview action: Request human review. No changes were made.").is_visible())
+    check_axe(page,tag+" corrected")
+    check_overflow(page,tag+" corrected no page overflow")
+    editor.fill("{")
+    validate.click()
+    record(tag+" malformed JSON rejected",page.get_by_text("Enter valid JSON.").is_visible() and not preview.get_by_role("button").count())
+    fixture.select_option("valid")
+    page.get_by_label("Review notes").fill("Synthetic review note")
+    page.get_by_label("Review priority").select_option("High")
+    record(tag+" preview controls usable",page.get_by_label("Review notes").input_value()=="Synthetic review note" and page.get_by_label("Review priority").input_value()=="High")
+    # Long allowlisted text and select options must fit narrow viewports.
+    document=json.loads(Path("public/nextstage/examples/ui-health-valid.json").read_text())
+    document["root"]["children"][0]["props"]["text"]="X"*240
+    card=document["root"]["children"][1]["children"]
+    card[0]["props"]["text"]="Y"*240
+    card[3]["props"]["options"]=["Z"*240,"Normal"]
+    card[5]["props"]["text"]="W"*240
+    editor.fill(json.dumps(document))
+    validate.click()
+    record(tag+" bounded long text accepted",page.get_by_role("status").filter(has_text="Accepted · 10 nodes").is_visible())
+    check_overflow(page,tag+" long text no page overflow")
+    page.get_by_role("button",name="Reset example").click()
+    record(tag+" reset restores fixture",json.loads(editor.input_value())==json.loads(Path("public/nextstage/examples/ui-health-valid.json").read_text()))
+    fixture.select_option("codex")
+    record(tag+" real Codex proposal renders",preview.get_by_role("heading",name="Weekly roster needs review").is_visible() and preview.get_by_role("button",name="Review roster").is_visible())
+    page.get_by_label("Review note",exact=True).fill("Synthetic coordinator note")
+    record(tag+" real proposal note usable",page.get_by_label("Review note",exact=True).input_value()=="Synthetic coordinator note")
+    preview.get_by_role("button",name="Review roster").click()
+    record(tag+" real proposal local action",preview.get_by_role("status").filter(has_text="Local preview action: Review roster. No changes were made.").is_visible())
+    check_axe(page,tag+" real Codex proposal")
+    check_overflow(page,tag+" real Codex proposal no overflow")
 try:
     with sync_playwright() as p:
         kwargs={"executable_path":os.environ["CHROMIUM_EXECUTABLE"]} if os.environ.get("CHROMIUM_EXECUTABLE") else {}
@@ -61,6 +122,7 @@ try:
                     context=browser.new_context(viewport={"width":width,"height":900},color_scheme="light",reduced_motion="reduce")
                     context.add_init_script("localStorage.setItem('nextstage.preferences.v1',"+json.dumps(json.dumps({"theme":theme,"mode":mode}))+")")
                     page=context.new_page()
+                    page.on("pageerror",lambda error:results["errors"].append(str(error)))
                     for route in routes:
                         response=page.goto(args.base_url+route,wait_until="networkidle")
                         tag=f"{theme}/{mode}/{width}{route}"
@@ -84,15 +146,14 @@ try:
                             record(tag+" specimen appearance",previews.count()==8 and previews.evaluate_all("(els) => els.every(el => el.dataset.theme === "+json.dumps(theme)+" && getComputedStyle(el).colorScheme === "+json.dumps(mode)+")"))
                             check_overflow(page,tag+" specimen no page overflow")
                         if route in visual_routes:
-                            page.add_script_tag(path=str(axe_files[-1]))
-                            violation=page.evaluate("async()=> (await axe.run({runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}})).violations.map(v=>({id:v.id,impact:v.impact,nodes:v.nodes.map(n=>n.target)}))")
-                            results["violations"].extend({"scope":tag,**v} for v in violation)
-                            record(tag+" axe",not violation)
+                            check_axe(page,tag)
                             name=(route.strip("/").replace("/","-") or "home")+f"-{theme}-{mode}-{width}.png"
                             path=out/name
                             page.screenshot(path=str(path),full_page=True,animations="disabled")
                             results["screenshots"].append(name)
                             compare(path)
+                        if route == lab_route:
+                            check_lab(page,tag)
                     context.close()
         context=browser.new_context(viewport={"width":1280,"height":900},color_scheme="dark",reduced_motion="reduce")
         page=context.new_page()
@@ -114,6 +175,14 @@ try:
         record("focus visible",btn.evaluate("el=>getComputedStyle(el).outlineStyle")!="none")
         page.get_by_label("Project note").fill("Review evidence")
         record("textarea interaction",page.get_by_label("Project note").input_value()=="Review evidence")
+        page.goto(args.base_url+lab_route,wait_until="networkidle")
+        page.get_by_text("Appearance",exact=True).click()
+        page.get_by_label("Mode",exact=True).select_option("system")
+        page.reload(wait_until="networkidle")
+        record("lab system mode persists",page.locator("html").get_attribute("data-mode")=="system")
+        record("lab system dark resolves",page.locator(".ns-preview").evaluate("el=>getComputedStyle(el).colorScheme")=="dark")
+        page.emulate_media(color_scheme="light")
+        record("lab system light resolves",page.locator(".ns-preview").evaluate("el=>getComputedStyle(el).colorScheme")=="light")
         context.close()
         browser.close()
 except Exception as exc:

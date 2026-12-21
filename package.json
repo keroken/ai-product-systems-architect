@@ -10,7 +10,10 @@
     "ds:build": "node scripts/nextstage.mjs",
     "ds:check": "node scripts/nextstage.mjs --check",
     "prebuild": "pnpm ds:check",
-    "ds:test": "node --test tests/nextstage.test.mjs"
+    "ds:test": "node --test tests/nextstage.test.mjs tests/composition.test.mjs",
+    "ds:validate": "node scripts/nextstage-validate.mjs",
+    "ds:mcp": "node scripts/nextstage-mcp.mjs",
+    "ds:evidence": "node scripts/record-nextstage-run.mjs --check"
   },
   "dependencies": {
     "next": "16.2.9",

@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "root": {
+    "component": "Container",
+    "children": [
+      {
+        "component": "Card",
+        "props": {
+          "variant": "default"
+        },
+        "children": [
+          {
+            "component": "Status",
+            "props": {
+              "text": "Review needed",
+              "variant": "attention"
+            }
+          },
+          {
+            "component": "Text",
+            "props": {
+              "text": "Weekly roster needs review",
+              "variant": "heading",
+              "as": "h3",
+              "tone": "primary"
+            }
+          },
+          {
+            "component": "Text",
+            "props": {
+              "text": "The Tuesday 6:00–8:00 PM welcome-desk shift is unassigned.",
+              "variant": "body",
+              "as": "p",
+              "tone": "secondary"
+            }
+          },
+          {
+            "component": "Textarea",
+            "props": {
+              "label": "Review note",
+              "placeholder": "Add context for the volunteer coordinator",
+              "rows": 3
+            }
+          },
+          {
+            "component": "Button",
+            "props": {
+              "text": "Review roster",
+              "variant": "primary",
+              "size": "md"
+            }
+          }
+        ]
+      }
+    ],
+    "props": {}
+  }
+}

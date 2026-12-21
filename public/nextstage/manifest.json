@@ -354,6 +354,182 @@
       "example": "<Select id=\"theme\" label=\"Theme\"><option value=\"vancouver\">Vancouver</option></Select>"
     }
   ],
+  "composition": {
+    "schemaVersion": 1,
+    "root": "Container",
+    "limits": {
+      "maxBytes": 24576,
+      "maxNodes": 40,
+      "maxDepth": 4,
+      "maxChildren": 12,
+      "maxText": 240
+    },
+    "allowedLinks": [
+      "/",
+      "/case-studies",
+      "/workflow",
+      "/design-system",
+      "/design-system/foundations",
+      "/design-system/components",
+      "/design-system/patterns",
+      "/design-system/quality",
+      "/about"
+    ],
+    "nodes": {
+      "Container": {
+        "children": [
+          "Card",
+          "Text",
+          "Status"
+        ],
+        "props": {}
+      },
+      "Card": {
+        "children": [
+          "Text",
+          "Status",
+          "Button",
+          "Link",
+          "Textarea",
+          "Select"
+        ],
+        "props": {
+          "variant": {
+            "enum": [
+              "default",
+              "flat"
+            ]
+          }
+        }
+      },
+      "Text": {
+        "props": {
+          "text": {
+            "type": "string",
+            "required": true
+          },
+          "variant": {
+            "enum": [
+              "label",
+              "body",
+              "heading",
+              "display"
+            ]
+          },
+          "as": {
+            "enum": [
+              "p",
+              "span",
+              "h3",
+              "h4"
+            ]
+          },
+          "tone": {
+            "enum": [
+              "primary",
+              "secondary",
+              "accent"
+            ]
+          }
+        }
+      },
+      "Status": {
+        "props": {
+          "text": {
+            "type": "string",
+            "required": true
+          },
+          "variant": {
+            "enum": [
+              "neutral",
+              "positive",
+              "attention"
+            ]
+          }
+        }
+      },
+      "Button": {
+        "props": {
+          "text": {
+            "type": "string",
+            "required": true
+          },
+          "variant": {
+            "enum": [
+              "primary",
+              "secondary",
+              "quiet"
+            ]
+          },
+          "size": {
+            "enum": [
+              "sm",
+              "md",
+              "lg"
+            ]
+          },
+          "disabled": {
+            "type": "boolean"
+          }
+        }
+      },
+      "Link": {
+        "props": {
+          "text": {
+            "type": "string",
+            "required": true
+          },
+          "href": {
+            "type": "link",
+            "required": true
+          },
+          "variant": {
+            "enum": [
+              "primary",
+              "secondary",
+              "quiet",
+              "text"
+            ]
+          },
+          "size": {
+            "enum": [
+              "sm",
+              "md",
+              "lg"
+            ]
+          }
+        }
+      },
+      "Textarea": {
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "placeholder": {
+            "type": "string"
+          },
+          "rows": {
+            "type": "integer",
+            "min": 2,
+            "max": 6
+          }
+        }
+      },
+      "Select": {
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "options": {
+            "type": "options",
+            "required": true
+          }
+        }
+      }
+    }
+  },
   "contrastChecks": [
     {
       "theme": "vancouver",
