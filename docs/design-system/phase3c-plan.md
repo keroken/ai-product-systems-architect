@@ -1,7 +1,7 @@
 # NextStage Phase 3C — reconciliation and completion plan
 
 - **Reconciled:** 2026-12-21 (JST)
-- **Status:** Plan approved; local implementation and verification complete on `feature/portfolio-phase3c-nextstage-ai-lab`. Owner release review, matching CI validation and visual baseline approval pending.
+- **Status:** Phase 3C merged and deployed; all 48 visual baselines approved and prepared on `chore/nextstage-phase3c-visual-baselines`. Follow-up CI and merge pending.
 - **Application baseline:** `59cb71510c3c1bb6c4d28bc01b4b589e1c7faaf6` (`main` on GitHub)
 
 The imported [development handoff](../NEXTSTAGE_DEVELOPMENT_HANDOFF.md) records the approved direction. This document records the inspected repository state and the proposed sequence for completing Phase 3C. Section 1 preserves the pre-implementation reconciliation. Sections 2–4 track the approved milestone and review gates.
@@ -73,8 +73,9 @@ The immediate goal is a bounded, inspectable composition workflow with a real lo
 - [x] Run and record exact command outputs, counts and commit/manifest hash: `pnpm ds:check`, `pnpm ds:test`, `pnpm lint`, `pnpm build`, `pnpm ds:validate public/nextstage/examples/ui-health-valid.json`, `pnpm ds:evidence`. Also check the expected nonzero exit/error reporting for invalid fixtures. Run the development preview and verify relevant production-build routes and static assets.
 - [x] Extend `tests/browser_quality.py` and CI coverage to the lab (including HTTP, explicit theme/mode, resolved mode, overflow, valid/invalid input, error correction, preview rendering and accessibility), while retaining current 14-route checks and the 320px wordmark/narrow-page regressions. Keep the selected axe and screenshot scopes explicit. Add relevant system-mode and scoped-preview checks alongside existing explicit theme/mode coverage; test keyboard interaction, focus, theme persistence, and error recovery. Review representative existing pages plus the lab at 320px and desktop widths in all six theme/mode combinations.
 - [x] Run the production browser suite locally, inspect generated screenshots and record keyboard/focus and accessibility observations. Final report in `test-results/nextstage-phase3c-final/report.json`: 1,088 passed checks, 0 errors, 0 axe violations, 0 overflow diagnostics, 48 screenshots. See [Phase 3C verification](phase3c.md) for actual scope and environment.
-- [ ] After owner approval to push, run the existing pinned GitHub CI workflow and review its artifact. Record results for the exact reviewed commit.
-- [ ] Review current and 3C candidate CI screenshot sets on the matching runner/browser and seek explicit owner approval to add the approved PNGs to `tests/visual-baselines/`. Run a fresh comparable CI check and record actual per-file comparison outcomes. Pending baselines remain a distinct verification gap until approval; never approve solely to clear a failing comparator.
+- [x] Run the pinned GitHub CI workflow for the reviewed PR and merged main. Both passed 1,088 checks with 48 screenshots and zero axe violations, JavaScript errors or overflow diagnostics.
+- [x] Review matching CI screenshots and obtain explicit owner approval. Copy the 48 original PR PNGs into `tests/visual-baselines/`. The merged-main artifact matches all 48 exactly using the existing pixel comparator.
+- [ ] Run the baseline follow-up branch CI and review its per-file comparison results before merging it.
 
 ### Stage D — read-only MCP and genuine client evidence
 
@@ -87,7 +88,8 @@ The immediate goal is a bounded, inspectable composition workflow with a real lo
 
 - [x] Update README, the implemented Phase 3C decisions document (`docs/design-system/phase3c.md`), and this status checklist with verified capabilities and remaining limits. Explicitly distinguish generated contracts, seeded traces, a real local MCP client run and any future public AI implementation.
 - [x] Prepare the local branch, exact test results, screenshot paths, baseline disposition, MCP/agent evidence, remaining risks, and release checklist for owner review. No push, baseline approval, merge or deployment without the owner's instruction.
-- [ ] After approval, merge/deploy through the established GitHub/Vercel workflow, confirm the exact deployed commit and route/manifest/assets, and record release evidence. Close Phase 3C only after implementation, verification, evidence and review are complete (including explicit disposition of any deferred baseline or accessibility limitations).
+- [x] Owner merged the Phase 3C PR. Verified successful Vercel deployment and matching production manifest/accepted Codex JSON for the merged commit. See [Phase 3C release evidence](phase3c.md).
+- [ ] Finish the baseline follow-up branch and record its CI result. Full screen-reader testing remains an open accessibility limitation.
 
 ## 3. Phase 3D entry gate
 
