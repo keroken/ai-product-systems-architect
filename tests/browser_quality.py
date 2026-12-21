@@ -17,8 +17,8 @@ baseline=Path(args.baseline)
 axe_files=sorted(Path("node_modules/.pnpm").glob("axe-core@*/node_modules/axe-core/axe.min.js"))
 assert axe_files,"axe-core not found in the locked dependency tree"
 results={"checks":[],"violations":[],"screenshots":[],"visualComparisons":[],"overflowDiagnostics":[],"errors":[]}
-routes=["/","/design-system","/design-system/foundations","/design-system/components","/design-system/patterns","/design-system/quality","/design-system/lab","/workflow","/case-studies/company-wide-ui-platform","/case-studies/measuring-design-system-impact","/case-studies/ai-platform-observability","/case-studies/themeable-component-architecture","/case-studies","/thinking","/about"]
-visual_routes={"/","/design-system/components","/design-system/patterns","/design-system/lab"}
+routes=["/","/design-system","/design-system/foundations","/design-system/components","/design-system/patterns","/design-system/quality","/design-system/lab","/design-system/figma","/workflow","/case-studies/company-wide-ui-platform","/case-studies/measuring-design-system-impact","/case-studies/ai-platform-observability","/case-studies/themeable-component-architecture","/case-studies","/thinking","/about"]
+visual_routes={"/","/design-system/components","/design-system/patterns","/design-system/lab","/design-system/figma"}
 lab_route="/design-system/lab"
 def record(name,condition):
     results["checks"].append({"name":name,"pass":bool(condition)})
@@ -154,6 +154,14 @@ try:
                             compare(path)
                         if route == lab_route:
                             check_lab(page,tag)
+                        if route == "/design-system/figma":
+                            preview=page.locator(".ns-preview")
+                            record(tag+" validated Figma composition",preview.get_by_text("Accepted · 6 nodes").is_visible() and preview.get_by_role("heading",name="Release readiness").is_visible())
+                            action=preview.get_by_role("button",name="Request review")
+                            action.focus()
+                            page.keyboard.press("Enter")
+                            record(tag+" Figma preview local keyboard action",preview.get_by_role("status").filter(has_text="Local preview action: Request review. No changes were made.").is_visible())
+                            check_overflow(page,tag+" Figma action no page overflow")
                     context.close()
         context=browser.new_context(viewport={"width":1280,"height":900},color_scheme="dark",reduced_motion="reduce")
         page=context.new_page()

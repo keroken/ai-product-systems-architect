@@ -28,7 +28,7 @@ export default function DesignSystemPage() {
             ["Verified implementation","Token references, component contract checks and selected contrast pairs are checked before release."],
           ].map(([title,desc])=><Card key={title}><Text as="h3" variant="heading">{title}</Text><Text tone="secondary" className="mt-3">{desc}</Text></Card>)}
         </div>
-        <Text tone="secondary" className="mt-6 max-w-3xl">Three theme identities, one component implementation. Explore production patterns and the scope of the quality checks. The AI Lab exposes validated compositions and a recorded local agent-assisted workflow. Full accessibility conformance is not claimed.</Text><div className="mt-6 flex flex-wrap gap-4"><Link variant="secondary" href="/design-system/patterns">View patterns</Link><Link variant="secondary" href="/design-system/quality">Quality evidence</Link><Link variant="primary" href="/design-system/lab">Open AI Lab</Link></div>
+        <Text tone="secondary" className="mt-6 max-w-3xl">Three theme identities, one component implementation. Explore production patterns and the scope of the quality checks. The AI Lab exposes validated compositions and a recorded local agent-assisted workflow. Full accessibility conformance is not claimed.</Text><div className="mt-6 flex flex-wrap gap-4"><Link variant="secondary" href="/design-system/patterns">View patterns</Link><Link variant="secondary" href="/design-system/quality">Quality evidence</Link><Link variant="primary" href="/design-system/lab">Open AI Lab</Link><Link variant="secondary" href="/design-system/figma">Design-to-code</Link></div>
       </Container>
     </section>
   </>;

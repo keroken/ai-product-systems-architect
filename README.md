@@ -123,3 +123,14 @@ pnpm ds:evidence
 ```
 
 The browser suite includes the AI Lab in its route, axe and screenshot matrix and exercises validation, edit/correction, keyboard actions, local controls, long content and appearance changes. See [Phase 3C decisions and verification](docs/design-system/phase3c.md) for the schema, adapter scope, evidence methodology and remaining review gates.
+
+## NextStage — Phase 3D
+
+`/design-system/figma` demonstrates a recorded Figma specimen translated to a bounded composition and rendered with the shared registry. The repository remains the source for tokens and component contracts.
+
+```bash
+pnpm ds:figma
+pnpm ds:figma:check
+```
+
+See [Phase 3D interoperability](docs/design-system/phase3d.md) for the Figma mapping, reproducible export, validation evidence and limitations.
