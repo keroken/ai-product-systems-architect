@@ -1,0 +1,424 @@
+{
+  "schemaVersion": 1,
+  "recordedDate": "2026-12-21",
+  "author": "ChatGPT assistant; exact model version not recorded",
+  "prompt": "Using the returned NextStage design context, compose an integration review card for a fictional product team with incomplete evidence, a labelled review note and a local human-review action.",
+  "method": "Assistant inspected the local MCP design context in this development session, authored a deliberately faulty negative-test draft and corrected it after validator feedback. This deterministic replay records actual subprocess requests and responses; no live inference API is called.",
+  "manifestSha256": "7b1611c3a71b186352974a37b0bcac500c5d8a43d120420bc21291a9467590d3",
+  "draftResult": {
+    "ok": false,
+    "nodeCount": 7,
+    "issues": [
+      {
+        "path": "$.root.children[1].children[2].props.label",
+        "code": "required",
+        "message": "Provide a value."
+      },
+      {
+        "path": "$.root.children[1].children[3].props.variant",
+        "code": "enum",
+        "message": "Choose one of: primary, secondary, quiet."
+      }
+    ]
+  },
+  "correctedResult": {
+    "ok": true,
+    "document": {
+      "schemaVersion": 1,
+      "root": {
+        "component": "Container",
+        "props": {},
+        "children": [
+          {
+            "component": "Text",
+            "props": {
+              "text": "Integration review",
+              "as": "h3",
+              "variant": "heading"
+            }
+          },
+          {
+            "component": "Card",
+            "props": {},
+            "children": [
+              {
+                "component": "Status",
+                "props": {
+                  "text": "Evidence incomplete",
+                  "variant": "attention"
+                }
+              },
+              {
+                "component": "Text",
+                "props": {
+                  "text": "A sample team has no recent token usage report.",
+                  "tone": "secondary"
+                }
+              },
+              {
+                "component": "Textarea",
+                "props": {
+                  "placeholder": "Describe a follow-up",
+                  "rows": 3,
+                  "label": "Review notes"
+                }
+              },
+              {
+                "component": "Button",
+                "props": {
+                  "text": "Request human review",
+                  "variant": "primary"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "nodeCount": 7,
+    "issues": []
+  },
+  "trace": [
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "initialize",
+        "params": {
+          "protocolVersion": "2025-11-25",
+          "capabilities": {},
+          "clientInfo": {
+            "name": "nextstage-evidence-replay",
+            "version": "1"
+          }
+        }
+      },
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "result": {
+          "protocolVersion": "2025-11-25",
+          "capabilities": {
+            "tools": {
+              "listChanged": false
+            }
+          },
+          "serverInfo": {
+            "name": "nextstage-design-system",
+            "version": "0.3.0"
+          },
+          "instructions": "Read the design context, compose JSON, then call validate_composition. Tools are read-only; no UI is executed."
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "notifications/initialized"
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 2,
+        "method": "tools/list"
+      },
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 2,
+        "result": {
+          "tools": [
+            {
+              "name": "list_components",
+              "description": "List NextStage components with purposes and variants.",
+              "inputSchema": {
+                "type": "object",
+                "properties": {},
+                "additionalProperties": false
+              },
+              "annotations": {
+                "readOnlyHint": true,
+                "destructiveHint": false,
+                "idempotentHint": true,
+                "openWorldHint": false
+              }
+            },
+            {
+              "name": "get_component_contract",
+              "description": "Read a component's usage contract and permitted composition props.",
+              "inputSchema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "enum": [
+                      "Button",
+                      "Link",
+                      "Card",
+                      "Status",
+                      "Textarea",
+                      "Text",
+                      "Container",
+                      "Select"
+                    ]
+                  }
+                },
+                "required": [
+                  "id"
+                ],
+                "additionalProperties": false
+              },
+              "annotations": {
+                "readOnlyHint": true,
+                "destructiveHint": false,
+                "idempotentHint": true,
+                "openWorldHint": false
+              }
+            },
+            {
+              "name": "get_design_context",
+              "description": "Read the versioned composition contract and available design themes.",
+              "inputSchema": {
+                "type": "object",
+                "properties": {},
+                "additionalProperties": false
+              },
+              "annotations": {
+                "readOnlyHint": true,
+                "destructiveHint": false,
+                "idempotentHint": true,
+                "openWorldHint": false
+              }
+            },
+            {
+              "name": "get_tokens",
+              "description": "Read the palette and semantic mappings for one theme.",
+              "inputSchema": {
+                "type": "object",
+                "properties": {
+                  "theme": {
+                    "type": "string",
+                    "enum": [
+                      "vancouver",
+                      "editorial",
+                      "tokyo"
+                    ]
+                  }
+                },
+                "required": [
+                  "theme"
+                ],
+                "additionalProperties": false
+              },
+              "annotations": {
+                "readOnlyHint": true,
+                "destructiveHint": false,
+                "idempotentHint": true,
+                "openWorldHint": false
+              }
+            },
+            {
+              "name": "validate_composition",
+              "description": "Validate a proposed JSON composition. Returns errors with paths; never renders or executes code.",
+              "inputSchema": {
+                "type": "object",
+                "properties": {
+                  "document": {
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "document"
+                ],
+                "additionalProperties": false
+              },
+              "annotations": {
+                "readOnlyHint": true,
+                "destructiveHint": false,
+                "idempotentHint": true,
+                "openWorldHint": false
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 3,
+        "method": "tools/call",
+        "params": {
+          "name": "get_design_context",
+          "arguments": {}
+        }
+      },
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 3,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"manifestSha256\": \"7b1611c3a71b186352974a37b0bcac500c5d8a43d120420bc21291a9467590d3\",\n  \"schemaVersion\": 1,\n  \"themes\": [\n    \"vancouver\",\n    \"editorial\",\n    \"tokyo\"\n  ],\n  \"composition\": {\n    \"schemaVersion\": 1,\n    \"root\": \"Container\",\n    \"limits\": {\n      \"maxBytes\": 24576,\n      \"maxNodes\": 40,\n      \"maxDepth\": 4,\n      \"maxChildren\": 12,\n      \"maxText\": 240\n    },\n    \"allowedLinks\": [\n      \"/\",\n      \"/case-studies\",\n      \"/workflow\",\n      \"/design-system\",\n      \"/design-system/foundations\",\n      \"/design-system/components\",\n      \"/design-system/patterns\",\n      \"/design-system/quality\",\n      \"/about\"\n    ],\n    \"nodes\": {\n      \"Container\": {\n        \"children\": [\n          \"Card\",\n          \"Text\",\n          \"Status\"\n        ],\n        \"props\": {}\n      },\n      \"Card\": {\n        \"children\": [\n          \"Text\",\n          \"Status\",\n          \"Button\",\n          \"Link\",\n          \"Textarea\",\n          \"Select\"\n        ],\n        \"props\": {\n          \"variant\": {\n            \"enum\": [\n              \"default\",\n              \"flat\"\n            ]\n          }\n        }\n      },\n      \"Text\": {\n        \"props\": {\n          \"text\": {\n            \"type\": \"string\",\n            \"required\": true\n          },\n          \"variant\": {\n            \"enum\": [\n              \"label\",\n              \"body\",\n              \"heading\",\n              \"display\"\n            ]\n          },\n          \"as\": {\n            \"enum\": [\n              \"p\",\n              \"span\",\n              \"h3\",\n              \"h4\"\n            ]\n          },\n          \"tone\": {\n            \"enum\": [\n              \"primary\",\n              \"secondary\",\n              \"accent\"\n            ]\n          }\n        }\n      },\n      \"Status\": {\n        \"props\": {\n          \"text\": {\n            \"type\": \"string\",\n            \"required\": true\n          },\n          \"variant\": {\n            \"enum\": [\n              \"neutral\",\n              \"positive\",\n              \"attention\"\n            ]\n          }\n        }\n      },\n      \"Button\": {\n        \"props\": {\n          \"text\": {\n            \"type\": \"string\",\n            \"required\": true\n          },\n          \"variant\": {\n            \"enum\": [\n              \"primary\",\n              \"secondary\",\n              \"quiet\"\n            ]\n          },\n          \"size\": {\n            \"enum\": [\n              \"sm\",\n              \"md\",\n              \"lg\"\n            ]\n          },\n          \"disabled\": {\n            \"type\": \"boolean\"\n          }\n        }\n      },\n      \"Link\": {\n        \"props\": {\n          \"text\": {\n            \"type\": \"string\",\n            \"required\": true\n          },\n          \"href\": {\n            \"type\": \"link\",\n            \"required\": true\n          },\n          \"variant\": {\n            \"enum\": [\n              \"primary\",\n              \"secondary\",\n              \"quiet\",\n              \"text\"\n            ]\n          },\n          \"size\": {\n            \"enum\": [\n              \"sm\",\n              \"md\",\n              \"lg\"\n            ]\n          }\n        }\n      },\n      \"Textarea\": {\n        \"props\": {\n          \"label\": {\n            \"type\": \"string\",\n            \"required\": true\n          },\n          \"placeholder\": {\n            \"type\": \"string\"\n          },\n          \"rows\": {\n            \"type\": \"integer\",\n            \"min\": 2,\n            \"max\": 6\n          }\n        }\n      },\n      \"Select\": {\n        \"props\": {\n          \"label\": {\n            \"type\": \"string\",\n            \"required\": true\n          },\n          \"options\": {\n            \"type\": \"options\",\n            \"required\": true\n          }\n        }\n      }\n    }\n  }\n}"
+            }
+          ],
+          "isError": false
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 4,
+        "method": "tools/call",
+        "params": {
+          "name": "validate_composition",
+          "arguments": {
+            "document": {
+              "schemaVersion": 1,
+              "root": {
+                "component": "Container",
+                "props": {},
+                "children": [
+                  {
+                    "component": "Text",
+                    "props": {
+                      "text": "Integration review",
+                      "as": "h3",
+                      "variant": "heading"
+                    }
+                  },
+                  {
+                    "component": "Card",
+                    "props": {},
+                    "children": [
+                      {
+                        "component": "Status",
+                        "props": {
+                          "text": "Evidence incomplete",
+                          "variant": "attention"
+                        }
+                      },
+                      {
+                        "component": "Text",
+                        "props": {
+                          "text": "A sample team has no recent token usage report.",
+                          "tone": "secondary"
+                        }
+                      },
+                      {
+                        "component": "Textarea",
+                        "props": {
+                          "placeholder": "Describe a follow-up",
+                          "rows": 3
+                        }
+                      },
+                      {
+                        "component": "Button",
+                        "props": {
+                          "text": "Request human review",
+                          "variant": "warning"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 4,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"ok\": false,\n  \"nodeCount\": 7,\n  \"issues\": [\n    {\n      \"path\": \"$.root.children[1].children[2].props.label\",\n      \"code\": \"required\",\n      \"message\": \"Provide a value.\"\n    },\n    {\n      \"path\": \"$.root.children[1].children[3].props.variant\",\n      \"code\": \"enum\",\n      \"message\": \"Choose one of: primary, secondary, quiet.\"\n    }\n  ]\n}"
+            }
+          ],
+          "isError": false
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 5,
+        "method": "tools/call",
+        "params": {
+          "name": "validate_composition",
+          "arguments": {
+            "document": {
+              "schemaVersion": 1,
+              "root": {
+                "component": "Container",
+                "props": {},
+                "children": [
+                  {
+                    "component": "Text",
+                    "props": {
+                      "text": "Integration review",
+                      "as": "h3",
+                      "variant": "heading"
+                    }
+                  },
+                  {
+                    "component": "Card",
+                    "props": {},
+                    "children": [
+                      {
+                        "component": "Status",
+                        "props": {
+                          "text": "Evidence incomplete",
+                          "variant": "attention"
+                        }
+                      },
+                      {
+                        "component": "Text",
+                        "props": {
+                          "text": "A sample team has no recent token usage report.",
+                          "tone": "secondary"
+                        }
+                      },
+                      {
+                        "component": "Textarea",
+                        "props": {
+                          "placeholder": "Describe a follow-up",
+                          "rows": 3,
+                          "label": "Review notes"
+                        }
+                      },
+                      {
+                        "component": "Button",
+                        "props": {
+                          "text": "Request human review",
+                          "variant": "primary"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 5,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"ok\": true,\n  \"document\": {\n    \"schemaVersion\": 1,\n    \"root\": {\n      \"component\": \"Container\",\n      \"props\": {},\n      \"children\": [\n        {\n          \"component\": \"Text\",\n          \"props\": {\n            \"text\": \"Integration review\",\n            \"as\": \"h3\",\n            \"variant\": \"heading\"\n          }\n        },\n        {\n          \"component\": \"Card\",\n          \"props\": {},\n          \"children\": [\n            {\n              \"component\": \"Status\",\n              \"props\": {\n                \"text\": \"Evidence incomplete\",\n                \"variant\": \"attention\"\n              }\n            },\n            {\n              \"component\": \"Text\",\n              \"props\": {\n                \"text\": \"A sample team has no recent token usage report.\",\n                \"tone\": \"secondary\"\n              }\n            },\n            {\n              \"component\": \"Textarea\",\n              \"props\": {\n                \"placeholder\": \"Describe a follow-up\",\n                \"rows\": 3,\n                \"label\": \"Review notes\"\n              }\n            },\n            {\n              \"component\": \"Button\",\n              \"props\": {\n                \"text\": \"Request human review\",\n                \"variant\": \"primary\"\n              }\n            }\n          ]\n        }\n      ]\n    }\n  },\n  \"nodeCount\": 7,\n  \"issues\": []\n}"
+            }
+          ],
+          "isError": false
+        }
+      }
+    }
+  ]
+}

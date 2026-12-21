@@ -1,0 +1,741 @@
+{
+  "schemaVersion": 1,
+  "recordedDate": "2026-12-21",
+  "client": "Codex CLI 0.179.0-alpha.5.1 (bundled with ChatGPT desktop)",
+  "model": "gpt-5.6-sol",
+  "baseCommit": "59cb71510c3c1bb6c4d28bc01b4b589e1c7faaf6",
+  "manifestSha256": "7b1611c3a71b186352974a37b0bcac500c5d8a43d120420bc21291a9467590d3",
+  "prompt": "You are running an actual NextStage MCP interoperability test. Use only the nextstage MCP tools; do not read any other files or call shell tools, browse, write, or modify anything. Call get_design_context, list_components, get_component_contract for Button, and get_tokens for Tokyo. Then design a small UI card for a fictional volunteer scheduling app: show that the weekly roster needs review, explain that one fictional shift is unassigned, provide a labelled review note and a local human-review action. Use a bounded JSON composition. Submit your first complete proposal to validate_composition; if rejected, correct only actual errors and validate again. Separately send a clearly labelled intentionally invalid object with an invented component to validate_composition for protocol rejection testing. Return the first proposal and accepted final JSON, with validation outcome and manifest SHA-256. Do not deliberately place an error in your actual first proposal.",
+  "method": "A fresh model-driven Codex MCP session used the local read-only adapter via an ephemeral invocation. The task used a fictional volunteer roster. The actual first proposal failed with three issues, the second failed with one issue, and the third passed with seven nodes. The final invented-component probe was deliberately requested as a separate negative test.",
+  "proposalTraceIndices": [
+    4,
+    5,
+    6
+  ],
+  "negativeProbeTraceIndex": 7,
+  "trace": [
+    {
+      "tool": "list_components",
+      "arguments": {},
+      "result": [
+        {
+          "id": "Button",
+          "intent": "Trigger an action on the current page.",
+          "variants": [
+            "primary",
+            "secondary",
+            "quiet"
+          ],
+          "sizes": [
+            "sm",
+            "md",
+            "lg"
+          ]
+        },
+        {
+          "id": "Link",
+          "intent": "Navigate to a destination.",
+          "variants": [
+            "primary",
+            "secondary",
+            "quiet",
+            "text"
+          ],
+          "sizes": [
+            "sm",
+            "md",
+            "lg"
+          ]
+        },
+        {
+          "id": "Card",
+          "intent": "Group related information into a readable surface.",
+          "variants": [
+            "default",
+            "flat"
+          ],
+          "sizes": []
+        },
+        {
+          "id": "Status",
+          "intent": "Communicate a named semantic state.",
+          "variants": [
+            "neutral",
+            "positive",
+            "attention"
+          ],
+          "sizes": []
+        },
+        {
+          "id": "Textarea",
+          "intent": "Collect multiline text.",
+          "variants": [],
+          "sizes": []
+        },
+        {
+          "id": "Text",
+          "intent": "Express typographic hierarchy with a semantic HTML element.",
+          "variants": [
+            "label",
+            "body",
+            "heading",
+            "display"
+          ],
+          "sizes": []
+        },
+        {
+          "id": "Container",
+          "intent": "Constrain content width and provide consistent page gutters.",
+          "variants": [],
+          "sizes": []
+        },
+        {
+          "id": "Select",
+          "intent": "Choose one option from a finite set.",
+          "variants": [],
+          "sizes": []
+        }
+      ]
+    },
+    {
+      "tool": "get_tokens",
+      "arguments": {
+        "theme": "tokyo"
+      },
+      "result": {
+        "theme": "tokyo",
+        "palette": {
+          "forest": "#163C35",
+          "cedar": "#38705C",
+          "moss": "#92AF99",
+          "coastal-mist": "#78AFBF",
+          "mountain-slate": "#405E77",
+          "stone": "#D5D6CC",
+          "copper": "#C48A54",
+          "fog-paper": "#F6F7F3",
+          "white": "#FFFFFF",
+          "deep-forest": "#102923",
+          "editorial-paper": "#F7F5F0",
+          "editorial-panel": "#FFFDF8",
+          "editorial-ink": "#171511",
+          "editorial-muted": "#665F55",
+          "editorial-clay": "#9D3F2F",
+          "editorial-dark": "#11100E",
+          "editorial-dark-panel": "#191713",
+          "editorial-light-text": "#F2EEE7",
+          "editorial-dark-muted": "#B8AFA2",
+          "editorial-copper": "#E09368",
+          "editorial-border": "#D8D0C5",
+          "tokyo-ai-indigo": "#243A6B",
+          "tokyo-shu-vermilion": "#D94C3F",
+          "tokyo-sakura": "#E8A6B1",
+          "tokyo-washi": "#F2E7D4",
+          "tokyo-matcha": "#73865B",
+          "tokyo-asagi": "#3AAAB6",
+          "tokyo-sumi": "#292B33",
+          "tokyo-deep-vermilion": "#A52F27",
+          "tokyo-midnight": "#171E32",
+          "tokyo-washi-shadow": "#CFC0A7"
+        },
+        "mappings": {
+          "light": {
+            "surface.canvas": "tokyo-washi",
+            "surface.panel": "white",
+            "text.primary": "tokyo-sumi",
+            "text.secondary": "tokyo-ai-indigo",
+            "action.primary.background": "tokyo-deep-vermilion",
+            "action.primary.foreground": "white",
+            "action.primary.hover": "tokyo-ai-indigo",
+            "action.secondary.foreground": "tokyo-ai-indigo",
+            "focus.ring": "tokyo-shu-vermilion",
+            "border.subtle": "tokyo-washi-shadow",
+            "border.control": "tokyo-matcha",
+            "accent.warm": "tokyo-shu-vermilion",
+            "status.neutral.background": "tokyo-washi-shadow",
+            "status.neutral.foreground": "tokyo-sumi",
+            "status.positive.background": "tokyo-asagi",
+            "status.positive.foreground": "tokyo-sumi",
+            "status.attention.background": "tokyo-sakura",
+            "status.attention.foreground": "tokyo-sumi"
+          },
+          "dark": {
+            "surface.canvas": "tokyo-midnight",
+            "surface.panel": "tokyo-sumi",
+            "text.primary": "tokyo-washi",
+            "text.secondary": "tokyo-sakura",
+            "action.primary.background": "tokyo-sakura",
+            "action.primary.foreground": "tokyo-sumi",
+            "action.primary.hover": "tokyo-asagi",
+            "action.secondary.foreground": "tokyo-asagi",
+            "focus.ring": "tokyo-asagi",
+            "border.subtle": "tokyo-ai-indigo",
+            "border.control": "tokyo-matcha",
+            "accent.warm": "tokyo-shu-vermilion",
+            "status.neutral.background": "tokyo-washi",
+            "status.neutral.foreground": "tokyo-sumi",
+            "status.positive.background": "tokyo-asagi",
+            "status.positive.foreground": "tokyo-sumi",
+            "status.attention.background": "tokyo-sakura",
+            "status.attention.foreground": "tokyo-sumi"
+          }
+        }
+      }
+    },
+    {
+      "tool": "get_design_context",
+      "arguments": {},
+      "result": {
+        "manifestSha256": "7b1611c3a71b186352974a37b0bcac500c5d8a43d120420bc21291a9467590d3",
+        "schemaVersion": 1,
+        "themes": [
+          "vancouver",
+          "editorial",
+          "tokyo"
+        ],
+        "composition": {
+          "schemaVersion": 1,
+          "root": "Container",
+          "limits": {
+            "maxBytes": 24576,
+            "maxNodes": 40,
+            "maxDepth": 4,
+            "maxChildren": 12,
+            "maxText": 240
+          },
+          "allowedLinks": [
+            "/",
+            "/case-studies",
+            "/workflow",
+            "/design-system",
+            "/design-system/foundations",
+            "/design-system/components",
+            "/design-system/patterns",
+            "/design-system/quality",
+            "/about"
+          ],
+          "nodes": {
+            "Container": {
+              "children": [
+                "Card",
+                "Text",
+                "Status"
+              ],
+              "props": {}
+            },
+            "Card": {
+              "children": [
+                "Text",
+                "Status",
+                "Button",
+                "Link",
+                "Textarea",
+                "Select"
+              ],
+              "props": {
+                "variant": {
+                  "enum": [
+                    "default",
+                    "flat"
+                  ]
+                }
+              }
+            },
+            "Text": {
+              "props": {
+                "text": {
+                  "type": "string",
+                  "required": true
+                },
+                "variant": {
+                  "enum": [
+                    "label",
+                    "body",
+                    "heading",
+                    "display"
+                  ]
+                },
+                "as": {
+                  "enum": [
+                    "p",
+                    "span",
+                    "h3",
+                    "h4"
+                  ]
+                },
+                "tone": {
+                  "enum": [
+                    "primary",
+                    "secondary",
+                    "accent"
+                  ]
+                }
+              }
+            },
+            "Status": {
+              "props": {
+                "text": {
+                  "type": "string",
+                  "required": true
+                },
+                "variant": {
+                  "enum": [
+                    "neutral",
+                    "positive",
+                    "attention"
+                  ]
+                }
+              }
+            },
+            "Button": {
+              "props": {
+                "text": {
+                  "type": "string",
+                  "required": true
+                },
+                "variant": {
+                  "enum": [
+                    "primary",
+                    "secondary",
+                    "quiet"
+                  ]
+                },
+                "size": {
+                  "enum": [
+                    "sm",
+                    "md",
+                    "lg"
+                  ]
+                },
+                "disabled": {
+                  "type": "boolean"
+                }
+              }
+            },
+            "Link": {
+              "props": {
+                "text": {
+                  "type": "string",
+                  "required": true
+                },
+                "href": {
+                  "type": "link",
+                  "required": true
+                },
+                "variant": {
+                  "enum": [
+                    "primary",
+                    "secondary",
+                    "quiet",
+                    "text"
+                  ]
+                },
+                "size": {
+                  "enum": [
+                    "sm",
+                    "md",
+                    "lg"
+                  ]
+                }
+              }
+            },
+            "Textarea": {
+              "props": {
+                "label": {
+                  "type": "string",
+                  "required": true
+                },
+                "placeholder": {
+                  "type": "string"
+                },
+                "rows": {
+                  "type": "integer",
+                  "min": 2,
+                  "max": 6
+                }
+              }
+            },
+            "Select": {
+              "props": {
+                "label": {
+                  "type": "string",
+                  "required": true
+                },
+                "options": {
+                  "type": "options",
+                  "required": true
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "tool": "get_component_contract",
+      "arguments": {
+        "id": "Button"
+      },
+      "result": {
+        "component": {
+          "id": "Button",
+          "intent": "Trigger an action on the current page.",
+          "variants": [
+            "primary",
+            "secondary",
+            "quiet"
+          ],
+          "sizes": [
+            "sm",
+            "md",
+            "lg"
+          ],
+          "semantics": "Native button. Use a visible label; icon-only actions need an accessible name. Navigation uses Link.",
+          "tokenRoles": [
+            "action.primary.background",
+            "action.primary.foreground",
+            "action.secondary.foreground",
+            "focus.ring"
+          ],
+          "example": "<Button variant=\"primary\" size=\"md\">Save changes</Button>"
+        },
+        "composition": {
+          "props": {
+            "text": {
+              "type": "string",
+              "required": true
+            },
+            "variant": {
+              "enum": [
+                "primary",
+                "secondary",
+                "quiet"
+              ]
+            },
+            "size": {
+              "enum": [
+                "sm",
+                "md",
+                "lg"
+              ]
+            },
+            "disabled": {
+              "type": "boolean"
+            }
+          }
+        }
+      }
+    },
+    {
+      "tool": "validate_composition",
+      "arguments": {
+        "document": {
+          "schemaVersion": 1,
+          "theme": "tokyo",
+          "root": {
+            "type": "Container",
+            "children": [
+              {
+                "type": "Card",
+                "props": {
+                  "variant": "default"
+                },
+                "children": [
+                  {
+                    "type": "Status",
+                    "props": {
+                      "text": "Review needed",
+                      "variant": "attention"
+                    }
+                  },
+                  {
+                    "type": "Text",
+                    "props": {
+                      "text": "Weekly roster needs review",
+                      "variant": "heading",
+                      "as": "h3",
+                      "tone": "primary"
+                    }
+                  },
+                  {
+                    "type": "Text",
+                    "props": {
+                      "text": "The Tuesday 6:00–8:00 PM welcome-desk shift is unassigned.",
+                      "variant": "body",
+                      "as": "p",
+                      "tone": "secondary"
+                    }
+                  },
+                  {
+                    "type": "Textarea",
+                    "props": {
+                      "label": "Review note",
+                      "placeholder": "Add context for the volunteer coordinator",
+                      "rows": 3
+                    }
+                  },
+                  {
+                    "type": "Button",
+                    "props": {
+                      "text": "Review roster",
+                      "variant": "primary",
+                      "size": "md"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "result": {
+        "ok": false,
+        "nodeCount": 1,
+        "issues": [
+          {
+            "path": "$.theme",
+            "code": "unknown-key",
+            "message": "Only schemaVersion and root are allowed."
+          },
+          {
+            "path": "$.root.type",
+            "code": "unknown-key",
+            "message": "Only component, props and children are allowed."
+          },
+          {
+            "path": "$.root.component",
+            "code": "unknown-component",
+            "message": "Choose a registered component."
+          }
+        ]
+      }
+    },
+    {
+      "tool": "validate_composition",
+      "arguments": {
+        "document": {
+          "schemaVersion": 1,
+          "root": {
+            "component": "Container",
+            "children": [
+              {
+                "component": "Card",
+                "props": {
+                  "variant": "default"
+                },
+                "children": [
+                  {
+                    "component": "Status",
+                    "props": {
+                      "text": "Review needed",
+                      "variant": "attention"
+                    }
+                  },
+                  {
+                    "component": "Text",
+                    "props": {
+                      "text": "Weekly roster needs review",
+                      "variant": "heading",
+                      "as": "h3",
+                      "tone": "primary"
+                    }
+                  },
+                  {
+                    "component": "Text",
+                    "props": {
+                      "text": "The Tuesday 6:00–8:00 PM welcome-desk shift is unassigned.",
+                      "variant": "body",
+                      "as": "p",
+                      "tone": "secondary"
+                    }
+                  },
+                  {
+                    "component": "Textarea",
+                    "props": {
+                      "label": "Review note",
+                      "placeholder": "Add context for the volunteer coordinator",
+                      "rows": 3
+                    }
+                  },
+                  {
+                    "component": "Button",
+                    "props": {
+                      "text": "Review roster",
+                      "variant": "primary",
+                      "size": "md"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "result": {
+        "ok": false,
+        "nodeCount": 7,
+        "issues": [
+          {
+            "path": "$.root.props",
+            "code": "shape",
+            "message": "Props must be an object."
+          }
+        ]
+      }
+    },
+    {
+      "tool": "validate_composition",
+      "arguments": {
+        "document": {
+          "schemaVersion": 1,
+          "root": {
+            "component": "Container",
+            "children": [
+              {
+                "component": "Card",
+                "props": {
+                  "variant": "default"
+                },
+                "children": [
+                  {
+                    "component": "Status",
+                    "props": {
+                      "text": "Review needed",
+                      "variant": "attention"
+                    }
+                  },
+                  {
+                    "component": "Text",
+                    "props": {
+                      "text": "Weekly roster needs review",
+                      "variant": "heading",
+                      "as": "h3",
+                      "tone": "primary"
+                    }
+                  },
+                  {
+                    "component": "Text",
+                    "props": {
+                      "text": "The Tuesday 6:00–8:00 PM welcome-desk shift is unassigned.",
+                      "variant": "body",
+                      "as": "p",
+                      "tone": "secondary"
+                    }
+                  },
+                  {
+                    "component": "Textarea",
+                    "props": {
+                      "label": "Review note",
+                      "placeholder": "Add context for the volunteer coordinator",
+                      "rows": 3
+                    }
+                  },
+                  {
+                    "component": "Button",
+                    "props": {
+                      "text": "Review roster",
+                      "variant": "primary",
+                      "size": "md"
+                    }
+                  }
+                ]
+              }
+            ],
+            "props": {}
+          }
+        }
+      },
+      "result": {
+        "ok": true,
+        "document": {
+          "schemaVersion": 1,
+          "root": {
+            "component": "Container",
+            "children": [
+              {
+                "component": "Card",
+                "props": {
+                  "variant": "default"
+                },
+                "children": [
+                  {
+                    "component": "Status",
+                    "props": {
+                      "text": "Review needed",
+                      "variant": "attention"
+                    }
+                  },
+                  {
+                    "component": "Text",
+                    "props": {
+                      "text": "Weekly roster needs review",
+                      "variant": "heading",
+                      "as": "h3",
+                      "tone": "primary"
+                    }
+                  },
+                  {
+                    "component": "Text",
+                    "props": {
+                      "text": "The Tuesday 6:00–8:00 PM welcome-desk shift is unassigned.",
+                      "variant": "body",
+                      "as": "p",
+                      "tone": "secondary"
+                    }
+                  },
+                  {
+                    "component": "Textarea",
+                    "props": {
+                      "label": "Review note",
+                      "placeholder": "Add context for the volunteer coordinator",
+                      "rows": 3
+                    }
+                  },
+                  {
+                    "component": "Button",
+                    "props": {
+                      "text": "Review roster",
+                      "variant": "primary",
+                      "size": "md"
+                    }
+                  }
+                ]
+              }
+            ],
+            "props": {}
+          }
+        },
+        "nodeCount": 7,
+        "issues": []
+      }
+    },
+    {
+      "tool": "validate_composition",
+      "arguments": {
+        "document": {
+          "schemaVersion": 1,
+          "root": {
+            "component": "InventedVolunteerWidget",
+            "props": {},
+            "children": []
+          }
+        }
+      },
+      "result": {
+        "ok": false,
+        "nodeCount": 1,
+        "issues": [
+          {
+            "path": "$.root.component",
+            "code": "unknown-component",
+            "message": "Choose a registered component."
+          }
+        ]
+      }
+    }
+  ],
+  "limitations": [
+    "Trace contains completed MCP tool calls from the Codex client event stream, with JSON results parsed for readability.",
+    "The task is synthetic and demonstrates one supervised run, with no measured productivity or general model accuracy claim.",
+    "The model was used in a local Codex development session. The public lab has no model endpoint."
+  ]
+}

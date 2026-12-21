@@ -10,6 +10,7 @@ export default function DesignSystemLayout({children}:{children:ReactNode}) {
         <Link href="/design-system/components">Components</Link>
         <Link href="/design-system/patterns">Patterns</Link>
         <Link href="/design-system/quality">Quality</Link>
+        <Link href="/design-system/lab">AI Lab</Link>
         <Link href="/nextstage/manifest.json" download>JSON manifest ↓</Link>
       </nav>
     </Container>

@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "root": {
+    "component": "Container",
+    "props": {},
+    "children": [
+      {"component":"Text","props":{"text":"Product UI health","variant":"heading","as":"h3"}},
+      {"component":"Card","props":{},"children":[
+        {"component":"Status","props":{"text":"Needs review","variant":"attention"}},
+        {"component":"Text","props":{"text":"Sample finding: keyboard focus needs manual verification.","tone":"secondary"}},
+        {"component":"Text","props":{"text":"Recommended action: review the keyboard path with the product team."}},
+        {"component":"Select","props":{"label":"Review priority","options":["Normal","High"]}},
+        {"component":"Textarea","props":{"label":"Review notes","placeholder":"Record a proposed next step","rows":3}},
+        {"component":"Button","props":{"text":"Mark for review","variant":"primary"}},
+        {"component":"Link","props":{"text":"Explore UI health practice","href":"/workflow","variant":"text"}}
+      ]}
+    ]
+  }
+}

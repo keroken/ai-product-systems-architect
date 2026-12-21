@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "root": {
+    "component": "Container",
+    "props": {},
+    "children": [
+      {
+        "component": "Text",
+        "props": {
+          "text": "Integration review",
+          "as": "h3",
+          "variant": "heading"
+        }
+      },
+      {
+        "component": "Card",
+        "props": {},
+        "children": [
+          {
+            "component": "Status",
+            "props": {
+              "text": "Evidence incomplete",
+              "variant": "attention"
+            }
+          },
+          {
+            "component": "Text",
+            "props": {
+              "text": "A sample team has no recent token usage report.",
+              "tone": "secondary"
+            }
+          },
+          {
+            "component": "Textarea",
+            "props": {
+              "placeholder": "Describe a follow-up",
+              "rows": 3,
+              "label": "Review notes"
+            }
+          },
+          {
+            "component": "Button",
+            "props": {
+              "text": "Request human review",
+              "variant": "primary"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
