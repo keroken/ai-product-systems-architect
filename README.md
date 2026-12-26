@@ -110,6 +110,14 @@ python tests/browser_quality.py
 
 CI uploads screenshots and a JSON report. Screenshot comparison is enabled per file only after a matching baseline has been approved and committed in `tests/visual-baselines`. Capturing a screenshot does not establish a visual regression pass.
 
+To review failed comparisons from a completed GitHub Actions run, use the GitHub CLI (`gh`) while authenticated in this repository:
+
+```bash
+pnpm visual:baseline:update --run <workflow-run-id>
+```
+
+This downloads the `nextstage-quality` artifact and stages only failed screenshots in the ignored `test-results/nextstage-baseline-review/<workflow-run-id>/` directory. Review those CI captures first. After approving the visual changes, rerun with `--apply` to replace only the failed baseline files. Baseline-pending screenshots are never added by this command.
+
 ## NextStage — Phase 3C
 
 `/design-system/lab` provides an editable JSON composition, validation feedback and a preview using the production registry. It includes a deterministic local MCP protocol replay with a deliberately seeded failure and a corrected assistant-authored proposal, plus a separately recorded real Codex MCP session with two observed correction steps. All examples are synthetic, and the editor runs locally in the browser.
@@ -134,3 +142,18 @@ pnpm ds:figma:check
 ```
 
 See [Phase 3D interoperability](docs/design-system/phase3d.md) for the Figma mapping, reproducible export, validation evidence and limitations.
+
+The [approved Phase 4 plan](docs/design-system/phase4-plan.md) covers the NextStage personal-project case study, controlled AI agent evaluation, and verification criteria. See the [evidence ledger](docs/design-system/phase4/evidence-ledger.md) and frozen [task protocol](docs/design-system/phase4/protocol.json). The implementation is currently under local review.
+
+### Phase 4 evaluation evidence
+
+The local NextStage case study is available at `/case-studies/nextstage`. The controlled study used 36 counted sessions (18 matched pairs) and a separate four-session pilot. The [sanitized report](public/nextstage/evidence/phase4-evaluation.json) contains observed counts, task-level outcomes, timing, usage and browser verification. The evaluation relies on contract and browser measurements without a separate subjective scoring step.
+
+The original experimental traces are kept in ignored `test-results/nextstage-phase4/`. With those local records available, run:
+
+```sh
+pnpm ds:evaluate:report
+node scripts/phase4-report.mjs --check
+```
+
+Both commands read existing results and perform no new model inference. See the [evidence ledger](docs/design-system/phase4/evidence-ledger.md) for the interpretation, reproducibility and reviewer workflow.

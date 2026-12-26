@@ -1,6 +1,6 @@
 # NextStage Phase 3D — Figma interoperability
 
-**Status:** Phase 3D merged and deployed at `4a095ca`; owner approved the twelve new visual baselines for a separate follow-up PR. Baseline CI verification and merge pending. The merged Phase 3C baseline is `a86f045` and its [main CI run](https://github.com/keroken/ai-product-systems-architect/actions/runs/50724275742) passed.
+**Status:** Phase 3D merged and deployed at `4a095ca`; all 60 visual baselines verified and merged at `9274f68`. The [final main CI run](https://github.com/keroken/ai-product-systems-architect/actions/runs/50734098304) passed 1,244 checks with 60 byte-identical comparisons. [Phase 4 plan](phase4-plan.md) is approved and in local implementation.
 
 ## Proposed scope
 

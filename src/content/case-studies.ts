@@ -190,6 +190,34 @@ export const caseStudies: CaseStudy[] = [
   },
 ];
 
+export const nextStageCaseStudy: CaseStudy = {
+  slug: "nextstage",
+  title: "NextStage — Designing a Verifiable AI-Native UI Platform",
+  context: "Personal project · Design systems & AI-native developer experience",
+  organization: "NextStage (personal project)",
+  period: "December 2026",
+  summary: "Building a shared UI foundation that connects design intent, React components, bounded AI composition, and human review through versioned contracts and verifiable evidence.",
+  contribution: "I defined the design-system direction, theme architecture, evidence standards, Figma interoperability approach, and human review gates. I used Codex to assist with implementation and verification, and reviewed the resulting platform and release evidence.",
+  challenge: "A UI platform must support designers, engineers, and AI clients. An agent can produce a plausible interface while violating a component contract, accessibility expectation, or interaction boundary. NextStage explores how a single source of design intent can make these decisions inspectable.",
+  approach: [
+    { title: "Share the foundation", description: "Generate semantic token mappings and a machine-readable manifest from repository-owned design sources. Use the same React registry in the portfolio, gallery, and composition renderer." },
+    { title: "Bound agent composition", description: "Expose design context through a read-only local MCP adapter. Validate JSON against a versioned allowlist before rendering, with actionable issues for corrective attempts." },
+    { title: "Verify with evidence", description: "Trace design-to-code specimens, test theme and appearance combinations, record observed agent attempts, and require human review before release." },
+  ],
+  evidence: [
+    { value: "8", label: "shared registered primitives" },
+    { value: "6", label: "theme and appearance combinations" },
+    { value: "168", label: "Figma variable definitions verified by readback" },
+    { value: "1,244", label: "checks passed in the Phase 3D main CI run" },
+  ],
+  outcome: "NextStage supports the live portfolio and its component gallery, an interactive composition lab, a read-only agent context adapter, and a verified Figma specimen workflow. These are documented personal-project engineering outcomes. The controlled agent study examines contract validity and task completion on synthetic briefs.",
+  reflection: "The strongest platform boundary is one the designer, developer, agent, and reviewer can inspect together. A contract makes constraints explicit, while task intent, visual judgment, and the final decision remain human responsibilities.",
+  tags: ["React", "TypeScript", "Design tokens", "AI composition", "MCP", "Figma", "Quality engineering"],
+  confidentiality: "NextStage is my original personal project. Demonstration scenarios and evaluation tasks use synthetic data; the counts describe this repository and its own verification.",
+};
+
+export const allCaseStudies = [...caseStudies, nextStageCaseStudy];
+
 export function getCaseStudy(slug: string) {
-  return caseStudies.find((study) => study.slug === slug);
+  return allCaseStudies.find((study) => study.slug === slug);
 }

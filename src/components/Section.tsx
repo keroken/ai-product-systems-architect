@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { Container, Text } from "@/design-system/components";
 
 type SectionProps = {
+  id?: string;
   eyebrow?: string;
   title?: string;
   description?: string;
@@ -9,9 +10,9 @@ type SectionProps = {
   className?: string;
 };
 
-export function Section({ eyebrow, title, description, children, className = "" }: SectionProps) {
+export function Section({ id, eyebrow, title, description, children, className = "" }: SectionProps) {
   return (
-    <section className={`w-full ${className}`}>
+    <section id={id} className={`w-full ${className}`}>
       <Container className="py-16 sm:py-20">
         {(eyebrow || title || description) && (
           <div className="mb-10 grid gap-5 md:grid-cols-[0.7fr_1.3fr] md:items-end">
