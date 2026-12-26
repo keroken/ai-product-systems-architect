@@ -1,5 +1,5 @@
 "use client";
-import { useSyncExternalStore } from "react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
 import { Select } from "./components";
 import { defaultPreference, parsePreference, preferenceKey, themes, themeLabels, type Mode, type Theme } from "./preferences";
 const eventName = "nextstage:preference";
@@ -26,7 +26,27 @@ function setPreference(theme:Theme,mode:Mode) {
 }
 export function ThemeControls() {
   const {theme,mode}=parsePreference(useSyncExternalStore(subscribe,getSnapshot,getServerSnapshot));
-  return <details className="ns-theme-menu relative" onKeyDown={event=>{if(event.key==="Escape"){event.currentTarget.open=false;event.currentTarget.querySelector("summary")?.focus();}}}>
+  const menu = useRef<HTMLDetailsElement>(null);
+  useEffect(() => {
+    const closeOutside = (event: PointerEvent) => {
+      if (event.target instanceof Node && !menu.current?.contains(event.target)) {
+        menu.current?.removeAttribute("open");
+      }
+    };
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape" && menu.current?.open) {
+        menu.current.removeAttribute("open");
+        menu.current.querySelector("summary")?.focus();
+      }
+    };
+    document.addEventListener("pointerdown", closeOutside);
+    document.addEventListener("keydown", closeOnEscape);
+    return () => {
+      document.removeEventListener("pointerdown", closeOutside);
+      document.removeEventListener("keydown", closeOnEscape);
+    };
+  }, []);
+  return <details ref={menu} className="ns-theme-menu relative">
     <summary className="ns-action ns-action--secondary ns-action--sm">Appearance</summary>
     <div className="ns-theme-popover grid gap-4">
       <Select id="site-theme" label="Theme" value={theme} onChange={e=>setPreference(e.target.value as Theme,mode)}>{themes.map(id=><option key={id} value={id}>{themeLabels[id]}</option>)}</Select>
