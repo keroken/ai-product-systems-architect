@@ -10,11 +10,12 @@
     "ds:build": "node scripts/nextstage.mjs",
     "ds:check": "node scripts/nextstage.mjs --check",
     "prebuild": "pnpm ds:check",
-    "ds:test": "node --test tests/nextstage.test.mjs tests/composition.test.mjs tests/figma.test.mjs",
+    "ds:test": "node --test tests/nextstage.test.mjs tests/composition.test.mjs tests/figma.test.mjs tests/evaluation.test.mjs",
     "ds:figma": "node scripts/nextstage-figma.mjs",
     "ds:figma:check": "node scripts/nextstage-figma.mjs --check docs/design-system/phase3d/figma-variables.json",
     "ds:validate": "node scripts/nextstage-validate.mjs",
     "ds:mcp": "node scripts/nextstage-mcp.mjs",
+    "ds:evaluate:report": "node scripts/nextstage-evaluate.mjs report",
     "ds:evidence": "node scripts/record-nextstage-run.mjs --check"
   },
   "dependencies": {

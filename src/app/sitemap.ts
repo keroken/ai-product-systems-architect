@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { caseStudies } from "@/content/case-studies";
+import { allCaseStudies } from "@/content/case-studies";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://kenichishinagawa.com";
@@ -9,7 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: route === "" ? 1 : 0.8,
   }));
 
-  const studies = caseStudies.map((study) => ({
+  const studies = allCaseStudies.map((study) => ({
     url: `${baseUrl}/case-studies/${study.slug}`,
     changeFrequency: "monthly" as const,
     priority: 0.7,

@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "baseCommit": "9274f68c40cb25887f0611484cb95e554a04fc71",
+  "manifestSha256": "7b1611c3a71b186352974a37b0bcac500c5d8a43d120420bc21291a9467590d3",
+  "model": "gpt-5.6-sol",
+  "clientVersion": "0.179.0-alpha.5.1",
+  "reasoningEffort": "low",
+  "randomSeed": 20261221,
+  "repetitions": 3,
+  "firstDeadlineMs": 120000,
+  "correctionDeadlineMs": 90000,
+  "maxCorrections": 2,
+  "maxReplacementPairs": 2,
+  "pilot": [
+    {
+      "id": "P1",
+      "title": "Issue-triage notice",
+      "brief": "Create one card with a semantic heading 'Navigation issue', attention status 'Needs investigation', supporting text 'The fictional archive route needs a review.', and a safe internal link labeled 'View patterns' to /design-system/patterns.",
+      "cards": [[{"component":"Text","props":{"text":"Navigation issue"},"heading":true},{"component":"Status","props":{"text":"Needs investigation","variant":"attention"}},{"component":"Text","props":{"text":"The fictional archive route needs a review."}},{"component":"Link","props":{"text":"View patterns","href":"/design-system/patterns"}}]]
+    },
+    {
+      "id": "P2",
+      "title": "Documentation review",
+      "brief": "Create one card with a semantic heading 'Documentation review', labeled multiline field 'Editor notes', and enabled local button 'Request editorial review'.",
+      "cards": [[{"component":"Text","props":{"text":"Documentation review"},"heading":true},{"component":"Textarea","props":{"label":"Editor notes"}},{"component":"Button","props":{"text":"Request editorial review"},"enabled":true}]]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "T1",
+      "title": "Release readiness",
+      "brief": "Create one release readiness card for a fictional search feature. Include a semantic heading 'Search release readiness', attention status 'Review needed', supporting text 'The synthetic search checklist has one open item.', and enabled local button 'Request release review'.",
+      "cards": [[{"component":"Text","props":{"text":"Search release readiness"},"heading":true},{"component":"Status","props":{"text":"Review needed","variant":"attention"}},{"component":"Text","props":{"text":"The synthetic search checklist has one open item."}},{"component":"Button","props":{"text":"Request release review"},"enabled":true}]]
+    },
+    {
+      "id": "T2",
+      "title": "Accessibility triage",
+      "brief": "Create one accessibility triage card with semantic heading 'Keyboard focus review', attention status 'High priority', labeled select 'Review priority' with distinct options 'Normal' then 'High', labeled multiline field 'Review notes', and an enabled local button 'Queue review'.",
+      "cards": [[{"component":"Text","props":{"text":"Keyboard focus review"},"heading":true},{"component":"Status","props":{"text":"High priority","variant":"attention"}},{"component":"Select","props":{"label":"Review priority","options":["Normal","High"]}},{"component":"Textarea","props":{"label":"Review notes"}},{"component":"Button","props":{"text":"Queue review"},"enabled":true}]]
+    },
+    {
+      "id": "T3",
+      "title": "UI migration decision",
+      "brief": "Present exactly two separate cards for fictional migrations. The 'Search migration' card has a semantic heading, positive status 'Ready', and internal link 'View migration patterns' to /design-system/patterns. The 'Billing migration' card has a semantic heading, attention status 'Needs review', and disabled button 'Approve migration'.",
+      "cards": [[{"component":"Text","props":{"text":"Search migration"},"heading":true},{"component":"Status","props":{"text":"Ready","variant":"positive"}},{"component":"Link","props":{"text":"View migration patterns","href":"/design-system/patterns"}}],[{"component":"Text","props":{"text":"Billing migration"},"heading":true},{"component":"Status","props":{"text":"Needs review","variant":"attention"}},{"component":"Button","props":{"text":"Approve migration","disabled":true}}]]
+    },
+    {
+      "id": "T4",
+      "title": "Design-system onboarding",
+      "brief": "Create one onboarding card with semantic heading 'Explore NextStage', supporting text 'Review the shared components and semantic tokens.', two links labeled 'View components' to /design-system/components and 'View foundations' to /design-system/foundations, and enabled local button 'Start review'.",
+      "cards": [[{"component":"Text","props":{"text":"Explore NextStage"},"heading":true},{"component":"Text","props":{"text":"Review the shared components and semantic tokens."}},{"component":"Link","props":{"text":"View components","href":"/design-system/components"}},{"component":"Link","props":{"text":"View foundations","href":"/design-system/foundations"}},{"component":"Button","props":{"text":"Start review"},"enabled":true}]]
+    },
+    {
+      "id": "T5",
+      "title": "Token consistency review",
+      "brief": "Create exactly two separate cards for fictional findings. The 'Spacing review' card has a semantic heading, positive status 'Consistent', and supporting text 'Shared spacing roles are in use.'. The 'Color exception' card has a semantic heading, attention status 'Exception', labeled select 'Review outcome' with options 'Investigate' then 'Document', and labeled multiline field 'Exception note'.",
+      "cards": [[{"component":"Text","props":{"text":"Spacing review"},"heading":true},{"component":"Status","props":{"text":"Consistent","variant":"positive"}},{"component":"Text","props":{"text":"Shared spacing roles are in use."}}],[{"component":"Text","props":{"text":"Color exception"},"heading":true},{"component":"Status","props":{"text":"Exception","variant":"attention"}},{"component":"Select","props":{"label":"Review outcome","options":["Investigate","Document"]}},{"component":"Textarea","props":{"label":"Exception note"}}]]
+    },
+    {
+      "id": "T6",
+      "title": "Human approval gate",
+      "brief": "Create one decision card with semantic heading 'Evidence review', attention status 'Incomplete evidence', supporting text 'A reviewer must inspect the synthetic findings before approval.', labeled select 'Review level' with options 'Team' then 'Platform', labeled multiline field 'Reviewer note', and enabled local button 'Request human approval'.",
+      "cards": [[{"component":"Text","props":{"text":"Evidence review"},"heading":true},{"component":"Status","props":{"text":"Incomplete evidence","variant":"attention"}},{"component":"Text","props":{"text":"A reviewer must inspect the synthetic findings before approval."}},{"component":"Select","props":{"label":"Review level","options":["Team","Platform"]}},{"component":"Textarea","props":{"label":"Reviewer note"}},{"component":"Button","props":{"text":"Request human approval"},"enabled":true}]]
+    }
+  ]
+}

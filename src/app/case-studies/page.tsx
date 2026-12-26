@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import { Card, Link, Text } from "@/design-system/components";
 import { CaseStudyPreview } from "@/components/CaseStudyPreview";
 import { ContactPanel } from "@/components/ContactPanel";
 import { Hero } from "@/components/Hero";
 import { Section } from "@/components/Section";
-import { caseStudies } from "@/content/case-studies";
+import { caseStudies, nextStageCaseStudy } from "@/content/case-studies";
 
 export const metadata: Metadata = {
   title: "Selected Work",
@@ -30,6 +31,13 @@ export default function CaseStudiesPage() {
             <CaseStudyPreview key={study.slug} study={study} index={index} />
           ))}
         </div>
+      </Section>
+      <Section eyebrow="Personal project" title="NextStage" description="An original design-system and AI-native developer experience project.">
+        <Card>
+          <Text as="h3" variant="heading">{nextStageCaseStudy.title}</Text>
+          <Text tone="secondary" className="mt-4 max-w-3xl">{nextStageCaseStudy.summary}</Text>
+          <div className="mt-6"><Link href="/case-studies/nextstage" variant="primary">Read NextStage case study</Link></div>
+        </Card>
       </Section>
       <ContactPanel />
     </>
