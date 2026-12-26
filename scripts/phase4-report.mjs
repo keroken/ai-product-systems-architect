@@ -62,30 +62,6 @@ for (const pair of frozen.schedule) {
 paired.completeElapsedMs = { A: stats(paired.completeElapsedMs.A), B: stats(paired.completeElapsedMs.B) };
 const browserPath = join(raw,"browser-report.json");
 const browser = existsSync(browserPath) ? load("browser-report.json") : null;
-const rubricDimensions = ["Task intent and information hierarchy", "Semantic appropriateness", "Usability of controls", "Visual consistency and readability", "Clarity of human review"];
-let humanReview = { status: "pending", rubricDimensions, scoreRange: [0, 10] };
-if (existsSync(join(raw, "human-scores.json"))) {
-  const { reviewer, scores } = load("human-scores.json");
-  if (typeof reviewer !== "string" || !reviewer.trim()) throw Error("Record the human reviewer's name.");
-  const key = load("review-key.json");
-  const reviews = key.map(entry => {
-    const dimensions = rubricDimensions.map(dimension => {
-      const value = scores[entry.reviewId + ": " + dimension];
-      if (!["0", "1", "2", 0, 1, 2].includes(value)) throw Error("Missing or invalid human score for " + entry.reviewId);
-      return Number(value);
-    });
-    const run = counted.find(run => run.id === entry.id);
-    if (!run) throw Error("Review key has unknown run");
-    return { runId: run.id, arm: run.arm, dimensions, total: dimensions.reduce((sum, value) => sum + value, 0) };
-  });
-  humanReview = {
-    status: "complete", reviewer, rubricDimensions, scoreRange: [0, 10], reviews,
-    arms: Object.fromEntries(["A","B"].map(arm => {
-      const results = reviews.filter(review => review.arm === arm);
-      return [arm, { scored: results.length, totals: stats(results.map(review => review.total)) }];
-    }))
-  };
-}
 const report = {
   schemaVersion: 1, model: protocol.model, clientVersion: protocol.clientVersion, baseCommit: protocol.baseCommit,
   manifestSha256: protocol.manifestSha256, frozen, plannedCountedSessions: 36,
@@ -118,7 +94,6 @@ const report = {
       return [arm, { uniqueDocuments: hashes.size, checks: checks.length, passed: checks.filter(check=>check.pass).length, axeChecks: checks.filter(check=>check.name==="selected axe checks").length }];
     })),
   } : null,
-  humanReview
 };
 const destination = "public/nextstage/evidence/phase4-evaluation.json";
 const serialized = JSON.stringify(report, null, 2) + "\n";

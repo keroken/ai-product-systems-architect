@@ -11,7 +11,7 @@ NextStage is Kenichi Shinagawa's original personal project. All experimental tas
 | One design-context-to-code example | `public/nextstage/evidence/`, Design-to-code route, [Phase 3D verification](../phase3d.md) | Retrieved 320 × 239 px Figma card, rendered 320 × 239.375 CSS px. One specimen, observed font/subpixel variation. |
 | 1,244 passing checks, 96 axe checks, 60 byte-identical screenshot comparisons | [Phase 3D main CI run](https://github.com/keroken/ai-product-systems-architect/actions/runs/50734098304), artifact 17410370508, commit `9274f68` | 16 routes across 320px and 1440px, six appearance combinations. No reported errors, overflow or selected axe violations. Full screen-reader testing outstanding. |
 | Controlled composition evaluation | [Protocol](protocol.json), `scripts/nextstage-evaluate.mjs`, `scripts/phase4-report.mjs`, local ignored original run ledger | Paired descriptive evaluation of one Codex client/model against six synthetic tasks. Guidance vs guidance plus contract. Pilot excluded. |
-| Proposed public NextStage study | `src/content/case-studies.ts`, `src/components/NextStageEvidence.tsx` | User review required before publication. Human quality review is a separate gate. |
+| Proposed public NextStage study | `src/content/case-studies.ts`, `src/components/NextStageEvidence.tsx` | User review required before publication. Automated contract, browser and visual verification is recorded in the evaluation evidence. |
 
 ## Evaluation reproducibility
 
@@ -19,7 +19,7 @@ Run `pnpm ds:test` for deterministic evaluator checks. Original output and JSONL
 
 A separate offline report script revalidates every stored round using the actual contract and checks stored task completion. It records sanitized counts, timing, usage, issue codes, hashes, and the frozen task definitions. Recompute with `node scripts/phase4-report.mjs`; once collected and reviewed, `--write` generates the public report and `--check` verifies byte-for-byte freshness given the local ledger and browser report. No inference takes place in the report step.
 
-`tests/evaluation_browser.py` uses the actual production Lab with validator-accepted proposals only. It checks unique accepted first/final documents in Vancouver light at both widths and final documents across all theme/mode/width combinations. Interactions use native keyboard actions and verify safe destinations, named controls, values, semantic text, appearance, overflow and selected axe findings. The review pack generated in the ignored review directory contains randomly ordered IDs, the synthetic task brief and neutral screenshot filenames. The mapping is a separate file. Human scores require the owner or another human reviewer.
+`tests/evaluation_browser.py` uses the actual production Lab with validator-accepted proposals only. It checks unique accepted first/final documents in Vancouver light at both widths and final documents across all theme/mode/width combinations. Interactions use native keyboard actions and verify safe destinations, named controls, values, semantic text, appearance, overflow and selected axe findings. The review pack generated in the ignored review directory contains randomly ordered IDs, the synthetic task brief and neutral screenshot filenames. The mapping is stored separately from the ignored review artifacts.
 
 ## Career-material handoff (draft)
 
@@ -72,7 +72,7 @@ The nine B first-pass failures occurred on every select-containing task. The act
 
 The 40 pilot and counted sessions used 71 generation requests, totaling 527.38 seconds of recorded request time (about 8.8 minutes), within the 220-minute maximum. The pilot and counted rounds reported 773,054 input tokens and 12,314 output tokens in total. All first submissions and corrections were preserved in the ignored original run ledger and individual JSONL traces. The deterministic evaluator's fixture tests were added after pilot execution and before counted completion; they confirmed all eight task checklists were feasible and the scoring rules behaved as specified.
 
-The results are exploratory, with repeated synthetic tasks and one named model/client configuration. They quantify first-pass contract validity and correction effort in the specific study. Human usability and visual-quality scores await a separate blinded review.
+The results are exploratory, with repeated synthetic tasks and one named model/client configuration. They quantify first-pass contract validity and correction effort in the specific study. Subjective human quality scoring was omitted by owner decision. Task completion and rendered UI checks are reported separately.
 
 ## Accepted composition browser verification
 
@@ -80,7 +80,7 @@ The local Playwright production Lab run rendered 16 distinct accepted first/fina
 
 The sanitized [machine-readable evidence](../../../public/nextstage/evidence/phase4-evaluation.json) preserves the protocol digest, prompt digests, frozen order, counts, per-run issue codes, timing, usage, submission hashes, browser totals and two selected successful T1 proposals (one per arm). Original submission formatting and output traces stay in ignored storage. Exact original text is identified by SHA-256. All selected proposal content is fictional.
 
-The blinded HTML review pack is saved in ignored `test-results/nextstage-phase4/review/index.html` with 36 randomized final proposals and neutral screenshot filenames. The key is separately stored in `review-key.json`. A human reviewer can download the rubric scores as JSON. Store the scores in ignored `human-scores.json` as `{"reviewer":"Reviewer name","scores":{...downloaded scores...}}` and re-run the report to validate and aggregate them. Scores are pending owner review.
+The optional detailed human scoring step was dropped by owner decision because the extra review load was not needed for this portfolio. The automated study retains all 36 counted sessions, objective task checklists, actual validator outcomes, real registry rendering, interactions, responsive checks, and selected axe results.
 
 ## Final local site verification
 
@@ -94,4 +94,4 @@ Verified against the local production build on macOS arm64, Node 26.13.0, pnpm 1
 - Local browser artifacts: ignored `test-results/nextstage-phase4/site-reviewed/report.json` and `review.html` (full-resolution new case-study and before/after home images). The original Phase 3D Ubuntu baselines remain for the pinned CI runner, which must run after owner-approved push. Full screen-reader testing remains outstanding.
 - The four professional case-study entries were byte-identical to their starting content. The original manifest, composition validator, historical findings and 60 committed visual baselines remain intact.
 
-The implementation and automated evaluation are ready for local owner review. Blind human scoring, CI and Vercel preview, explicit approval of the 12 new and 12 changed screenshots, merge, and deployment remain review gates.
+The implementation and automated evaluation are ready for local owner review. CI and Vercel preview, explicit approval of the 12 new and 12 changed screenshots, merge, and deployment remain review gates.

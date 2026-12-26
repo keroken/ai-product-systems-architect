@@ -139,7 +139,7 @@ The [approved Phase 4 plan](docs/design-system/phase4-plan.md) covers the NextSt
 
 ### Phase 4 evaluation evidence
 
-The local NextStage case study is available at `/case-studies/nextstage`. The controlled study used 36 counted sessions (18 matched pairs) and a separate four-session pilot. The [sanitized report](public/nextstage/evidence/phase4-evaluation.json) contains observed counts, task-level outcomes, timing, usage and browser verification. Blind human quality scoring is pending.
+The local NextStage case study is available at `/case-studies/nextstage`. The controlled study used 36 counted sessions (18 matched pairs) and a separate four-session pilot. The [sanitized report](public/nextstage/evidence/phase4-evaluation.json) contains observed counts, task-level outcomes, timing, usage and browser verification. The evaluation relies on contract and browser measurements without a separate subjective scoring step.
 
 The original experimental traces are kept in ignored `test-results/nextstage-phase4/`. With those local records available, run:
 

@@ -2859,19 +2859,5 @@
         "axeChecks": 18
       }
     }
-  },
-  "humanReview": {
-    "status": "pending",
-    "rubricDimensions": [
-      "Task intent and information hierarchy",
-      "Semantic appropriateness",
-      "Usability of controls",
-      "Visual consistency and readability",
-      "Clarity of human review"
-    ],
-    "scoreRange": [
-      0,
-      10
-    ]
   }
 }

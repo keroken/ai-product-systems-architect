@@ -118,29 +118,3 @@ try:
         browser.close()
 finally:
     (out / "browser-report.json").write_text(json.dumps(report, indent=2))
-
-# Only anonymous randomly ordered IDs, task briefs and composition screenshots appear in the review pack.
-review = out / "review"
-review.mkdir(exist_ok=True)
-selected = [(key, ref) for key, refs in references.items() for ref in refs if ref["phase"] == "final"]
-random.Random(protocol["randomSeed"] + 1).shuffle(selected)
-mapping = []
-import html
-parts = ['<!doctype html><html lang="en"><meta charset="utf-8"><title>NextStage blind review</title><style>body{font:16px system-ui;max-width:1000px;margin:2rem auto;padding:1rem;color:#182321}article{border-block-start:1px solid #8b928d;padding:1.5rem 0}img{max-width:100%;height:auto;border:1px solid #b8c3be}label{display:block;margin:.4rem 0}textarea{width:95%}@media print{article{break-inside:avoid}}</style><h1>NextStage composition review</h1><p>For each proposal, score five dimensions from 0 to 2 (0 = absent or major defect, 1 = partial or minor issue, 2 = meets criterion). Review the task and images. Submit individual scores and optional notes using the download button.</p><form>']
-for i, (key, ref) in enumerate(selected, 1):
-    review_id = f"R{i:02}"
-    mapping.append({"reviewId": review_id, **ref, "documentHash": key})
-    parts.append(f'<article><h2>{review_id} · {html.escape(tasks[ref["task"]]["title"])}</h2><p>{html.escape(tasks[ref["task"]]["brief"])}</p>')
-    for width in (1440, 320):
-        original = screens / f"{key}-vancouver-light-{width}.png"
-        # Copy to neutral filenames, preventing condition information in image URLs.
-        dest = review / f"{review_id}-{width}.png"
-        dest.write_bytes(original.read_bytes())
-        parts.append(f'<h3>{width}px viewport</h3><img src="{dest.name}" alt="Rendered composition {review_id} at {width}px">')
-    for dimension in ("Task intent and information hierarchy", "Semantic appropriateness", "Usability of controls", "Visual consistency and readability", "Clarity of human review"):
-        parts.append(f'<label>{dimension} <select name="{review_id}: {dimension}" required><option value="">Choose score</option><option>0</option><option>1</option><option>2</option></select></label>')
-    parts.append(f'<label>Notes <textarea name="{review_id}: notes" rows="2"></textarea></label></article>')
-parts.append('<button type="submit">Download scores as JSON</button></form><script>document.querySelector("form").addEventListener("submit",e=>{e.preventDefault();const blob=new Blob([JSON.stringify(Object.fromEntries(new FormData(e.target)),null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="nextstage-review-scores.json";a.click();URL.revokeObjectURL(a.href)})</script></html>')
-(review / "index.html").write_text("".join(parts))
-(out / "review-key.json").write_text(json.dumps(mapping, indent=2))
-print("Documents", len(documents), "final", len(final_hashes), "screenshots", len(report["screenshots"]), "failed checks", sum(not x["pass"] for x in report["checks"]), "errors", len(report["errors"]))

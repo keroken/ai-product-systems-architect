@@ -2,10 +2,6 @@ import { Card, Link, Text } from "@/design-system/components";
 import evaluation from "../../public/nextstage/evidence/phase4-evaluation.json";
 
 const { A, B } = evaluation.arms;
-const humanReview = evaluation.humanReview as {
-  status: string;
-  arms?: Record<"A" | "B", { scored: number; totals: { median: number | null } }>;
-};
 const percentage = (value: number, total: number) => total ? (value / total * 100).toFixed(1) : "0.0";
 const seconds = (milliseconds: number | null) => milliseconds === null ? "—" : (milliseconds / 1000).toFixed(1) + " s";
 const rateDifference = Number(percentage(B.firstValid, B.started)) - Number(percentage(A.firstValid, A.started));
@@ -64,9 +60,7 @@ export function NextStageEvaluation() {
       <Text as="h3" variant="heading">Verification and limitations</Text>
       <Text tone="secondary" className="mt-3">The study used {evaluation.model} through Codex CLI {evaluation.clientVersion} at low reasoning effort. Independent initial requests used the same guidance, task wording, read-only conditions and correction limits. Corrections received actual validator or checklist feedback. The additional contract context is part of the tested intervention.</Text>
       {evaluation.browser && <Text tone="secondary" className="mt-3">Accepted first/final compositions were rendered through the existing registry. {evaluation.browser.uniqueDocuments} distinct documents received narrow and desktop checks, with {evaluation.browser.uniqueFinalDocuments} final documents also checked across all six appearance combinations. {evaluation.browser.passed} of {evaluation.browser.checks} browser assertions passed, including {evaluation.browser.axeChecks} selected axe checks. Recorded axe violations: {evaluation.browser.axeViolations}; browser errors: {evaluation.browser.errors}.</Text>}
-      <Text tone="secondary" className="mt-3">{humanReview.status === "complete" && humanReview.arms
-        ? `A single blinded human reviewer scored ${humanReview.arms.A.scored} guidance-only and ${humanReview.arms.B.scored} contract-guided proposals. The median rubric totals were ${humanReview.arms.A.totals.median}/10 and ${humanReview.arms.B.totals.median}/10, respectively.`
-        : "Blind human quality scoring is pending."} The small repeated-task sample explores a specific named model and contract. The model serving snapshot and monetary cost were not independently measured. Broader productivity, statistical generalization and complete accessibility conformance remain outside this evidence.</Text>
+      <Text tone="secondary" className="mt-3">This exploratory result covers a specific model and contract. Broader productivity and statistical generalization remain outside this evidence. Automated browser checks cover the rendered outputs, while full screen-reader testing has not been completed.</Text>
       <div className="mt-5"><Link href="/nextstage/evidence/phase4-evaluation.json" variant="secondary" download>Download evaluation evidence (JSON)</Link></div>
     </Card>
   </div>;
