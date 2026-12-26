@@ -110,6 +110,14 @@ python tests/browser_quality.py
 
 CI uploads screenshots and a JSON report. Screenshot comparison is enabled per file only after a matching baseline has been approved and committed in `tests/visual-baselines`. Capturing a screenshot does not establish a visual regression pass.
 
+To review failed comparisons from a completed GitHub Actions run, use the GitHub CLI (`gh`) while authenticated in this repository:
+
+```bash
+pnpm visual:baseline:update --run <workflow-run-id>
+```
+
+This downloads the `nextstage-quality` artifact and stages only failed screenshots in the ignored `test-results/nextstage-baseline-review/<workflow-run-id>/` directory. Review those CI captures first. After approving the visual changes, rerun with `--apply` to replace only the failed baseline files. Baseline-pending screenshots are never added by this command.
+
 ## NextStage — Phase 3C
 
 `/design-system/lab` provides an editable JSON composition, validation feedback and a preview using the production registry. It includes a deterministic local MCP protocol replay with a deliberately seeded failure and a corrected assistant-authored proposal, plus a separately recorded real Codex MCP session with two observed correction steps. All examples are synthetic, and the editor runs locally in the browser.
