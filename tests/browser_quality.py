@@ -167,7 +167,10 @@ try:
                             jump.focus()
                             page.keyboard.press("Enter")
                             record(tag+" keyboard jump to evaluation",page.url.endswith("#nextstage-evaluation") and page.locator("#nextstage-evaluation").is_visible())
-                        if route in ("/","/case-studies","/design-system"):
+                        if route == "/":
+                            record(tag+" focused work link",page.get_by_role("link",name="View all case studies →",exact=True).get_attribute("href")=="/case-studies")
+                            record(tag+" no personal project feature",page.get_by_role("link",name="Read NextStage case study",exact=True).count()==0)
+                        if route in ("/case-studies","/design-system"):
                             record(tag+" nextstage case study link",page.get_by_role("link",name="Read NextStage case study",exact=True).get_attribute("href")=="/case-studies/nextstage")
                         if route == lab_route:
                             check_lab(page,tag)
