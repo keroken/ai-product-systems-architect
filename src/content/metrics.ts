@@ -1,10 +1,5 @@
 export const metrics = [
   {
-    value: "40+",
-    label: "SaaS products",
-    context: "in the platform environment",
-  },
-  {
     value: "47",
     label: "repositories",
     context: "adopting the shared UI platform",
