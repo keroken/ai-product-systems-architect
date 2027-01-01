@@ -48,7 +48,12 @@ export default async function CaseStudyPage({ params }: PageProps) {
               <Link href="#nextstage-evaluation" variant="primary">View controlled study</Link>
               <Link href="/design-system/lab" variant="secondary">Open AI Lab</Link>
             </div>}
-            {study.slug === "forma" && process.env.FORMA_DEMO_URL && <div className="mt-6"><Link href={process.env.FORMA_DEMO_URL} variant="primary">Open Forma walkthrough</Link></div>}
+            {study.slug === "forma" && (
+              <div className="mt-6 flex flex-wrap gap-3">
+                <Link href="https://forma.kenichishinagawa.com/" variant="primary">Open Forma demo</Link>
+                <Link href="https://forma.kenichishinagawa.com/#figma-walkthrough" variant="secondary">View Figma sync walkthrough</Link>
+              </div>
+            )}
             <dl className="mt-12 grid gap-5 border-t border-border pt-6 text-sm sm:grid-cols-2">
               <div><dt className="text-muted">Organization</dt><dd className="mt-1 font-semibold text-foreground">{study.organization}</dd></div>
               <div><dt className="text-muted">Period</dt><dd className="mt-1 font-semibold text-foreground">{study.period}</dd></div>
