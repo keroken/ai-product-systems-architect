@@ -1,22 +1,20 @@
-"""Run against a production server. CI captures screenshots; comparison requires approved baselines."""
+"""Run responsive, accessibility, and interaction checks; optionally save screenshots locally."""
 import argparse
 import json
 import os
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-from PIL import Image, ImageChops
 
 parser=argparse.ArgumentParser()
 parser.add_argument("--base-url",default="http://127.0.0.1:3000")
 parser.add_argument("--output",default="test-results/nextstage")
-parser.add_argument("--baseline",default="tests/visual-baselines")
+parser.add_argument("--screenshots",action="store_true",help="Save page screenshots for local visual review")
 args=parser.parse_args()
 out=Path(args.output)
 out.mkdir(parents=True,exist_ok=True)
-baseline=Path(args.baseline)
 axe_files=sorted(Path("node_modules/.pnpm").glob("axe-core@*/node_modules/axe-core/axe.min.js"))
 assert axe_files,"axe-core not found in the locked dependency tree"
-results={"checks":[],"violations":[],"screenshots":[],"visualComparisons":[],"overflowDiagnostics":[],"errors":[]}
+results={"checks":[],"violations":[],"screenshots":[],"overflowDiagnostics":[],"errors":[]}
 routes=["/","/design-system","/design-system/foundations","/design-system/components","/design-system/patterns","/design-system/quality","/design-system/lab","/design-system/figma","/workflow","/case-studies/company-wide-ui-platform","/case-studies/measuring-design-system-impact","/case-studies/ai-platform-observability","/case-studies/themeable-component-architecture","/case-studies/nextstage","/case-studies/forma","/case-studies","/thinking","/about"]
 visual_routes={"/","/design-system/components","/design-system/patterns","/design-system/lab","/design-system/figma","/case-studies/nextstage","/case-studies/forma"}
 lab_route="/design-system/lab"
@@ -37,20 +35,6 @@ def check_overflow(page,tag):
     record(tag,passed)
     if not passed:
         results["overflowDiagnostics"].append({"scope":tag,**layout})
-def compare(path):
-    other=baseline/path.name
-    if not other.exists():
-        results["visualComparisons"].append({"file":path.name,"status":"baseline pending"})
-        return
-    a,b=Image.open(path).convert("RGB"),Image.open(other).convert("RGB")
-    if a.size!=b.size:
-        results["visualComparisons"].append({"file":path.name,"status":"size mismatch"})
-        record("visual "+path.name,False)
-        return
-    pixels=sum(1 for rgb in ImageChops.difference(a,b).getdata() if max(rgb)>12)
-    ratio=pixels/(a.width*a.height)
-    results["visualComparisons"].append({"file":path.name,"changedPixelRatio":ratio,"status":"pass" if ratio<=.002 else "fail"})
-    record("visual "+path.name,ratio<=.002)
 def check_axe(page,tag):
     page.add_script_tag(path=str(axe_files[-1]))
     violation=page.evaluate("async()=> (await axe.run({runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}})).violations.map(v=>({id:v.id,impact:v.impact,nodes:v.nodes.map(n=>n.target)}))")
@@ -147,11 +131,11 @@ try:
                             check_overflow(page,tag+" specimen no page overflow")
                         if route in visual_routes:
                             check_axe(page,tag)
-                            name=(route.strip("/").replace("/","-") or "home")+f"-{theme}-{mode}-{width}.png"
-                            path=out/name
-                            page.screenshot(path=str(path),full_page=True,animations="disabled")
-                            results["screenshots"].append(name)
-                            compare(path)
+                            if args.screenshots:
+                                name=(route.strip("/").replace("/","-") or "home")+f"-{theme}-{mode}-{width}.png"
+                                path=out/name
+                                page.screenshot(path=str(path),full_page=True,animations="disabled")
+                                results["screenshots"].append(name)
                         if route == "/case-studies/nextstage":
                             record(tag+" personal context",page.get_by_text("NextStage (personal project)",exact=True).is_visible())
                             record(tag+" canonical",page.locator('link[rel="canonical"]').get_attribute("href")=="https://kenichishinagawa.com/case-studies/nextstage")

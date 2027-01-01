@@ -98,25 +98,24 @@ pnpm lint
 pnpm build
 ```
 
-Browser and visual checks (see docs/design-system/phase3b.md):
+Browser display checks (local):
 
 ```bash
 python -m pip install -r tests/requirements.txt
 python -m playwright install chromium
+pnpm build
 pnpm start --hostname 127.0.0.1 --port 3000
-# in another terminal:
-python tests/browser_quality.py
+# in another terminal, from the repository root:
+python tests/browser_quality.py --output test-results/nextstage
 ```
 
-CI uploads screenshots and a JSON report. Screenshot comparison is enabled per file only after a matching baseline has been approved and committed in `tests/visual-baselines`. Capturing a screenshot does not establish a visual regression pass.
-
-To review failed comparisons from a completed GitHub Actions run, use the GitHub CLI (`gh`) while authenticated in this repository:
+To save screenshots for local visual review, add `--screenshots`:
 
 ```bash
-pnpm visual:baseline:update --run <workflow-run-id>
+python tests/browser_quality.py --output test-results/nextstage --screenshots
 ```
 
-This downloads the `nextstage-quality` artifact and stages only failed screenshots in the ignored `test-results/nextstage-baseline-review/<workflow-run-id>/` directory. Review those CI captures first. After approving the visual changes, rerun with `--apply` to replace only the failed baseline files. Baseline-pending screenshots are never added by this command.
+Screenshots are saved under `test-results/nextstage/`. The browser checks run in CI without taking screenshots or comparing image baselines. Local screenshots are for manual display review; no baseline update step is required.
 
 ## NextStage — Phase 3C
 

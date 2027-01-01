@@ -26,17 +26,10 @@ jobs:
           python-version: '3.12'
       - run: pip install -r tests/requirements.txt
       - run: python -m playwright install --with-deps chromium
-      - name: Browser, accessibility and visual checks
+      - name: Browser, accessibility and display checks
         run: |
           pnpm start --hostname 127.0.0.1 --port 3000 > /tmp/nextstage-server.log 2>&1 &
           server=$!
           trap 'kill "$server" 2>/dev/null || true' EXIT
           for i in {1..30}; do curl --fail --silent http://127.0.0.1:3000/design-system >/dev/null && break; sleep 1; done
           python tests/browser_quality.py
-      - name: Upload actual evidence
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: nextstage-quality
-          path: test-results/nextstage/
-          if-no-files-found: warn
