@@ -216,7 +216,34 @@ export const nextStageCaseStudy: CaseStudy = {
   confidentiality: "NextStage is my original personal project. Demonstration scenarios and evaluation tasks use synthetic data; the counts describe this repository and its own verification.",
 };
 
-export const allCaseStudies = [...caseStudies, nextStageCaseStudy];
+export const formaCaseStudy: CaseStudy = {
+  slug: "forma",
+  title: "Forma — AI-Native Design System Generator",
+  context: "Personal project · Design systems and AI-native developer experience",
+  organization: "Forma (personal project)",
+  period: "2026 — Present",
+  summary: "A browser-based proof of concept that turns product requirements into versioned design-system contracts and screen previews, with a reviewed two-way Figma token workflow.",
+  contribution: "I defined and built Forma as an exploration of how product intent can become explicit, versioned UI guidance for people and agents. I also prototyped a carefully scoped Figma token handoff and validation flow.",
+  challenge: "AI-assisted product UI needs reusable design rules that stay understandable and reviewable across tools. The challenge is to make requirements, tokens, component expectations, and implementation previews connect without implying that a generated screen or a Figma handoff is automatically production-ready.",
+  approach: [
+    { title: "Capture product intent", description: "Use structured requirements and example product systems as inputs to a browser-based generator experience." },
+    { title: "Create a versioned contract", description: "Represent design tokens and component guidance in a form intended to support agent consultation, review, and package export." },
+    { title: "Review the Figma handoff", description: "Prototype a two-way token workflow for mapped Cedar Button and Select variables, with a connected Figma agent, identity checks, and conflict handling." },
+  ],
+  evidence: [
+    { value: "3", label: "example design systems" },
+    { value: "2-way", label: "reviewed Figma token workflow" },
+    { value: "Button + Select", label: "mapped Cedar PoC scope" },
+    { value: "Template-based", label: "deterministic screen previews" },
+  ],
+  outcome: "The prototype brings together an example-system catalog, requirements-led contract and preview flows, and package-export exploration. Figma validation covers mapped token values for Cedar Button and Select through a manual connected-agent handoff. The public walkthrough demonstrates a completed sandbox flow; it does not connect to a live Figma file or a language model.",
+  reflection: "AI-native design systems need visible boundaries: the source of requirements, the versioned rules, and the review point between tools. Forma explores that contract and handoff model while keeping generation and synchronization claims within the prototype’s actual scope.",
+  tags: ["Design systems", "AI-native developer experience", "Figma", "Design tokens", "Agent contracts", "Prototyping"],
+  confidentiality: "Forma is an independent personal project. Its example systems and scenarios are synthetic and do not use employer product artifacts.",
+};
+
+export const personalProjects: CaseStudy[] = [formaCaseStudy, nextStageCaseStudy];
+export const allCaseStudies = [...caseStudies, ...personalProjects];
 
 export function getCaseStudy(slug: string) {
   return allCaseStudies.find((study) => study.slug === slug);

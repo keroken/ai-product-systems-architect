@@ -99,4 +99,22 @@ export const caseStudyDepth: Record<string, CaseStudyDepth> = {
       "The model illustrates the design separation without disclosing proprietary production component APIs.",
     ],
   },
+  forma: {
+    modelTitle: "Requirements become a reviewable design contract",
+    modelNote: "A conceptual view of the current browser prototype. Screen previews use deterministic templates; this is not open-ended generation from a live AI model.",
+    model: [
+      { title: "Product intent", detail: "Structured requirements and an example product system define the starting context." },
+      { title: "Versioned system contract", detail: "Tokens and component guidance are organized for agent consultation and future package use." },
+      { title: "Template preview", detail: "A deterministic screen plan makes the selected system inspectable before implementation." },
+    ],
+    decisions: [
+      { question: "Open-ended generation or explicit templates?", rationale: "Keep the current preview path deterministic so the system contract and resulting screen plan remain inspectable in the PoC.", tradeoff: "Templates constrain variety and are not evidence of model quality. They make the current behavior repeatable while leaving open-ended model generation as future work." },
+      { question: "Automatic Figma sync or reviewed handoff?", rationale: "Use a connected Figma agent to exchange mapped token values, then check variable and component identity and stop on conflicts or unsupported derived-token changes.", tradeoff: "The manual, limited flow adds review effort and covers only mapped Cedar Button and Select tokens. It avoids implying that arbitrary Figma changes are synchronized safely." },
+    ],
+    evidenceScope: [
+      "The Figma proof of concept covers mapped token values for Cedar Button and Select through a manual connected-agent handoff; it is not a background or direct API sync service.",
+      "The portfolio walkthrough is an offline recording of a completed sandbox flow. It does not connect to a live Figma file or a language-model service.",
+      "Example systems, contract flows, template previews, and package-export exploration demonstrate prototype behavior. No production adoption, productivity gain, or model-quality outcome is claimed.",
+    ],
+  },
 };

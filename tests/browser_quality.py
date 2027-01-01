@@ -17,8 +17,8 @@ baseline=Path(args.baseline)
 axe_files=sorted(Path("node_modules/.pnpm").glob("axe-core@*/node_modules/axe-core/axe.min.js"))
 assert axe_files,"axe-core not found in the locked dependency tree"
 results={"checks":[],"violations":[],"screenshots":[],"visualComparisons":[],"overflowDiagnostics":[],"errors":[]}
-routes=["/","/design-system","/design-system/foundations","/design-system/components","/design-system/patterns","/design-system/quality","/design-system/lab","/design-system/figma","/workflow","/case-studies/company-wide-ui-platform","/case-studies/measuring-design-system-impact","/case-studies/ai-platform-observability","/case-studies/themeable-component-architecture","/case-studies/nextstage","/case-studies","/thinking","/about"]
-visual_routes={"/","/design-system/components","/design-system/patterns","/design-system/lab","/design-system/figma","/case-studies/nextstage"}
+routes=["/","/design-system","/design-system/foundations","/design-system/components","/design-system/patterns","/design-system/quality","/design-system/lab","/design-system/figma","/workflow","/case-studies/company-wide-ui-platform","/case-studies/measuring-design-system-impact","/case-studies/ai-platform-observability","/case-studies/themeable-component-architecture","/case-studies/nextstage","/case-studies/forma","/case-studies","/thinking","/about"]
+visual_routes={"/","/design-system/components","/design-system/patterns","/design-system/lab","/design-system/figma","/case-studies/nextstage","/case-studies/forma"}
 lab_route="/design-system/lab"
 def record(name,condition):
     results["checks"].append({"name":name,"pass":bool(condition)})
@@ -167,10 +167,18 @@ try:
                             jump.focus()
                             page.keyboard.press("Enter")
                             record(tag+" keyboard jump to evaluation",page.url.endswith("#nextstage-evaluation") and page.locator("#nextstage-evaluation").is_visible())
+                        if route == "/case-studies/forma":
+                            record(tag+" personal project context",page.get_by_text("Forma (personal project)",exact=True).is_visible())
+                            record(tag+" Forma canonical",page.locator('link[rel="canonical"]').get_attribute("href")=="https://kenichishinagawa.com/case-studies/forma")
+                            record(tag+" scoped Figma proof",page.get_by_text("mapped Cedar Button and Select",exact=False).count()>=1)
+                            record(tag+" no live AI claim",page.get_by_text("does not connect to a live Figma file or a language-model service",exact=False).is_visible())
                         if route == "/":
                             record(tag+" focused work link",page.get_by_role("link",name="View all case studies →",exact=True).get_attribute("href")=="/case-studies")
-                            record(tag+" no personal project feature",page.get_by_role("link",name="Read NextStage case study",exact=True).count()==0)
-                        if route in ("/case-studies","/design-system"):
+                            record(tag+" Forma project link",page.locator('a[href="/case-studies/forma"]').count()==1)
+                            record(tag+" NextStage project link",page.locator('a[href="/case-studies/nextstage"]').count()==1)
+                        if route == "/case-studies":
+                            record(tag+" Forma in independent projects",page.get_by_role("heading",name="Independent projects").is_visible() and page.locator('a[href="/case-studies/forma"]').count()==1)
+                        if route == "/design-system":
                             record(tag+" nextstage case study link",page.get_by_role("link",name="Read NextStage case study",exact=True).get_attribute("href")=="/case-studies/nextstage")
                         if route == lab_route:
                             check_lab(page,tag)
