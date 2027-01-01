@@ -19,9 +19,9 @@ The site leads with established market language - Frontend Platform Engineer, De
 
 ## Routes
 
-- `/` - positioning, quantified impact, role fit, selected work, operating model, and experience
-- `/case-studies` - selected systems work
-- `/case-studies/[slug]` - four statically generated case studies
+- `/` - positioning, quantified impact, current initiative, selected company work, and independent projects
+- `/case-studies` - company experience and independent projects, presented separately
+- `/case-studies/[slug]` - company and personal project case studies, statically generated
 - `/workflow` - AI-native platform operating model, synthetic UI health assessment concept, and delivery scaffold
 - `/thinking` - complete short-form notes
 - `/about` - career arc, broader leadership, education, and contact

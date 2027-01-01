@@ -21,9 +21,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title: study.title,
     description: study.summary,
-    ...(study.slug === "nextstage" ? {
-      alternates: { canonical: "/case-studies/nextstage" },
-      openGraph: { title: study.title, description: study.summary, url: "/case-studies/nextstage", type: "article" },
+    ...(["nextstage", "forma"].includes(study.slug) ? {
+      alternates: { canonical: `/case-studies/${study.slug}` },
+      openGraph: { title: study.title, description: study.summary, url: `/case-studies/${study.slug}`, type: "article" },
     } : {}),
   };
 }
@@ -48,6 +48,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
               <Link href="#nextstage-evaluation" variant="primary">View controlled study</Link>
               <Link href="/design-system/lab" variant="secondary">Open AI Lab</Link>
             </div>}
+            {study.slug === "forma" && process.env.FORMA_DEMO_URL && <div className="mt-6"><Link href={process.env.FORMA_DEMO_URL} variant="primary">Open Forma walkthrough</Link></div>}
             <dl className="mt-12 grid gap-5 border-t border-border pt-6 text-sm sm:grid-cols-2">
               <div><dt className="text-muted">Organization</dt><dd className="mt-1 font-semibold text-foreground">{study.organization}</dd></div>
               <div><dt className="text-muted">Period</dt><dd className="mt-1 font-semibold text-foreground">{study.period}</dd></div>
@@ -63,7 +64,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
           <p className="max-w-4xl text-lg leading-9 text-muted">{study.challenge}</p>
         </Section>
 
-        <Section eyebrow="Operating model" title="Architecture, adoption, and evidence in one loop">
+        <Section eyebrow={study.slug === "forma" ? "Prototype flow" : "Operating model"} title={study.slug === "forma" ? "From requirements to a reviewed Figma handoff" : "Architecture, adoption, and evidence in one loop"}>
           <div className="grid gap-4 md:grid-cols-3">
             {study.approach.map((step) => (
               <div key={step.title} className="border-t border-border pt-5">
