@@ -4,6 +4,7 @@ import { Hero } from "@/components/Hero";
 import { Section } from "@/components/Section";
 import { SystemDiagram } from "@/components/SystemDiagram";
 import { WorkflowDemo } from "@/components/WorkflowDemo";
+import { Link } from "@/design-system/components";
 import { principles } from "@/content/profile";
 
 export const metadata: Metadata = {
@@ -42,6 +43,13 @@ export default function WorkflowPage() {
             </article>
           ))}
         </div>
+      </Section>
+      <Section
+        eyebrow="Independent project"
+        title="Forma · AI-native design system generator"
+        description="A personal proof of concept for versioned design system contracts, installable React packages, and reviewable Figma sync."
+      >
+        <Link href="/projects/forma" variant="secondary">Read the Forma case study</Link>
       </Section>
       <div id="ui-health" className="scroll-mt-24">
         <Section
