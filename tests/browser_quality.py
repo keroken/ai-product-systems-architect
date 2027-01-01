@@ -177,7 +177,7 @@ try:
                             record(tag+" Forma project link",page.locator('a[href="/case-studies/forma"]').count()==1)
                             record(tag+" NextStage project link",page.locator('a[href="/case-studies/nextstage"]').count()==1)
                         if route == "/case-studies":
-                            record(tag+" Forma in independent projects",page.get_by_role("heading",name="Independent projects").is_visible() and page.locator('a[href="/case-studies/forma"]').count()==1)
+                            record(tag+" Forma in independent projects",page.get_by_role("heading",name="Experiments in design-system workflows").is_visible() and page.locator('a[href="/case-studies/forma"]').count()==1)
                         if route == "/design-system":
                             record(tag+" nextstage case study link",page.get_by_role("link",name="Read NextStage case study",exact=True).get_attribute("href")=="/case-studies/nextstage")
                         if route == lab_route:

@@ -33,7 +33,7 @@ export default function CaseStudiesPage() {
         </div>
       </Section>
       <Section eyebrow="Independent projects" title="Experiments in design-system workflows" description="Personal projects are presented separately from my company work and use their own prototypes and evidence.">
-        <div className="grid gap-5 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
           {personalProjects.map((study) => <PersonalProjectCard key={study.slug} study={study} />)}
         </div>
       </Section>

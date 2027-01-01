@@ -76,7 +76,7 @@ export default function Home() {
         description="Two personal projects exploring AI-native design system workflows, verifiable UI contracts, and the relationship between design tools and code."
         className="border-y border-border bg-surface"
       >
-        <div className="grid gap-5 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
           {personalProjects.map((study) => <PersonalProjectCard key={study.slug} study={study} compact />)}
         </div>
         <Link href="/case-studies" className="mt-8 inline-flex min-h-11 items-center font-semibold text-foreground underline decoration-accent underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">

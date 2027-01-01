@@ -8,18 +8,18 @@ function ProjectFlow({ forma }: { forma: boolean }) {
 
   return (
     <figure className="rounded-xl border border-border bg-surface p-5 sm:p-6">
-      <div className="flex items-center gap-2">
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-stretch">
         {items.map((item, index) => (
-          <div className="flex min-w-0 flex-1 items-center gap-2" key={item}>
-            <div className="flex min-h-20 min-w-0 flex-1 flex-col justify-between rounded-lg border border-border bg-background p-3">
+          <div className="flex min-w-0 flex-1 flex-col gap-2 sm:flex-row" key={item}>
+            <div className="flex min-w-0 flex-1 items-center gap-2 rounded-lg border border-border bg-background p-3 sm:min-h-20 sm:flex-col sm:items-start sm:justify-between">
               <span className="font-mono text-[10px] text-accent">0{index + 1}</span>
-              <span className="text-xs font-semibold leading-5 text-foreground sm:text-sm">{item}</span>
+              <span className="wrap-anywhere text-xs font-semibold leading-5 text-foreground sm:text-sm">{item}</span>
             </div>
-            {index < items.length - 1 && <span aria-hidden="true" className="text-accent">→</span>}
+            {index < items.length - 1 && <span aria-hidden="true" className="rotate-90 self-center text-accent sm:rotate-0">→</span>}
           </div>
         ))}
       </div>
-      <figcaption className="mt-3 flex items-center justify-between gap-3 border-t border-border pt-3 text-[11px] leading-5 text-muted">
+      <figcaption className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-border pt-3 text-[11px] leading-5 text-muted sm:gap-3">
         <span>{forma ? "Requirements → agent-ready guidance" : "Tokens → shared implementation"}</span>
         <span className="shrink-0 rounded-full border border-border px-2 py-0.5">{forma ? "Figma review loop" : "Human review"}</span>
       </figcaption>
